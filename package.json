@@ -1,0 +1,8 @@
+{
+  "name": "ui-template-library",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent React UI templates with shared design tokens and replaceable service adapters.",
+  "scripts": { "tokens:sync": "node scripts/sync-tokens.mjs", "tokens:check": "node scripts/sync-tokens.mjs --check" },
+  "engines": { "node": ">=22.12.0" }
+}

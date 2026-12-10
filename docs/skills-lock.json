@@ -1,0 +1,29 @@
+{
+  "checkedOn": "2026-12-10",
+  "skills": [
+    {
+      "name": "frontend-design",
+      "repository": "https://github.com/anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills/frontend-design",
+      "installedTo": ".agents/skills/frontend-design",
+      "skillSha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
+    {
+      "name": "impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "commit": "ea6c368455ab63a77ae59aabe933fa560691c019",
+      "path": ".agents/skills/impeccable",
+      "installedTo": ".agents/skills/impeccable",
+      "skillSha256": "7c06f7835f0aecb31f5a76e80d33db2703679c44e4a93fdf3af6d180f2b7465a"
+    },
+    {
+      "name": "web-design-guidelines",
+      "repository": "https://github.com/vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "path": "skills/web-design-guidelines",
+      "installedTo": ".agents/skills/web-design-guidelines",
+      "skillSha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070"
+    }
+  ]
+}
