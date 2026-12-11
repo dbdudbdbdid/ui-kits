@@ -1,0 +1,126 @@
+{
+  "combinations": [
+    {
+      "theme": "dark",
+      "preset": "cobalt",
+      "geometry": {
+        "width": 1920,
+        "scroll": 1920,
+        "height": 1080,
+        "bodyScroll": 1080,
+        "primary": "#3b82f6"
+      },
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "preset": "signal",
+      "geometry": {
+        "width": 1920,
+        "scroll": 1920,
+        "height": 1080,
+        "bodyScroll": 1080,
+        "primary": "#f97316"
+      },
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "preset": "emerald",
+      "geometry": {
+        "width": 1920,
+        "scroll": 1920,
+        "height": 1080,
+        "bodyScroll": 1080,
+        "primary": "#10b981"
+      },
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "preset": "mono",
+      "geometry": {
+        "width": 1920,
+        "scroll": 1920,
+        "height": 1080,
+        "bodyScroll": 1080,
+        "primary": "#e4e4e7"
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "preset": "cobalt",
+      "geometry": {
+        "width": 1920,
+        "scroll": 1920,
+        "height": 1080,
+        "bodyScroll": 1080,
+        "primary": "#2563eb"
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "preset": "signal",
+      "geometry": {
+        "width": 1920,
+        "scroll": 1920,
+        "height": 1080,
+        "bodyScroll": 1080,
+        "primary": "#ea580c"
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "preset": "emerald",
+      "geometry": {
+        "width": 1920,
+        "scroll": 1920,
+        "height": 1080,
+        "bodyScroll": 1080,
+        "primary": "#059669"
+      },
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "preset": "mono",
+      "geometry": {
+        "width": 1920,
+        "scroll": 1920,
+        "height": 1080,
+        "bodyScroll": 1080,
+        "primary": "#18181b"
+      },
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "preview": true,
+  "persistence": true,
+  "range": "on",
+  "combinedFiltering": true,
+  "selectedExport": "selected-deliveries.csv",
+  "bulkRetry": true,
+  "sort": "descending",
+  "pagination": true,
+  "pageSize": true,
+  "editSaved": true,
+  "sheetAxe": [],
+  "focusRestored": true,
+  "discardProtection": true,
+  "emptyState": true,
+  "refresh": true,
+  "mobile": {
+    "width": 390,
+    "scroll": 390
+  },
+  "mobileAxe": [],
+  "narrow": {
+    "width": 320,
+    "scroll": 320
+  }
+}
