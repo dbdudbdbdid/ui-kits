@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "cli": "shadcn@4.24.1",
+  "preset": "nova",
+  "base": "radix",
+  "theme": "neutral",
+  "sources": [
+    "https://github.com/shadcn-ui/ui",
+    "https://ui.shadcn.com/examples/playground",
+    "https://ui.shadcn.com/blocks/dashboard"
+  ],
+  "commands": [
+    "npx shadcn@latest init --base radix --preset nova --template vite --yes",
+    "npx shadcn@latest add sidebar resizable tabs slider switch badge chart card input label separator tooltip sheet alert-dialog scroll-area toggle-group command collapsible table --yes",
+    "npx shadcn@latest add popover --yes"
+  ],
+  "uiFileSha256": {
+    "alert-dialog.tsx": "d57a96557b5dc52d245d8f5f53250055ac1b6ca39ec28715ec9e3eb29a223472",
+    "badge.tsx": "59953420d01d23d172b4e32583426db153ff09226e2d460d53526b9f25282801",
+    "button.tsx": "08e5f87833c5db8436e89337ebde0f776bcdbf649d3de69fb89be6441ca2e366",
+    "card.tsx": "8ad3a18d36bda0598dc0e9aa96ea22854944d5443ee4946f1d173815e115375f",
+    "chart.tsx": "3903f6406cd3267d6ffb3502a43369c15f3c193a811f1a7ec77ce7c74ba9410f",
+    "collapsible.tsx": "c6598e5584f4258b5d9fefadbc5ad6a66888ad58729f4b634a0bb2d9c513188b",
+    "command.tsx": "ebab598d42025fcc0eca7f75af29a43d1fcfd0250c3a40f2534a12af4768af70",
+    "dialog.tsx": "7dbb00eeb1b68a7403c6a326904aa5d1e0d40edbea6f34c8460aadc48c8b56b1",
+    "input-group.tsx": "c8fbc28f770f62e387941f1e8d7d0d1797ad9f7653a3742a0acc96e8e88cbf0e",
+    "input.tsx": "75418e030b2a54dd017ac0f4588db4bbdbabca7525e88bbc9d84cb3e18bcb905",
+    "label.tsx": "344bde38b8531615dbf8e14af3895517c24d8ef6ce56ddeda7e2e6fe4b5d0c00",
+    "resizable.tsx": "565714189484affdabde40be5028fa7232c91a045ad7e955423703fd8ed8c73b",
+    "scroll-area.tsx": "9c6cff5fff536a8d042f956df6fb6f128970bcbac2115482989288292464e4ca",
+    "separator.tsx": "42aa6209fe9bec178e4009cf042c16f7e8730bfc4edbc0c39972c1f0482e7d19",
+    "sheet.tsx": "549678370096804f5acd0895fcbd58084b45ac80f28197887377038d8266ddd3",
+    "sidebar.tsx": "a0ebdc2eecc0ac620d56b77b30bc059d5a1f3c77e614586e45a73dfc31b55851",
+    "skeleton.tsx": "4c2af7fa9c645358a0fb188779deab6f0b981733b62befc25e18aaebea1350dc",
+    "slider.tsx": "29edca008f88937115ff6251d3b3dcb6934ced53104c860180e293252f4d1aa1",
+    "switch.tsx": "afd5b6e6b9c2bcd42ee164a39ca18c342b2d7a2dfedd29da3065dc37021090e8",
+    "table.tsx": "300dc171ff0e09543dce0787f43a3ceb0d168fa800eaecb98b6c5630f3c6d7e9",
+    "tabs.tsx": "b977274550595594055d850a16775c75761765e1cd76b4827e101c2f432762df",
+    "textarea.tsx": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f",
+    "toggle-group.tsx": "f0dcdf5d73ec55d4700d530c86611d12dd9071f5cf04d5f2def16757f1381d37",
+    "toggle.tsx": "5fb58fc5f5da383322cbad37bfe275eec4a1b035efed9f922b4fb28cd2851040",
+    "tooltip.tsx": "e94530dd6877132d5eda73f6fb0d217f345477232f140f2ca6e024d790177f6a",
+    "popover.tsx": "adfe7bd916596c7e73388ad5e184db5f6f7a47288abe3c04e2f4a6b2090be981"
+  },
+  "accessibilityPatches": [
+    {
+      "file": "slider.tsx",
+      "reason": "Forward accessible name to the actual Slider Thumb; no visual/interaction change.",
+      "patchedSha256": "299035bf5bf7ae10c6c9907b15624b1f2937629d3f8f499300d9b7e0a2779e19"
+    },
+    {
+      "file": "scroll-area.tsx",
+      "reason": "Make the native ScrollArea Viewport focusable and forward the accessible name; no visual/interaction change.",
+      "patchedSha256": "049b56842e9d3c2df3b74d2f9caa119cba5d18cb1253066481e5d15cc91a86d6"
+    }
+  ],
+  "templateThemeOverride": "01 only: standard zinc base, data-accent cobalt/signal/emerald/mono in src/styles/accents.css. Shared neutral source remains unchanged."
+}

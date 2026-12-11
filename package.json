@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "description": "Independent React UI templates with shared design tokens and replaceable service adapters.",
-  "scripts": { "tokens:sync": "node scripts/sync-tokens.mjs", "tokens:check": "node scripts/sync-tokens.mjs --check" },
-  "engines": { "node": ">=22.12.0" }
+  "scripts": {
+    "tokens:sync": "node scripts/sync-tokens.mjs",
+    "tokens:check": "node scripts/sync-tokens.mjs --check",
+    "dev": "npm --prefix templates/01-control-console run dev",
+    "build": "npm run tokens:check && npm --prefix templates/01-control-console run build",
+    "typecheck": "npm --prefix templates/01-control-console run typecheck",
+    "test": "npm --prefix templates/01-control-console test"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

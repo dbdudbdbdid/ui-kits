@@ -1,0 +1,31 @@
+{
+  "darkAxe": [],
+  "geometry": {
+    "w": 1920,
+    "scroll": 1920,
+    "chartCount": 5,
+    "sliders": 3
+  },
+  "lightAxe": [],
+  "stop": true,
+  "trajectory": 1,
+  "apply": true,
+  "emergency": true,
+  "filtered": 1,
+  "copy": 824,
+  "command": true,
+  "collapsed": "false",
+  "mobile": {
+    "w": 390,
+    "scroll": 390
+  },
+  "sheet": true,
+  "sheetFocus": "Open parameter controls",
+  "mobileAxe": [],
+  "narrow": {
+    "w": 320,
+    "scroll": 320
+  },
+  "errors": [],
+  "warnings": []
+}

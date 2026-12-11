@@ -1,0 +1,10 @@
+{
+  "offline": "rgb(248, 113, 113)",
+  "connecting": "rgb(251, 191, 36)",
+  "online": "rgb(52, 211, 153)",
+  "errorBadge": {
+    "color": "rgb(252, 165, 165)",
+    "background": "rgba(248, 113, 113, 0.12)",
+    "text": "ERROR"
+  }
+}
