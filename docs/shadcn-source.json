@@ -54,5 +54,38 @@
       "patchedSha256": "049b56842e9d3c2df3b74d2f9caa119cba5d18cb1253066481e5d15cc91a86d6"
     }
   ],
-  "templateThemeOverride": "01 only: standard zinc base, data-accent cobalt/signal/emerald/mono in src/styles/accents.css. Shared neutral source remains unchanged."
+  "templateThemeOverride": "01 only: standard zinc base, data-accent cobalt/signal/emerald/mono in src/styles/accents.css. Shared neutral source remains unchanged.",
+  "templates": {
+    "01-control-console": {
+      "base": "radix-nova / neutral CLI source + approved zinc overrides"
+    },
+    "02-tool-workbench": {
+      "base": "Reused exact 01 official sources; components.json zinc",
+      "commands": [
+        "npx shadcn@latest add select progress --yes"
+      ],
+      "uiFileSha256": {
+        "badge.tsx": "59953420d01d23d172b4e32583426db153ff09226e2d460d53526b9f25282801",
+        "button.tsx": "08e5f87833c5db8436e89337ebde0f776bcdbf649d3de69fb89be6441ca2e366",
+        "card.tsx": "8ad3a18d36bda0598dc0e9aa96ea22854944d5443ee4946f1d173815e115375f",
+        "collapsible.tsx": "c6598e5584f4258b5d9fefadbc5ad6a66888ad58729f4b634a0bb2d9c513188b",
+        "input.tsx": "75418e030b2a54dd017ac0f4588db4bbdbabca7525e88bbc9d84cb3e18bcb905",
+        "label.tsx": "344bde38b8531615dbf8e14af3895517c24d8ef6ce56ddeda7e2e6fe4b5d0c00",
+        "popover.tsx": "adfe7bd916596c7e73388ad5e184db5f6f7a47288abe3c04e2f4a6b2090be981",
+        "progress.tsx": "11470bfbc6c80a4b198a1c00b6ea6300f5b29990fdd2ac36921d1f30eb2d4aa4",
+        "resizable.tsx": "565714189484affdabde40be5028fa7232c91a045ad7e955423703fd8ed8c73b",
+        "scroll-area.tsx": "049b56842e9d3c2df3b74d2f9caa119cba5d18cb1253066481e5d15cc91a86d6",
+        "select.tsx": "d0ea3b62332be501636ac37920eb457afa5201e57a9f090eb1fc8effe14d7fc3",
+        "separator.tsx": "42aa6209fe9bec178e4009cf042c16f7e8730bfc4edbc0c39972c1f0482e7d19",
+        "sheet.tsx": "549678370096804f5acd0895fcbd58084b45ac80f28197887377038d8266ddd3",
+        "sidebar.tsx": "a0ebdc2eecc0ac620d56b77b30bc059d5a1f3c77e614586e45a73dfc31b55851",
+        "skeleton.tsx": "4c2af7fa9c645358a0fb188779deab6f0b981733b62befc25e18aaebea1350dc",
+        "switch.tsx": "afd5b6e6b9c2bcd42ee164a39ca18c342b2d7a2dfedd29da3065dc37021090e8",
+        "tabs.tsx": "b977274550595594055d850a16775c75761765e1cd76b4827e101c2f432762df",
+        "textarea.tsx": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f",
+        "tooltip.tsx": "e94530dd6877132d5eda73f6fb0d217f345477232f140f2ca6e024d790177f6a"
+      },
+      "notes": "Slider/ScrollArea semantic patches inherited only where used. No copied business code or root workspace dependency."
+    }
+  }
 }
