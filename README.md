@@ -2,7 +2,7 @@
 
 三套可独立提取的专业工具模板：Vite + React + TypeScript + Tailwind CSS，原生 shadcn/ui（Radix / nova）、Recharts，数据表使用 TanStack Table v8。Zinc 基底、深浅主题、四套强调色、语义配色与本地 Inter / JetBrains Mono 统一沿用已验收的 01。
 
-01 已验收；02、03 已完成并分别提交，等待最终肉眼验收。未推送 GitHub；04 暂未安排。
+已提供 01、02、03 三套模板，源码仓库：[ui-kits](https://github.com/dbdudbdbdid/ui-kits)。04 暂未安排。
 
 ## 选择模板
 
@@ -32,10 +32,10 @@
 
 ## 一行拉取到业务项目
 
-将 YOUR_GITHUB_USERNAME/YOUR_REPOSITORY 替换为发布后的仓库地址，目录名可选择表格中的任一模板。当前尚未绑定 remote，因此这里保留明确占位符。
+下列命令直接提取 02 模板；目录名也可替换为 01-control-console 或 03-data-dashboard。
 
 ```sh
-npx degit YOUR_GITHUB_USERNAME/YOUR_REPOSITORY/templates/02-tool-workbench ./frontend
+npx degit dbdudbdbdid/ui-kits/templates/02-tool-workbench ./frontend
 ```
 
 Node.js ≥22.12，随后：
@@ -115,4 +115,4 @@ AGENTS.md                       工程、Adapter 和阶段约定
 
 shadcn/ui 基础组件保留原生焦点、圆角和微阴影。03 仅参考[官方 dashboard-01](https://ui.shadcn.com/blocks/dashboard) 与 [shadcn-admin](https://github.com/satnaing/shadcn-admin) 的布局，没有复制其登录/鉴权/计费业务。字体与官方组件许可保存在各模板 public/licenses/。
 
-项目源码的开源许可证由所有者决定，当前未代选；第三方许可不受根项目许可覆盖。验收后再设置 GitHub remote 并推送。
+项目源码的开源许可证由所有者决定，当前未代选；第三方许可不受根项目许可覆盖。源码在 GitHub 公开维护，模板可通过上面的 degit 命令独立提取。

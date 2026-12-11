@@ -4,6 +4,12 @@ Vite + React + TypeScript + Tailwind CSS，官方 shadcn/ui（Radix / nova，模
 
 ## 独立运行
 
+```sh
+npx degit dbdudbdbdid/ui-kits/templates/01-control-console ./frontend
+```
+
+拉取后进入 frontend 目录，再执行下面的安装和运行命令。
+
 Node.js ≥22.12。将本目录 degit 到任意新项目后：
 
 ```sh

@@ -4,6 +4,12 @@
 
 ## 独立运行
 
+```sh
+npx degit dbdudbdbdid/ui-kits/templates/02-tool-workbench ./frontend
+```
+
+拉取后进入 frontend 目录，再执行下面的安装和运行命令。
+
 Node.js ≥22.12，单独提取本目录后：
 
 ```sh
