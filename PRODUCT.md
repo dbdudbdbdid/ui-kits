@@ -1,13 +1,17 @@
 # Product context
 
-## Platform
-Web. Desktop-first engineering controls with keyboard and narrow-screen support.
+## Platform and users
 
-## Users
-Developers integrating business services, and operators monitoring a device session.
+Web, desktop-first professional tools with keyboard and narrow-screen support. Developers extract an independent template and integrate services; operators inspect sessions, execute structured tasks and manage event delivery records.
 
-## Job
-Connect to a target, inspect acquisition data, apply parameters, and investigate events without leaving the console.
+## Template jobs
+
+- 01: monitor acquisition, apply parameters, investigate logs and control a simulated device session.
+- 02: configure, run and cancel structured event batches; inspect records/JSON/logs and restore completed runs.
+- 03: monitor delivery aggregates, query and select records, retry eligible events and edit delivery details.
 
 ## Truth and constraints
-The current target, telemetry, paths, logs and commands are explicitly simulated. No actual hardware or backend is connected. Mock controls must change real local state. Stack, layout and design direction are fixed by the user's Phase 2 brief and DESIGN.md. Each template is independently installable and only adapter.ts changes for backend integration. No Phase 3 work before acceptance.
+
+All sample targets, histories and commands are explicitly local Mock data. They do not connect to the displayed endpoints or provide hardware safety interlocks. Commands must update real local state. Only adapter.ts changes for backend integration. Each template is independently installable; no parent workspace runtime dependency.
+
+01's approved Zinc, Radix/nova, local typography, four accent presets and semantic colors are locked for the repository. 02 and 03 await final visual acceptance. 04 is not authorized for implementation. No GitHub push or project-license selection before user instruction.

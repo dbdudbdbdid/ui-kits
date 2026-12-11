@@ -7,9 +7,12 @@
     "tokens:sync": "node scripts/sync-tokens.mjs",
     "tokens:check": "node scripts/sync-tokens.mjs --check",
     "dev": "npm --prefix templates/01-control-console run dev",
-    "build": "npm run tokens:check && npm --prefix templates/01-control-console run build",
-    "typecheck": "npm --prefix templates/01-control-console run typecheck",
-    "test": "npm --prefix templates/01-control-console test"
+    "build": "npm run tokens:check && npm --prefix templates/01-control-console run build && npm --prefix templates/02-tool-workbench run build && npm --prefix templates/03-data-dashboard run build",
+    "typecheck": "npm --prefix templates/01-control-console run typecheck && npm --prefix templates/02-tool-workbench run typecheck && npm --prefix templates/03-data-dashboard run typecheck",
+    "test": "npm --prefix templates/01-control-console run test && npm --prefix templates/02-tool-workbench run test && npm --prefix templates/03-data-dashboard run test",
+    "dev:01": "npm --prefix templates/01-control-console run dev -- --port 5173",
+    "dev:02": "npm --prefix templates/02-tool-workbench run dev -- --port 5174",
+    "dev:03": "npm --prefix templates/03-data-dashboard run dev -- --port 5175"
   },
   "engines": {
     "node": ">=22.12.0"

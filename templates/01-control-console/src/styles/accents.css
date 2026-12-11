@@ -161,3 +161,45 @@
 .dark .emergency-button:hover {
   color: #fecaca;
 }
+.semantic-positive {
+  color: #047857;
+  background: rgb(16 185 129 / 7%);
+  border-color: rgb(16 185 129 / 20%);
+}
+.semantic-warning {
+  color: #92400e;
+  background: rgb(245 158 11 / 8%);
+  border-color: rgb(245 158 11 / 20%);
+}
+.semantic-negative {
+  color: #b91c1c;
+  background: rgb(248 113 113 / 8%);
+  border-color: rgb(248 113 113 / 20%);
+}
+.semantic-warning-text {
+  color: #92400e;
+}
+.dark .semantic-positive {
+  color: #6ee7b7;
+}
+.dark .semantic-warning,
+.dark .semantic-warning-text {
+  color: #fcd34d;
+}
+.dark .semantic-negative {
+  color: #fca5a5;
+}
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 28%, transparent)
+    transparent;
+}
