@@ -1,0 +1,82 @@
+{
+  "alert-dialog.tsx": {
+    "source": "templates/01-control-console/src/components/ui/alert-dialog.tsx",
+    "sha256LF": "d57a96557b5dc52d245d8f5f53250055ac1b6ca39ec28715ec9e3eb29a223472"
+  },
+  "badge.tsx": {
+    "source": "templates/01-control-console/src/components/ui/badge.tsx",
+    "sha256LF": "59953420d01d23d172b4e32583426db153ff09226e2d460d53526b9f25282801"
+  },
+  "button.tsx": {
+    "source": "templates/01-control-console/src/components/ui/button.tsx",
+    "sha256LF": "08e5f87833c5db8436e89337ebde0f776bcdbf649d3de69fb89be6441ca2e366"
+  },
+  "chart.tsx": {
+    "source": "templates/01-control-console/src/components/ui/chart.tsx",
+    "sha256LF": "3903f6406cd3267d6ffb3502a43369c15f3c193a811f1a7ec77ce7c74ba9410f"
+  },
+  "input.tsx": {
+    "source": "templates/01-control-console/src/components/ui/input.tsx",
+    "sha256LF": "75418e030b2a54dd017ac0f4588db4bbdbabca7525e88bbc9d84cb3e18bcb905"
+  },
+  "label.tsx": {
+    "source": "templates/01-control-console/src/components/ui/label.tsx",
+    "sha256LF": "344bde38b8531615dbf8e14af3895517c24d8ef6ce56ddeda7e2e6fe4b5d0c00"
+  },
+  "popover.tsx": {
+    "source": "templates/01-control-console/src/components/ui/popover.tsx",
+    "sha256LF": "adfe7bd916596c7e73388ad5e184db5f6f7a47288abe3c04e2f4a6b2090be981"
+  },
+  "progress.tsx": {
+    "source": "templates/02-tool-workbench/src/components/ui/progress.tsx",
+    "sha256LF": "11470bfbc6c80a4b198a1c00b6ea6300f5b29990fdd2ac36921d1f30eb2d4aa4"
+  },
+  "select.tsx": {
+    "source": "templates/02-tool-workbench/src/components/ui/select.tsx",
+    "sha256LF": "d0ea3b62332be501636ac37920eb457afa5201e57a9f090eb1fc8effe14d7fc3"
+  },
+  "separator.tsx": {
+    "source": "templates/01-control-console/src/components/ui/separator.tsx",
+    "sha256LF": "42aa6209fe9bec178e4009cf042c16f7e8730bfc4edbc0c39972c1f0482e7d19"
+  },
+  "sheet.tsx": {
+    "source": "templates/01-control-console/src/components/ui/sheet.tsx",
+    "sha256LF": "549678370096804f5acd0895fcbd58084b45ac80f28197887377038d8266ddd3"
+  },
+  "sidebar.tsx": {
+    "source": "templates/01-control-console/src/components/ui/sidebar.tsx",
+    "sha256LF": "a0ebdc2eecc0ac620d56b77b30bc059d5a1f3c77e614586e45a73dfc31b55851"
+  },
+  "skeleton.tsx": {
+    "source": "templates/01-control-console/src/components/ui/skeleton.tsx",
+    "sha256LF": "4c2af7fa9c645358a0fb188779deab6f0b981733b62befc25e18aaebea1350dc"
+  },
+  "slider.tsx": {
+    "source": "templates/01-control-console/src/components/ui/slider.tsx",
+    "sha256LF": "51c26a6f6259c08bc850ade9249eaf4024a00c97cfcfaab65e8dd0ae2e65604e"
+  },
+  "switch.tsx": {
+    "source": "templates/01-control-console/src/components/ui/switch.tsx",
+    "sha256LF": "afd5b6e6b9c2bcd42ee164a39ca18c342b2d7a2dfedd29da3065dc37021090e8"
+  },
+  "table.tsx": {
+    "source": "templates/01-control-console/src/components/ui/table.tsx",
+    "sha256LF": "300dc171ff0e09543dce0787f43a3ceb0d168fa800eaecb98b6c5630f3c6d7e9"
+  },
+  "tabs.tsx": {
+    "source": "templates/01-control-console/src/components/ui/tabs.tsx",
+    "sha256LF": "b977274550595594055d850a16775c75761765e1cd76b4827e101c2f432762df"
+  },
+  "toggle-group.tsx": {
+    "source": "templates/01-control-console/src/components/ui/toggle-group.tsx",
+    "sha256LF": "f0dcdf5d73ec55d4700d530c86611d12dd9071f5cf04d5f2def16757f1381d37"
+  },
+  "toggle.tsx": {
+    "source": "templates/01-control-console/src/components/ui/toggle.tsx",
+    "sha256LF": "5fb58fc5f5da383322cbad37bfe275eec4a1b035efed9f922b4fb28cd2851040"
+  },
+  "tooltip.tsx": {
+    "source": "templates/01-control-console/src/components/ui/tooltip.tsx",
+    "sha256LF": "e94530dd6877132d5eda73f6fb0d217f345477232f140f2ca6e024d790177f6a"
+  }
+}

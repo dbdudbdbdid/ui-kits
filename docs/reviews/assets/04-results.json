@@ -1,0 +1,566 @@
+{
+  "checks": [
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "cobalt",
+      "geometry": {
+        "w": 1920,
+        "scroll": 1920,
+        "overflow": [],
+        "panel": [
+          [
+            721,
+            721
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 48,
+          "y": 100,
+          "width": 1532,
+          "height": 734,
+          "top": 100,
+          "right": 1580,
+          "bottom": 834,
+          "left": 48
+        },
+        "theme": "dark",
+        "accent": "cobalt"
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "signal",
+      "geometry": {
+        "w": 1920,
+        "scroll": 1920,
+        "overflow": [],
+        "panel": [
+          [
+            721,
+            721
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 48,
+          "y": 100,
+          "width": 1532,
+          "height": 734,
+          "top": 100,
+          "right": 1580,
+          "bottom": 834,
+          "left": 48
+        },
+        "theme": "dark",
+        "accent": "signal"
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "emerald",
+      "geometry": {
+        "w": 1920,
+        "scroll": 1920,
+        "overflow": [],
+        "panel": [
+          [
+            721,
+            721
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 48,
+          "y": 100,
+          "width": 1532,
+          "height": 734,
+          "top": 100,
+          "right": 1580,
+          "bottom": 834,
+          "left": 48
+        },
+        "theme": "dark",
+        "accent": "emerald"
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "mono",
+      "geometry": {
+        "w": 1920,
+        "scroll": 1920,
+        "overflow": [],
+        "panel": [
+          [
+            721,
+            721
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 48,
+          "y": 100,
+          "width": 1532,
+          "height": 734,
+          "top": 100,
+          "right": 1580,
+          "bottom": 834,
+          "left": 48
+        },
+        "theme": "dark",
+        "accent": "mono"
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "cobalt",
+      "geometry": {
+        "w": 1920,
+        "scroll": 1920,
+        "overflow": [],
+        "panel": [
+          [
+            721,
+            721
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 48,
+          "y": 100,
+          "width": 1532,
+          "height": 734,
+          "top": 100,
+          "right": 1580,
+          "bottom": 834,
+          "left": 48
+        },
+        "theme": "",
+        "accent": "cobalt"
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "signal",
+      "geometry": {
+        "w": 1920,
+        "scroll": 1920,
+        "overflow": [],
+        "panel": [
+          [
+            721,
+            721
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 48,
+          "y": 100,
+          "width": 1532,
+          "height": 734,
+          "top": 100,
+          "right": 1580,
+          "bottom": 834,
+          "left": 48
+        },
+        "theme": "",
+        "accent": "signal"
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "emerald",
+      "geometry": {
+        "w": 1920,
+        "scroll": 1920,
+        "overflow": [],
+        "panel": [
+          [
+            721,
+            721
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 48,
+          "y": 100,
+          "width": 1532,
+          "height": 734,
+          "top": 100,
+          "right": 1580,
+          "bottom": 834,
+          "left": 48
+        },
+        "theme": "",
+        "accent": "emerald"
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "mono",
+      "geometry": {
+        "w": 1920,
+        "scroll": 1920,
+        "overflow": [],
+        "panel": [
+          [
+            721,
+            721
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 48,
+          "y": 100,
+          "width": 1532,
+          "height": 734,
+          "top": 100,
+          "right": 1580,
+          "bottom": 834,
+          "left": 48
+        },
+        "theme": "",
+        "accent": "mono"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "cobalt",
+      "geometry": {
+        "w": 390,
+        "scroll": 390,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 157.5,
+          "width": 390,
+          "height": 446,
+          "top": 157.5,
+          "right": 390,
+          "bottom": 603.5,
+          "left": 0
+        },
+        "theme": "dark",
+        "accent": "cobalt"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "signal",
+      "geometry": {
+        "w": 390,
+        "scroll": 390,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 157.5,
+          "width": 390,
+          "height": 446,
+          "top": 157.5,
+          "right": 390,
+          "bottom": 603.5,
+          "left": 0
+        },
+        "theme": "dark",
+        "accent": "signal"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "emerald",
+      "geometry": {
+        "w": 390,
+        "scroll": 390,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 157.5,
+          "width": 390,
+          "height": 446,
+          "top": 157.5,
+          "right": 390,
+          "bottom": 603.5,
+          "left": 0
+        },
+        "theme": "dark",
+        "accent": "emerald"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "mono",
+      "geometry": {
+        "w": 390,
+        "scroll": 390,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 157.5,
+          "width": 390,
+          "height": 446,
+          "top": 157.5,
+          "right": 390,
+          "bottom": 603.5,
+          "left": 0
+        },
+        "theme": "dark",
+        "accent": "mono"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "cobalt",
+      "geometry": {
+        "w": 390,
+        "scroll": 390,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 157.5,
+          "width": 390,
+          "height": 446,
+          "top": 157.5,
+          "right": 390,
+          "bottom": 603.5,
+          "left": 0
+        },
+        "theme": "",
+        "accent": "cobalt"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "signal",
+      "geometry": {
+        "w": 390,
+        "scroll": 390,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 157.5,
+          "width": 390,
+          "height": 446,
+          "top": 157.5,
+          "right": 390,
+          "bottom": 603.5,
+          "left": 0
+        },
+        "theme": "",
+        "accent": "signal"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "emerald",
+      "geometry": {
+        "w": 390,
+        "scroll": 390,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 157.5,
+          "width": 390,
+          "height": 446,
+          "top": 157.5,
+          "right": 390,
+          "bottom": 603.5,
+          "left": 0
+        },
+        "theme": "",
+        "accent": "emerald"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "mono",
+      "geometry": {
+        "w": 390,
+        "scroll": 390,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 157.5,
+          "width": 390,
+          "height": 446,
+          "top": 157.5,
+          "right": 390,
+          "bottom": 603.5,
+          "left": 0
+        },
+        "theme": "",
+        "accent": "mono"
+      },
+      "violations": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "preset": "cobalt",
+      "geometry": {
+        "w": 320,
+        "scroll": 320,
+        "overflow": [],
+        "panel": [
+          [
+            567,
+            567
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "map": {
+          "x": 0,
+          "y": 178,
+          "width": 320,
+          "height": 446,
+          "top": 178,
+          "right": 320,
+          "bottom": 624,
+          "left": 0
+        },
+        "theme": "dark",
+        "accent": "cobalt"
+      },
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,13 @@
+{
+  "checks": [],
+  "errors": [],
+  "drive": true,
+  "focusAndEsc": true,
+  "release": true,
+  "macro": true,
+  "mission": [],
+  "map": true,
+  "numeric": [],
+  "plot": [],
+  "preferences": true
+}
