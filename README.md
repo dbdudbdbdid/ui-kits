@@ -1,8 +1,6 @@
 # UI Template Library
 
-三套可独立提取的专业工具模板：Vite + React + TypeScript + Tailwind CSS，原生 shadcn/ui（Radix / nova）、Recharts，数据表使用 TanStack Table v8。Zinc 基底、深浅主题、四套强调色、语义配色与本地 Inter / JetBrains Mono 统一沿用已验收的 01。
-
-已提供 01、02、03 三套模板，源码仓库：[ui-kits](https://github.com/dbdudbdbdid/ui-kits)。04 暂未安排。
+[ui-kits](https://github.com/dbdudbdbdid/ui-kits) 提供四套可独立提取的工具模板。每套都使用 Vite、React、TypeScript、Tailwind CSS 和原生 shadcn/ui（Radix / nova），内置 Zinc 深浅主题、四套强调色和本地 Inter / JetBrains Mono。图表使用 Recharts，数据看板的表格使用 TanStack Table v8。
 
 ## 选择模板
 
@@ -11,6 +9,7 @@
 | [01-control-console](templates/01-control-console) | 精密设备/任务控制台：实时双通道图表、参数下发、启停/急停、连接恢复、可折叠日志终端 | [README](templates/01-control-console/README.md) |
 | [02-tool-workbench](templates/02-tool-workbench) | 双栏任务工具：JSON 输入、校验/规范化/脱敏、进度与取消、结构化/JSON/日志结果、历史恢复、复制/导出 | [README](templates/02-tool-workbench/README.md) |
 | [03-data-dashboard](templates/03-data-dashboard) | 数据监控与管理：4 项 KPI/Sparkline、时间范围趋势、搜索/筛选/排序/分页、多选重试、CSV、详情编辑 Sheet | [README](templates/03-data-dashboard/README.md) |
+| [04-robot-console](templates/04-robot-console) | 轻量机器人网页控制台，支持 2D 导航与避障仿真、相机画中画、摇杆与键盘驾驶、航点巡检、动作宏和实时诊断 | [README](templates/04-robot-console/README.md) |
 
 ### 01 · Control Console
 
@@ -30,9 +29,23 @@
 
 [亮色预览](docs/reviews/assets/03-light.png) · [详情编辑](docs/reviews/assets/03-details.png) · [审查记录](docs/reviews/03-data-dashboard.md)
 
+### 04 · Robot Console
+
+![04 Robot Console 深色预览，展示导航地图、相机画中画、遥控面板和诊断日志](docs/reviews/assets/04-dark.png)
+
+[亮色预览](docs/reviews/assets/04-light.png) · [航点巡检](docs/reviews/assets/04-mission.png) · [相机主视口](docs/reviews/assets/04-camera.png) · [窄屏预览](docs/reviews/assets/04-390-dark.png) · [审查记录](docs/reviews/04-robot-console.md)
+
 ## 一行拉取到业务项目
 
-下列命令直接提取 02 模板；目录名也可替换为 01-control-console 或 03-data-dashboard。
+选择一条命令，将所需模板拉取到新目录 `./frontend`。
+
+**04 机器人控制台**
+
+```sh
+npx degit dbdudbdbdid/ui-kits/templates/04-robot-console ./frontend
+```
+
+**02 工具工作台**（也可将目录名换成 `01-control-console` 或 `03-data-dashboard`）
 
 ```sh
 npx degit dbdudbdbdid/ui-kits/templates/02-tool-workbench ./frontend
@@ -50,11 +63,21 @@ npm run dev
 
 ## 接入真实 HTTP / WebSocket
 
-1. 保持 src/services/contracts.ts 的领域接口不变，只替换 src/services/adapter.ts 的实现。
+1. 保持 `src/services/contracts.ts` 的领域接口不变。01–03 可直接替换 `src/services/adapter.ts`，04 可单独替换对应的传输适配器。
 2. 保留同名 adapter 导出、稳定的 getSnapshot()、subscribe() 清理函数和 dispatch()。在 Adapter 内处理 API 地址、鉴权、DTO 转换、验证、查询与持久化。
 3. 把异步命令换成真实请求/订阅，传递 AbortSignal，成功确认后更新快照；失败保留可恢复的参数或草稿。具体命令见各模板 README。
 
-组件只展示快照并发布动作。Mock、筛选、排序、分页、导出和业务副作用都在 Adapter，真实后端无需侵入 UI。示例端点不会收到网络请求；Mock 不能替代设备安全联锁或生产任务服务。
+### 04 机器人接入
+
+默认使用 `mockAdapter.ts` 本地仿真。点击顶栏主机名即可选择 ROSBridge 或 Custom WS 并填写地址。要更改启动时的连接方式，可在模板的 `.env.local` 配置以下变量，然后重启 Vite。
+
+| 模式 | 启动配置 | 适配器与接入点 |
+| --- | --- | --- |
+| Mock | `VITE_ROBOT_PROTOCOL=mock` | `mockAdapter.ts` 提供地图、驾驶、巡检和动作仿真 |
+| ROSBridge | `VITE_ROBOT_PROTOCOL=rosbridge`，`VITE_ROS_URL=ws://localhost:9090` | `rosbridgeAdapter.ts` 映射 ROS 2 地图、里程计、激光、速度和位姿话题 |
+| Custom WS | `VITE_ROBOT_PROTOCOL=ws`，`VITE_WS_URL=ws://localhost:8000/robot` | `wsAdapter.ts` 收发 JSON 命令和状态增量 |
+
+保留 `contracts.ts` 的 `RobotAdapter` 契约与 `adapter.ts` 的统一导出。接实机前，按[机器人接入指南](templates/04-robot-console/README.md)核对坐标系、急停服务、动作取消和状态回执。网页急停可立即锁定本地命令，实机仍需控制器独立处理失联停车和硬件急停。
 
 ## 修改默认强调色
 
@@ -62,7 +85,7 @@ npm run dev
 
 在单独提取的模板内，修改两处：
 
-1. src/services/adapter.ts 中初始 accent = "cobalt"（01 为 storedAccent），改为目标预设。
+1. 将 `src/services/adapter.ts` 中的默认预设 `cobalt` 改为目标值（01 为 `storedAccent`，04 的回退值位于 `src/services/mockAdapter.ts`）。
 2. index.html 中首屏 data-accent 和无效存储值回退的 cobalt，改成同一预设；保留四项允许列表。
 
 已有偏好会覆盖默认值，验证时清除该模板的 accent key 或使用新浏览器会话：
@@ -72,6 +95,7 @@ npm run dev
 | 01 | field-console-accent-v1 |
 | 02 | tool-workbench-accent-v1 |
 | 03 | data-dashboard-accent-v1 |
+| 04 | robot-console-accent-v1 |
 
 品牌色值、Zinc 与语义颜色位于模板内 src/styles/accents.css。库内维护时编辑 packages/tokens/accents.css 后运行 npm run tokens:sync；tokens.css 保存官方主题变量框架。同步生成的样式随模板提交，提取后不再需要同步脚本。
 
@@ -83,9 +107,10 @@ npm run dev
 npm run dev:01
 npm run dev:02
 npm run dev:03
+npm --prefix templates/04-robot-console run dev -- --port 5176
 ```
 
-在不同终端启动，分别使用 localhost:5173、5174、5175。
+在不同终端启动，01–04 分别使用 5173、5174、5175、5176 端口。
 
 ```sh
 npm run tokens:sync
@@ -95,7 +120,15 @@ npm run typecheck
 npm test
 ```
 
-build/typecheck/test 会依次检查 01–03。02 的 5 项、03 的 7 项 Adapter 测试、独立副本构建、多主题 axe 与浏览器交互结果记录在 docs/reviews/；浏览器核验环境为本机 Edge，未声称覆盖真实后端或所有浏览器。
+根目录的 build、typecheck 和 test 依次检查 01–03。04 可在仓库根目录单独验证。
+
+```sh
+npm --prefix templates/04-robot-console run build
+npm --prefix templates/04-robot-console run typecheck
+npm --prefix templates/04-robot-console test
+```
+
+各模板的独立构建、Adapter 测试、axe 检查和浏览器交互结果见 [docs/reviews](docs/reviews/)。
 
 ## 结构与来源
 
@@ -105,6 +138,7 @@ scripts/sync-tokens.mjs         同步、检查模板内独立样式副本
 templates/01-control-console/
 templates/02-tool-workbench/
 templates/03-data-dashboard/
+templates/04-robot-console/
 templates/04-project-showcase/  尚未实现的目录骨架
 docs/reviews/                   审查、截图与机器结果
 docs/shadcn-source.json         原语来源、CLI 命令与校验值
