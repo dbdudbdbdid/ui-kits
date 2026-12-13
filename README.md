@@ -9,7 +9,7 @@
 | [01-control-console](templates/01-control-console) | 精密设备/任务控制台：实时双通道图表、参数下发、启停/急停、连接恢复、可折叠日志终端 | [README](templates/01-control-console/README.md) |
 | [02-tool-workbench](templates/02-tool-workbench) | 双栏任务工具：JSON 输入、校验/规范化/脱敏、进度与取消、结构化/JSON/日志结果、历史恢复、复制/导出 | [README](templates/02-tool-workbench/README.md) |
 | [03-data-dashboard](templates/03-data-dashboard) | 数据监控与管理：4 项 KPI/Sparkline、时间范围趋势、搜索/筛选/排序/分页、多选重试、CSV、详情编辑 Sheet | [README](templates/03-data-dashboard/README.md) |
-| [04-robot-console](templates/04-robot-console) | 轻量机器人网页控制台，支持 2D 导航与避障仿真、相机画中画、摇杆与键盘驾驶、航点巡检、动作宏和实时诊断 | [README](templates/04-robot-console/README.md) |
+| [04-robot-console](templates/04-robot-console) | 复合机器人控制台，支持移动底盘、固定单臂与移动双臂，集成 2D 导航、Three.js 实时 3D 视口、点动示教、协同任务和遥测诊断 | [README](templates/04-robot-console/README.md) |
 
 ### 01 · Control Console
 
@@ -31,21 +31,23 @@
 
 ### 04 · Robot Console
 
-![04 Robot Console 深色预览，展示导航地图、相机画中画、遥控面板和诊断日志](docs/reviews/assets/04-dark.png)
+默认以移动双臂 Mock 启动，无需连接设备。顶栏可切换为纯底盘或固定六轴臂，工作区随硬件配置变化。在 **Base** 中驾驶和规划航点，在 **Arms** 中点动、示教并查看夹爪与末端力，在 **Mission** 中运行巡检或双臂协同任务。
 
-[亮色预览](docs/reviews/assets/04-light.png) · [航点巡检](docs/reviews/assets/04-mission.png) · [相机主视口](docs/reviews/assets/04-camera.png) · [窄屏预览](docs/reviews/assets/04-390-dark.png) · [审查记录](docs/reviews/04-robot-console.md)
+![04 Robot Console 移动双臂 3D 模型、相机画中画、力控工具与实时遥测](docs/reviews/assets/04-arms-3d.png)
 
-## 一行拉取到业务项目
+Three.js 根据安装位置和连杆长度在本地生成模型，可与相机画面互换。无需下载 URDF、STL 或外部纹理。WebGL2 不可用时自动切换到二维视图。
 
-选择一条命令，将所需模板拉取到新目录 `./frontend`。
+[导航地图](docs/reviews/assets/04-dark.png) · [协同任务与航点](docs/reviews/assets/04-mission.png) · [亮色预览](docs/reviews/assets/04-light.png) · [审查记录](docs/reviews/04-robot-console.md)
 
-**04 机器人控制台**
+单独拉取 04 到新目录即可使用内置仿真。
 
 ```sh
 npx degit dbdudbdbdid/ui-kits/templates/04-robot-console ./frontend
 ```
 
-**02 工具工作台**（也可将目录名换成 `01-control-console` 或 `03-data-dashboard`）
+## 一行拉取到业务项目
+
+04 的命令见[机器人控制台预览](#04--robot-console)。拉取其他模板时，将下方命令中的 `02-tool-workbench` 换成所需目录名，例如 `01-control-console` 或 `03-data-dashboard`。
 
 ```sh
 npx degit dbdudbdbdid/ui-kits/templates/02-tool-workbench ./frontend
@@ -73,9 +75,9 @@ npm run dev
 
 | 模式 | 启动配置 | 适配器与接入点 |
 | --- | --- | --- |
-| Mock | `VITE_ROBOT_PROTOCOL=mock` | `mockAdapter.ts` 提供地图、驾驶、巡检和动作仿真 |
-| ROSBridge | `VITE_ROBOT_PROTOCOL=rosbridge`，`VITE_ROS_URL=ws://localhost:9090` | `rosbridgeAdapter.ts` 映射 ROS 2 地图、里程计、激光、速度和位姿话题 |
-| Custom WS | `VITE_ROBOT_PROTOCOL=ws`，`VITE_WS_URL=ws://localhost:8000/robot` | `wsAdapter.ts` 收发 JSON 命令和状态增量 |
+| Mock | `VITE_ROBOT_PROTOCOL=mock` | `mockAdapter.ts` 提供底盘、机械臂与协同任务仿真，`manipulation.ts` 定义硬件预设 |
+| ROSBridge | `VITE_ROBOT_PROTOCOL=rosbridge`，`VITE_ROS_URL=ws://localhost:9090` | `rosbridgeAdapter.ts` 映射地图、里程计、激光、速度、位姿和双臂关节状态，动作与急停需对接机器人端网关 |
+| Custom WS | `VITE_ROBOT_PROTOCOL=ws`，`VITE_WS_URL=ws://localhost:8000/robot` | `wsAdapter.ts` 收发 JSON 命令与状态，网关按 `RobotCapabilities` 返回硬件配置及对应的机械臂反馈 |
 
 保留 `contracts.ts` 的 `RobotAdapter` 契约与 `adapter.ts` 的统一导出。接实机前，按[机器人接入指南](templates/04-robot-console/README.md)核对坐标系、急停服务、动作取消和状态回执。网页急停可立即锁定本地命令，实机仍需控制器独立处理失联停车和硬件急停。
 
