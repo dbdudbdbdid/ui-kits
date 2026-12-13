@@ -1,4 +1,4 @@
-import type { Transport, Command, RobotData } from "./contracts";
+import type { Transport, Command } from "./contracts";
 export type Receive = Parameters<Transport["connect"]>[1];
 export function socketTransport(
   open: (write: (value: unknown) => void) => void,
@@ -40,7 +40,7 @@ export function socketTransport(
   };
 }
 export function receiveState(msg: Record<string, unknown>, receive: Receive) {
-  const state = msg as Partial<RobotData> & { latched?: boolean; log?: string };
+  const state = msg as Parameters<Receive>[0];
   if (state.map) {
     if (
       state.map.width * state.map.height !== state.map.data.length ||
@@ -49,9 +49,33 @@ export function receiveState(msg: Record<string, unknown>, receive: Receive) {
       throw Error();
     state.map = { ...state.map, data: Int8Array.from(state.map.data) };
   }
+  if (
+    state.arms &&
+    !state.arms.every(
+      (a) =>
+        a.id &&
+        a.tcp.length === 6 &&
+        a.joints.length === a.torques.length &&
+        [
+          ...a.joints,
+          ...a.tcp,
+          ...a.torques,
+          a.force,
+          a.speed,
+          a.opening,
+          a.target,
+        ].every(Number.isFinite) &&
+        Array.isArray(a.poses),
+    )
+  )
+    throw Error("Malformed arm snapshot");
   const patch: Parameters<Receive>[0] = {};
   for (const key of [
     "latched",
+    "arms",
+    "capabilities",
+    "sequence",
+    "subsystem",
     "mode",
     "action",
     "mission",
@@ -60,6 +84,7 @@ export function receiveState(msg: Record<string, unknown>, receive: Receive) {
     "goal",
     "telemetry",
     "video",
+    "secondaryVideo",
     "fps",
     "scan",
     "map",
@@ -70,7 +95,11 @@ export function receiveState(msg: Record<string, unknown>, receive: Receive) {
 }
 export const wsAdapter = () =>
   socketTransport(
-    (write) => write({ type: "subscribe", topics: ["state", "video", "logs"] }),
+    (write) =>
+      write({
+        type: "subscribe",
+        topics: ["state", "video", "logs", "capabilities", "arms", "sequence"],
+      }),
     (msg, receive) => {
       if (msg.type === "state")
         receiveState(msg.data as Record<string, unknown>, receive);

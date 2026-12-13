@@ -1,3 +1,79 @@
+export interface JointSpec {
+  name: string;
+  min: number;
+  max: number;
+  home: number;
+}
+export interface RobotCapabilities {
+  base?: { enabled: boolean; holonomic?: boolean };
+  arms: Array<{
+    id: string;
+    label: string;
+    dof: number;
+    /** XYZ from chassis origin in mm, Z up. Yaw in degrees. */
+    mountOffset?: [number, number, number];
+    mountYaw?: number;
+    /** Six main links, from the rotary pedestal to the wrist flange (mm). */
+    linkLengths?: [number, number, number, number, number, number];
+    joints: JointSpec[];
+    endEffector: "gripper" | "force-tool" | "io";
+  }>;
+}
+export type ArmSpec = RobotCapabilities["arms"][number];
+export type Workspace = "Base" | "Arms" | "Mission";
+export type ArmView =
+  "Head RGB" | "Left Wrist" | "Right Wrist" | "Tag / Overlay" | "Joint view";
+export type ToolPose = [number, number, number, number, number, number];
+export interface Teaching {
+  id: number;
+  joints: number[];
+  tcp: ToolPose;
+}
+export interface Jog {
+  space: "Joint" | "Cartesian";
+  frame: "Base" | "Tool";
+  axis: number;
+  sign: 1 | -1;
+  step: number;
+}
+export interface ArmState {
+  id: string;
+  enabled: boolean;
+  fault: string | null;
+  speed: number;
+  joints: number[];
+  tcp: ToolPose;
+  torques: number[];
+  force: number;
+  target: number;
+  active: boolean;
+  opening: number;
+  jog: Jog | null;
+  move: { kind: "Home" | "MoveJ" | "MoveL"; to: Teaching } | null;
+  poses: Teaching[];
+}
+export interface Sequence {
+  initialJoints?: Record<string, number[]>;
+  steps: string[];
+  index: number;
+  elapsed: number;
+  state: WaypointMission["state"];
+}
+export type ArmCommand =
+  | {
+      type: "arm";
+      id: string;
+      op: "enable" | "disable" | "clear-fault" | "home" | "record" | "stop";
+    }
+  | {
+      type: "arm";
+      id: string;
+      op: "speed" | "opening" | "target" | "delete" | "MoveJ" | "MoveL";
+      value: number;
+    }
+  | { type: "arm"; id: string; op: "active"; value: boolean }
+  | { type: "arm"; id: string; op: "jog"; value: Jog };
+export type ArmSample = Record<string, { torques: number[]; force: number }>;
 export type Protocol = "Mock" | "ROSBridge" | "Custom WS";
 export type Mode = "Manual" | "Nav" | "Idle";
 export type MapTool = "Pan" | "2D Pose" | "Nav Goal" | "Waypoint";
@@ -67,6 +143,7 @@ export interface LogEntry {
   time: number;
   level: "INFO" | "WARN" | "ERROR";
   source: string;
+  subsystem: "BASE" | "ARMS" | "SAFETY";
   message: string;
 }
 export interface EstopState {
@@ -75,6 +152,9 @@ export interface EstopState {
   releasing: boolean;
 }
 export interface RobotData {
+  capabilities: RobotCapabilities;
+  arms: ArmState[];
+  sequence: Sequence;
   map: MapGrid;
   pose: Pose2D;
   scan: LaserScan;
@@ -85,6 +165,7 @@ export interface RobotData {
   mode: Mode;
   telemetry: TelemetrySnapshot;
   video?: string;
+  secondaryVideo?: string;
   fps: number;
 }
 export interface Snapshot extends RobotData {
@@ -96,7 +177,11 @@ export interface Snapshot extends RobotData {
   linearLimit: number;
   angularLimit: number;
   logs: LogEntry[];
-  samples: Sample[];
+  samples: (Sample & { arms: ArmSample })[];
+  hardware: string;
+  awaiting: "arms" | "base" | "sequence" | null;
+  workspace: Workspace;
+  selected: string;
   notice: string;
   theme: "dark" | "light";
   accent: AccentPreset;
@@ -104,7 +189,11 @@ export interface Snapshot extends RobotData {
     previewAccent: AccentPreset | null;
     tool: MapTool;
     stream: VideoStream;
-    panel: "Control" | "Mission";
+    armView: ArmView;
+    mini: boolean;
+    mapView: boolean;
+    source: "ALL" | LogEntry["subsystem"];
+    joint: number;
     swapped: boolean;
     collapsed: boolean;
     drawer: boolean;
@@ -112,7 +201,7 @@ export interface Snapshot extends RobotData {
     level: "ALL" | LogEntry["level"];
     keyword: string;
     follow: boolean;
-    channel: "angular" | "current";
+    channel: "angular" | "current" | "arm";
     settings: boolean;
     sidebar: boolean;
   };
@@ -129,6 +218,10 @@ type SimpleCommand =
   | "theme"
   | "stop-nav";
 export type Command =
+  | ArmCommand
+  | { type: "workspace"; value: Workspace }
+  | { type: "preset" | "select-arm"; value: string }
+  | { type: "sequence"; value: "Start" | "Pause" | "Cancel" }
   | { [K in SimpleCommand]: { type: K } }[SimpleCommand]
   | { type: "mission"; value: "Start" | "Pause" | "Cancel" }
   | { type: "loop"; value: boolean }
@@ -152,6 +245,7 @@ export interface RobotAdapter {
     light: string;
     dark: string;
   }[];
+  hardware: readonly string[];
   actions: readonly ActionDefinition[];
   endpoints: Record<Protocol, string>;
   filteredLogs(): LogEntry[];
@@ -160,7 +254,12 @@ export interface Transport {
   connect(
     url: string,
     receive: (
-      data: Partial<RobotData> & { latched?: boolean; log?: string },
+      data: Partial<RobotData> & {
+        latched?: boolean;
+        log?: string;
+        subsystem?: LogEntry["subsystem"];
+        jointFrame?: Record<string, { angle: number; torque?: number }>;
+      },
     ) => void,
     closed: (message: string) => void,
   ): void;

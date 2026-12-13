@@ -7,12 +7,14 @@ import {
   useRef,
 } from "react";
 import {
+  Box,
   BatteryFull,
   ChartSpline,
   ChevronDown,
   ChevronUp,
   Copy,
   Gamepad2,
+  Bot,
   Map,
   MapPinned,
   Moon,
@@ -72,7 +74,17 @@ import {
 import { AccentPicker } from "./components/accent-picker";
 import { adapter, dispatch, input } from "./services/adapter";
 import type { Snapshot, Mode, Protocol } from "./services/contracts";
-import Stage from "./components/stage";
+import { baseActive, baseLocked, workspaces } from "./services/manipulation";
+const ArmPanel = lazy(() =>
+  import("./components/arms").then((m) => ({ default: m.ArmPanel })),
+);
+const ArmToolbar = lazy(() =>
+  import("./components/arms").then((m) => ({ default: m.ArmToolbar })),
+);
+const ArmStage = lazy(() =>
+  import("./components/arm-stage").then((m) => ({ default: m.ArmStage })),
+);
+const Stage = lazy(() => import("./components/stage"));
 import { Panel } from "./components/panel";
 const Plot = lazy(() => import("./components/plot"));
 const ui = (value: Partial<Snapshot["ui"]>) => dispatch({ type: "ui", value });
@@ -87,12 +99,12 @@ function Diagnostics({ s }: { s: Snapshot }) {
   const logs = adapter.filteredLogs();
   useEffect(() => {
     if (box.current && follow) box.current.scrollTop = box.current.scrollHeight;
-  }, [drawer, diagnostics, level, keyword, follow, s.logs]);
+  }, [drawer, diagnostics, level, keyword, follow, s.ui.source, s.logs]);
   return (
     <Tabs
       className={
         "min-w-0 shrink-0 gap-0 border-t bg-card " +
-        (drawer ? "h-[218px]" : "h-11")
+        (drawer ? "h-[280px] sm:h-[218px]" : "h-11")
       }
       value={diagnostics === "System Logs" ? "logs" : diagnostics}
       onValueChange={(v) =>
@@ -152,13 +164,32 @@ function Diagnostics({ s }: { s: Snapshot }) {
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
+          <Select
+            value={s.ui.source}
+            onValueChange={(v) => ui({ source: v as Snapshot["ui"]["source"] })}
+          >
+            <SelectTrigger
+              size="sm"
+              aria-label="Log source"
+              className="h-7 data-font text-[10px]"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {["ALL", "BASE", "ARMS", "SAFETY"].map((v) => (
+                <SelectItem key={v} value={v}>
+                  {v === "ALL" ? "All sources" : v}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <Input
             name="keyword"
             autoComplete="off"
             placeholder="Filter logs…"
             value={keyword}
             aria-label="Filter logs"
-            className="order-last h-7 w-full text-xs sm:order-none sm:w-52"
+            className="order-last h-7 w-full text-xs sm:order-none sm:w-40 lg:w-52"
             onChange={(e) => ui({ keyword: e.target.value })}
           />
           <Button
@@ -349,6 +380,8 @@ export default function App() {
       input.release();
     };
   }, []);
+  const hasBase = !!s.capabilities.base?.enabled,
+    arms = s.workspace === "Arms" || !hasBase;
   const online = s.connection === "Online";
   return (
     <TooltipProvider>
@@ -356,7 +389,7 @@ export default function App() {
         href="#stage"
         className="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-card focus:p-3"
       >
-        Skip to map
+        Skip to viewport
       </a>
       <SidebarProvider
         open={u.sidebar}
@@ -384,18 +417,22 @@ export default function App() {
             <SidebarMenu>
               {(
                 [
-                  [
-                    "Drive",
-                    Gamepad2,
-                    () => ui({ panel: "Control", swapped: false }),
-                    u.panel === "Control",
-                  ],
-                  [
-                    "Patrol",
-                    MapPinned,
-                    () => ui({ panel: "Mission", swapped: false }),
-                    u.panel === "Mission",
-                  ],
+                  ...workspaces(s.capabilities).map(
+                    (w) =>
+                      [
+                        w,
+                        w === "Base"
+                          ? Gamepad2
+                          : w === "Arms"
+                            ? Bot
+                            : MapPinned,
+                        () => {
+                          input.release();
+                          dispatch({ type: "workspace", value: w });
+                        },
+                        s.workspace === w,
+                      ] as const,
+                  ),
                   [
                     "Diagnostics",
                     Terminal,
@@ -445,7 +482,7 @@ export default function App() {
           </SidebarFooter>
         </Sidebar>
         <SidebarInset className="min-w-0 overflow-hidden">
-          <header className="flex shrink-0 flex-wrap items-center gap-2 border-b px-2 py-2 sm:px-4 xl:h-14 xl:gap-5">
+          <header className="flex shrink-0 flex-wrap items-center gap-2 border-b px-2 py-2 sm:px-4 2xl:min-h-14 2xl:gap-3">
             <SidebarTrigger />
             <Button
               variant="ghost"
@@ -470,28 +507,101 @@ export default function App() {
               <span className="sr-only">Choose connection</span>
               <ChevronDown />
             </Button>
+            {s.protocol === "Mock" && (
+              <Select
+                value={s.hardware}
+                onValueChange={(value) => {
+                  input.release();
+                  dispatch({ type: "preset", value });
+                }}
+              >
+                <SelectTrigger
+                  aria-label="Hardware preset"
+                  size="sm"
+                  className="order-2 min-w-0 max-w-full text-xs sm:order-none"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {adapter.hardware.map((v) => (
+                    <SelectItem key={v} value={v}>
+                      {v}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
             <ToggleGroup
-              className="order-3 sm:order-none"
+              aria-label="Workspace"
+              type="single"
               variant="outline"
               size="sm"
-              type="single"
-              value={s.mode}
-              aria-label="Operating mode"
+              className="order-3 sm:order-none"
+              value={s.workspace}
               onValueChange={(v) => {
                 if (v) {
                   input.release();
-                  dispatch({ type: "mode", value: v as Mode });
+                  dispatch({
+                    type: "workspace",
+                    value: v as Snapshot["workspace"],
+                  });
                 }
               }}
-              disabled={!online || estop.latched}
             >
-              {["Manual", "Nav", "Idle"].map((v) => (
-                <ToggleGroupItem className="text-xs" key={v} value={v}>
-                  {v}
+              {workspaces(s.capabilities).map((w) => (
+                <ToggleGroupItem className="text-xs" key={w} value={w}>
+                  {w}
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
-            <div className="order-last flex w-full flex-wrap items-center gap-x-5 gap-y-1 data-font text-[11px] sm:justify-center xl:order-none xl:w-auto xl:flex-1">
+            {hasBase && (
+              <span
+                className="order-4 flex items-center gap-1.5 data-font text-[11px] sm:order-none"
+                title={
+                  baseLocked(s)
+                    ? "Drive inhibited by arm or sequence"
+                    : "Chassis status"
+                }
+              >
+                <span
+                  className={
+                    "size-1.5 rounded-full " +
+                    (baseActive(s) && s.sequence.state !== "Paused"
+                      ? "bg-[var(--status-connecting)]"
+                      : "bg-muted-foreground")
+                  }
+                />
+                {!online
+                  ? "Base offline"
+                  : baseActive(s) && s.sequence.state !== "Paused"
+                    ? "Base Active"
+                    : "Base Parked"}
+              </span>
+            )}
+            {s.workspace === "Base" && (
+              <ToggleGroup
+                className="order-5 sm:order-none"
+                variant="outline"
+                size="sm"
+                type="single"
+                value={s.mode}
+                aria-label="Operating mode"
+                onValueChange={(v) => {
+                  if (v) {
+                    input.release();
+                    dispatch({ type: "mode", value: v as Mode });
+                  }
+                }}
+                disabled={!online || estop.latched || baseLocked(s)}
+              >
+                {["Manual", "Nav", "Idle"].map((v) => (
+                  <ToggleGroupItem className="text-xs" key={v} value={v}>
+                    {v}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            )}
+            <div className="order-last flex w-full flex-wrap items-center gap-x-5 gap-y-1 data-font text-[11px] sm:justify-center 2xl:order-none 2xl:w-auto 2xl:flex-1">
               {(
                 [
                   [
@@ -503,17 +613,19 @@ export default function App() {
                   [Scan, t.confidence.toFixed(1) + "%", "Localization"],
                   [Radio, t.linear.toFixed(2) + " m/s", "Speed"],
                 ] as const
-              ).map(([Icon, value, name]) => (
-                <span
-                  className="flex items-center gap-1.5"
-                  key={name}
-                  title={name}
-                >
-                  <Icon className="size-4 text-muted-foreground" />
-                  <span className="sr-only">{name}</span>
-                  {online ? value : "—"}
-                </span>
-              ))}
+              )
+                .filter(([, , name]) => hasBase || name === "Latency")
+                .map(([Icon, value, name]) => (
+                  <span
+                    className="flex items-center gap-1.5"
+                    key={name}
+                    title={name}
+                  >
+                    <Icon className="size-4 text-muted-foreground" />
+                    <span className="sr-only">{name}</span>
+                    {online ? value : "—"}
+                  </span>
+                ))}
             </div>
             <Button
               key={String(estop.latched)}
@@ -547,34 +659,85 @@ export default function App() {
               <div
                 id="stage"
                 tabIndex={-1}
-                className="flex h-[490px] min-w-0 flex-col lg:h-full lg:min-h-0"
+                className={
+                  "flex h-[540px] min-w-0 flex-col lg:h-full lg:min-h-0 " +
+                  (arms || !u.mapView ? "max-sm:h-[670px]" : "")
+                }
               >
-                <div className="flex h-11 shrink-0 items-center gap-2 border-b px-3">
-                  <Map className="size-4 text-muted-foreground" />
-                  <h1 className="text-sm font-semibold">
-                    {u.swapped ? u.stream : "Navigation"}
-                  </h1>
-                  <span className="data-font text-[11px] text-muted-foreground">
-                    {s.map.name}
-                  </span>
-                  <span className="ml-auto hidden items-center gap-2 text-[11px] text-muted-foreground md:flex">
-                    <span className="size-1.5 rounded-full bg-cyan-400" />
-                    Laser scan
-                    <span className="ml-3 w-4 border-t-2 border-dashed border-primary" />
-                    Waypoints
-                    <span className="ml-3 w-4 border-t-2 border-primary" />
-                    Planned path
-                  </span>
-                </div>
-                <div className="min-h-0 flex-1">
-                  <Stage s={s} />
-                </div>
+                {arms || !u.mapView ? (
+                  <Suspense
+                    fallback={<p role="status">Loading robot viewport…</p>}
+                  >
+                    {arms ? (
+                      <ArmToolbar s={s} />
+                    ) : (
+                      <div className="flex h-11 shrink-0 items-center gap-3 border-b px-3">
+                        <Box className="size-4 text-muted-foreground" />
+                        <h1 className="truncate text-sm font-semibold">
+                          {s.hardware}
+                        </h1>
+                        <Button
+                          size="sm"
+                          className="ml-auto"
+                          variant="outline"
+                          onClick={() => ui({ mapView: true })}
+                        >
+                          <Map />
+                          Navigation
+                        </Button>
+                      </div>
+                    )}
+                    <ArmStage key={s.hardware + s.workspace} s={s} />
+                  </Suspense>
+                ) : (
+                  <>
+                    <div className="flex h-11 shrink-0 items-center gap-2 border-b px-3">
+                      <Map className="size-4 text-muted-foreground" />
+                      <h1 className="text-sm font-semibold">
+                        {u.swapped ? u.stream : "Navigation"}
+                      </h1>
+                      <span className="min-w-0 truncate data-font text-[11px] text-muted-foreground">
+                        {s.map.name}
+                      </span>
+                      <span className="ml-auto hidden items-center gap-2 text-[11px] text-muted-foreground md:flex">
+                        <span className="size-1.5 rounded-full bg-cyan-400" />
+                        Laser scan
+                        <span className="ml-3 w-4 border-t-2 border-dashed border-primary" />
+                        Waypoints
+                        <span className="ml-3 w-4 border-t-2 border-primary" />
+                        Planned path
+                      </span>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="ml-auto md:ml-0"
+                        onClick={() => ui({ mapView: false, mini: true })}
+                      >
+                        <Box />
+                        3D Model
+                      </Button>
+                    </div>
+                    <div className="min-h-0 flex-1">
+                      <Suspense fallback={<p role="status">Loading map…</p>}>
+                        <Stage s={s} />
+                      </Suspense>
+                    </div>
+                  </>
+                )}
               </div>
               <aside
                 aria-label="Robot controls"
                 className="min-h-0 min-w-0 border-l"
               >
-                <Panel s={s} />
+                {arms ? (
+                  <Suspense
+                    fallback={<p role="status">Loading arm controls…</p>}
+                  >
+                    <ArmPanel key={s.hardware + s.workspace} s={s} />
+                  </Suspense>
+                ) : (
+                  <Panel s={s} />
+                )}
               </aside>
             </div>
             <Diagnostics s={s} />

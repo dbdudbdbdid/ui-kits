@@ -1,5 +1,6 @@
 import type {
   RobotAdapter,
+  RobotCapabilities,
   Command,
   MapGrid,
   Pose2D,
@@ -11,6 +12,22 @@ import type {
   LogEntry,
   RobotData,
 } from "./contracts";
+import {
+  profiles,
+  validConfig,
+  workspaces,
+  newSequence,
+  newArm,
+  applyArm,
+  tickArm,
+  lockArm,
+  stopped,
+  baseLocked,
+  baseActive,
+  armLocked,
+  inSequence,
+} from "./manipulation";
+import { intersectsModel } from "./kinematics";
 export const zero: TwistCommand = { x: 0, y: 0, z: 0 };
 const home = { x: 4.5, y: 3.5, yaw: 0 };
 const start = { x: 11.5, y: 7.5, yaw: 0.48 };
@@ -50,16 +67,6 @@ const actions: ActionDefinition[] = [
     max: 360,
     unit: "°",
     duration: 4,
-  },
-  {
-    id: "gripper",
-    name: "Gripper Toggle",
-    parameter: "Force",
-    value: 15,
-    min: 1,
-    max: 40,
-    unit: "N",
-    duration: 2,
   },
   {
     id: "imu",
@@ -223,7 +230,12 @@ function persist(key: string, v: string) {
 }
 export function createMockAdapter(
   factory?: (p: Protocol) => Transport,
-  options?: { protocol?: Protocol; ros?: string; ws?: string },
+  options?: {
+    protocol?: Protocol;
+    ros?: string;
+    ws?: string;
+    capabilities?: RobotCapabilities;
+  },
 ) {
   const endpoints = {
     Mock: "Atlas 07",
@@ -242,16 +254,35 @@ export function createMockAdapter(
     clock = time,
     lastDrive = 0,
     actionTime = 0,
-    charge = 0,
-    gripped = false;
+    charge = 0;
   const entry = (
     source: string,
     message: string,
     level: LogEntry["level"] = "INFO",
     at = Date.now(),
-  ) => ({ source, message, level, time: at, id: ++counter });
+    subsystem: LogEntry["subsystem"] = source === "safety"
+      ? "SAFETY"
+      : source === "arms"
+        ? "ARMS"
+        : "BASE",
+  ) => ({ source, subsystem, message, level, time: at, id: ++counter });
+  const hardware = options?.capabilities
+    ? ["Custom", ...Object.keys(profiles)]
+    : Object.keys(profiles);
+  const capabilities = options?.capabilities ?? profiles[hardware[0]];
+  if (!validConfig(capabilities)) throw Error("Invalid hardware configuration");
+  function layout(c: RobotCapabilities) {
+    return {
+      capabilities: c,
+      arms: c.arms.map(newArm),
+      sequence: newSequence(c),
+      workspace: workspaces(c)[0],
+      selected: c.arms[0]?.id ?? "",
+    };
+  }
   const saved = preference("accent");
   const initial: RobotData = {
+    ...layout(capabilities),
     map,
     pose: start,
     scan: scan(map, start),
@@ -286,6 +317,9 @@ export function createMockAdapter(
   };
   let s: Snapshot = {
     ...initial,
+    ...layout(capabilities),
+    awaiting: null,
+    hardware: options?.capabilities ? "Custom" : hardware[0],
     protocol: "Mock",
     host: endpoints.Mock,
     connection: "Online",
@@ -300,7 +334,11 @@ export function createMockAdapter(
       previewAccent: null,
       tool: "Pan",
       stream: "Front RGB",
-      panel: "Control",
+      armView: "Head RGB",
+      mapView: true,
+      mini: true,
+      source: "ALL",
+      joint: 0,
       swapped: false,
       collapsed: false,
       drawer: true,
@@ -308,7 +346,7 @@ export function createMockAdapter(
       level: "ALL",
       keyword: "",
       follow: true,
-      channel: "angular",
+      channel: capabilities.base?.enabled ? "angular" : "arm",
       settings: false,
       sidebar: false,
     },
@@ -354,9 +392,13 @@ export function createMockAdapter(
     source: string,
     message: string,
     level: LogEntry["level"] = "INFO",
+    subsystem?: LogEntry["subsystem"],
   ) {
     emit({
-      logs: [...s.logs.slice(-299), entry(source, message, level)],
+      logs: [
+        ...s.logs.slice(-299),
+        entry(source, message, level, Date.now(), subsystem),
+      ],
       notice: message,
     });
   }
@@ -364,6 +406,22 @@ export function createMockAdapter(
     emit({ ui: { ...s.ui, ...p } });
   }
   function send(cmd: Command) {
+    // Reserve the opposite subsystem until the gateway returns fresh state.
+    if (driver) {
+      if (
+        cmd.type === "arm" &&
+        ["active", "jog", "home", "MoveJ", "MoveL", "opening"].includes(cmd.op)
+      )
+        emit({ awaiting: "arms" });
+      if (cmd.type === "sequence" && cmd.value === "Start")
+        emit({ awaiting: "sequence" });
+      if (
+        cmd.type === "action" ||
+        (cmd.type === "point" && cmd.tool === "Nav Goal") ||
+        (cmd.type === "mission" && cmd.value === "Start")
+      )
+        emit({ awaiting: "base" });
+    }
     try {
       driver?.send(cmd);
     } catch {
@@ -371,13 +429,24 @@ export function createMockAdapter(
     }
   }
   function stop() {
-    emit({ twist: zero, telemetry: { ...s.telemetry, linear: 0, angular: 0 } });
+    emit({
+      twist: zero,
+      telemetry: driver
+        ? s.telemetry
+        : { ...s.telemetry, linear: 0, angular: 0 },
+    });
     send({ type: "zero" });
   }
   function halt(latched: boolean) {
+    pendingHold = undefined;
     emit({
+      awaiting: null,
       twist: zero,
       mode: "Idle",
+      arms: s.arms.map(lockArm),
+      sequence: inSequence(s)
+        ? { ...s.sequence, state: "Cancelled" }
+        : s.sequence,
       estop: { latched, confirming: false, releasing: false },
       goal: null,
       path: [],
@@ -395,7 +464,12 @@ export function createMockAdapter(
     driver?.close();
     driver = undefined;
     halt(s.estop.latched);
-    emit({ connection: "Offline", fps: 0, video: undefined });
+    emit({
+      connection: "Offline",
+      fps: 0,
+      video: undefined,
+      secondaryVideo: undefined,
+    });
     log("bridge", message, "ERROR");
   }
   function connect(protocol: Protocol, host: string) {
@@ -407,7 +481,16 @@ export function createMockAdapter(
     driver?.close();
     driver = undefined;
     halt(s.estop.latched);
-    ui({ settings: false, tool: "Pan" });
+    ui({
+      settings: false,
+      tool: "Pan",
+      armView: "Head RGB",
+      mapView: true,
+      joint: 0,
+      source: "ALL",
+      swapped: false,
+      channel: "angular",
+    });
     emit({
       protocol,
       host,
@@ -415,14 +498,24 @@ export function createMockAdapter(
       samples: [],
       fps: 0,
       video: undefined,
+      secondaryVideo: undefined,
       logs: [],
     });
     if (protocol === "Mock") {
-      emit({ ...initial, mode: "Idle", host: endpoints.Mock });
+      emit({
+        ...initial,
+        ...layout(capabilities),
+        hardware: options?.capabilities ? "Custom" : hardware[0],
+        mode: "Idle",
+        host: endpoints.Mock,
+      });
+      ui({ channel: capabilities.base?.enabled ? "angular" : "arm" });
       log("bridge", "Local simulator ready");
       return;
     }
     emit({
+      ...layout(profiles["Mobile Base Only"]),
+      hardware: "Gateway",
       map: {
         ...map,
         name: "Waiting for map",
@@ -449,7 +542,59 @@ export function createMockAdapter(
         host,
         (data) => {
           if (session !== epoch) return;
-          const { latched, log: message, ...patch } = data;
+          const {
+            latched,
+            log: message,
+            subsystem,
+            jointFrame,
+            ...patch
+          } = data;
+          const releasing = latched === false && s.estop.releasing;
+          if (
+            patch.capabilities &&
+            JSON.stringify(patch.capabilities) !==
+              JSON.stringify(s.capabilities)
+          ) {
+            if (!validConfig(patch.capabilities))
+              return disconnect("Invalid hardware capabilities");
+            halt(s.estop.latched);
+            emit({ ...layout(patch.capabilities), samples: [] });
+            ui({
+              channel: s.capabilities.base?.enabled ? "angular" : "arm",
+              joint: 0,
+              armView: "Head RGB",
+              mapView: true,
+            });
+          }
+          // Preserve geometry identity between identical gateway snapshots.
+          delete patch.capabilities;
+          if (
+            patch.arms &&
+            (patch.arms.length !== s.capabilities.arms.length ||
+              patch.arms.some(
+                (a, i) =>
+                  a.id !== s.capabilities.arms[i].id ||
+                  a.joints.length !== s.capabilities.arms[i].dof,
+              ))
+          )
+            return disconnect("Arm feedback does not match hardware");
+          const acknowledged =
+            (s.awaiting === "arms" && patch.arms) ||
+            (s.awaiting === "base" &&
+              ("goal" in patch || "action" in patch || patch.mission)) ||
+            (s.awaiting === "sequence" && patch.sequence);
+          if (jointFrame && !s.estop.latched) {
+            patch.arms = s.arms.map((a, i) => {
+              const measurements = s.capabilities.arms[i].joints.map(
+                (j) => jointFrame[j.name],
+              );
+              return {
+                ...a,
+                joints: a.joints.map((v, k) => measurements[k]?.angle ?? v),
+                torques: a.torques.map((v, k) => measurements[k]?.torque ?? v),
+              };
+            });
+          }
           if (latched === true && !s.estop.latched) halt(true);
           if (latched === false && s.estop.releasing) {
             halt(false);
@@ -459,15 +604,23 @@ export function createMockAdapter(
             delete patch.mission;
             delete patch.action;
           }
-          if (s.estop.latched) {
+          if (s.estop.latched || releasing) {
+            delete patch.arms;
+            delete patch.sequence;
+            if (patch.telemetry)
+              patch.telemetry = { ...patch.telemetry, linear: 0, angular: 0 };
             delete patch.goal;
             delete patch.path;
             delete patch.mode;
             delete patch.action;
             delete patch.mission;
           }
-          emit({ ...patch, connection: "Online" });
-          if (message) log("bridge", message);
+          emit({
+            ...patch,
+            awaiting: acknowledged ? null : s.awaiting,
+            connection: "Online",
+          });
+          if (message) log("bridge", message, "INFO", subsystem);
         },
         (message) => {
           if (session === epoch) disconnect(message);
@@ -516,15 +669,130 @@ export function createMockAdapter(
       }
       emit({ mission: { ...m, state: "Complete" } });
     }
+    if (inSequence(s)) nextStep();
     log("planner", "Destination reached");
   }
 
+  function nextStep() {
+    const seq = s.sequence,
+      index = seq.index + 1;
+    if (index >= seq.steps.length) {
+      emit({
+        sequence: { ...seq, state: "Complete" },
+        arms: s.arms.map(lockArm),
+        mode: "Idle",
+      });
+      log("arms", "Wall station · cycle complete");
+      return;
+    }
+    emit({
+      sequence: { ...seq, index, elapsed: 0 },
+      mode: "Idle",
+      arms: s.arms.map((a) => ({ ...stopped(a), enabled: index >= 2 })),
+    });
+    log(index === 1 ? "safety" : "arms", seq.steps[index]);
+  }
+  function cycle(value: "Start" | "Pause" | "Cancel") {
+    const seq = s.sequence;
+    if (!seq.steps.length) return;
+    if (
+      value === "Start" &&
+      seq.state !== "Paused" &&
+      (pendingHold ||
+        baseActive(s) ||
+        baseLocked(s) ||
+        s.arms.some((a) => a.fault))
+    )
+      return;
+    if (value !== "Start" && !inSequence(s)) return;
+    if (driver) {
+      send({ type: "sequence", value });
+      return;
+    }
+    if (value === "Cancel") {
+      halt(false);
+      log("safety", "Wall station · cancelled", "WARN");
+      return;
+    }
+    if (value === "Pause") {
+      stop();
+      emit({
+        sequence: { ...seq, state: "Paused" },
+        arms: s.arms.map(stopped),
+      });
+      log("safety", "Wall station · paused");
+      return;
+    }
+    if (seq.state === "Paused") {
+      emit({ sequence: { ...seq, state: "Running" } });
+      log("arms", "Wall station · resumed");
+      return;
+    }
+    emit({
+      sequence: {
+        ...newSequence(s.capabilities),
+        state: "Running",
+        initialJoints: Object.fromEntries(s.arms.map((a) => [a.id, a.joints])),
+      },
+      arms: s.arms.map(lockArm),
+    });
+    navigate({ x: 14.3, y: 9.3, yaw: 0 }, false);
+    if (!s.goal) {
+      halt(false);
+      return;
+    }
+    log("mission", seq.steps[0]);
+  }
+  function stopJog() {
+    for (const a of s.arms)
+      if (a.jog || pendingHold === a.id) {
+        void dispatch({ type: "arm", id: a.id, op: "stop" });
+      }
+  }
+  function applySimulatedMotion(arms: Snapshot["arms"]) {
+    if (
+      arms.some((a, i) => a.joints !== s.arms[i].joints) &&
+      intersectsModel(s.capabilities, arms)
+    ) {
+      if (inSequence(s)) halt(false);
+      else
+        emit({
+          arms: s.arms.map((a, i) =>
+            a.joints === arms[i].joints
+              ? a
+              : {
+                  ...lockArm(a),
+                  fault: "Clearance limit · reverse after reset",
+                },
+          ),
+        });
+      log("safety", "Simulated clearance reached · motion stopped", "WARN");
+      return false;
+    }
+    emit({ arms });
+    return true;
+  }
+  let pendingHold: string | undefined;
   function tick(dt: number) {
     clock += dt * 1000;
     if (s.connection !== "Online") return;
     if (s.mode === "Manual" && s.twist !== zero && clock - lastDrive > 450)
       stop();
     if (!driver) {
+      if (!s.estop.latched && s.arms.length) {
+        const seq = s.sequence;
+        if (seq.state === "Running" && seq.index > 0) {
+          const elapsed = seq.elapsed + dt;
+          if (elapsed >= [0, 2, 3, 5, 2.1][seq.index]) nextStep();
+          else emit({ sequence: { ...seq, elapsed } });
+        }
+        const arms = s.arms.map((a, i) =>
+          tickArm(a, s.capabilities.arms[i], s.sequence, dt, clock),
+        );
+        if (arms.some((a, i) => a.fault && !s.arms[i].fault))
+          log("safety", "Joint soft limit · motion stopped", "WARN");
+        applySimulatedMotion(arms);
+      }
       let { pose, twist, path, action } = s;
       if (!s.estop.latched && s.mode === "Manual" && twist !== zero) {
         const yaw = pose.yaw + dt * twist.z;
@@ -541,7 +809,8 @@ export function createMockAdapter(
         !s.estop.latched &&
         s.goal &&
         path.length &&
-        s.mission.state !== "Paused"
+        s.mission.state !== "Paused" &&
+        s.sequence.state !== "Paused"
       ) {
         const target = path[0],
           d = distance(pose, target),
@@ -585,18 +854,14 @@ export function createMockAdapter(
         if (action.progress >= 100) {
           action.state = "Complete";
           if (def.id === "dock") charge = action.value;
-          if (def.id === "gripper") gripped = !gripped;
+
           if (def.id === "scan")
             pose = { ...pose, yaw: pose.yaw + (action.value * Math.PI) / 180 };
           log(
             "actions",
             def.name +
               " complete · " +
-              (def.id === "gripper"
-                ? gripped
-                  ? "closed"
-                  : "open"
-                : def.parameter + " " + action.value + def.unit),
+              (def.parameter + " " + action.value + def.unit),
           );
         }
       }
@@ -634,7 +899,15 @@ export function createMockAdapter(
       emit({
         samples: [
           ...s.samples.slice(-149),
-          { time: clock, linear, angular, current },
+          {
+            time: clock,
+            linear,
+            angular,
+            current,
+            arms: Object.fromEntries(
+              s.arms.map((a) => [a.id, { torques: a.torques, force: a.force }]),
+            ),
+          },
         ],
         ...(!driver ? { scan: scan(map, s.pose) } : {}),
       });
@@ -643,6 +916,7 @@ export function createMockAdapter(
   function filteredLogs() {
     return s.logs.filter(
       (l) =>
+        (s.ui.source === "ALL" || l.subsystem === s.ui.source) &&
         (s.ui.level === "ALL" || l.level === s.ui.level) &&
         (l.source + " " + l.message)
           .toLowerCase()
@@ -667,11 +941,68 @@ export function createMockAdapter(
       return;
     }
     if (c.type === "zero") {
-      if (s.mode === "Manual" || s.estop.latched) stop();
+      if ((s.mode === "Manual" && s.twist !== zero) || s.estop.latched) stop();
+      return;
+    }
+    if (c.type === "arm" && c.op === "stop") {
+      if (!s.arms.some((a) => a.id === c.id)) return;
+      if (pendingHold === c.id) pendingHold = undefined;
+      if (!driver)
+        emit({ arms: s.arms.map((a) => (a.id === c.id ? stopped(a) : a)) });
+      send(c);
       return;
     }
     if (signal?.aborted) return;
     switch (c.type) {
+      case "workspace":
+        if (!workspaces(s.capabilities).includes(c.value)) return;
+        if (s.mode === "Manual" && s.twist !== zero) stop();
+        stopJog();
+        emit({ workspace: c.value });
+        ui({
+          mapView: c.value === "Base" || !s.arms.length,
+          tool: "Pan",
+          swapped: false,
+          collapsed: false,
+          mini: true,
+          channel:
+            c.value === "Arms" || !s.capabilities.base?.enabled
+              ? "arm"
+              : "angular",
+        });
+        return;
+      case "select-arm":
+        if (!s.arms.some((a) => a.id === c.value)) return;
+        stopJog();
+        emit({ selected: c.value });
+        ui({ joint: 0 });
+        return;
+      case "preset": {
+        const cap = c.value === "Custom" ? capabilities : profiles[c.value];
+        if (!hardware.includes(c.value) || s.protocol !== "Mock") return;
+        halt(s.estop.latched);
+        emit({
+          ...initial,
+          ...layout(cap),
+          hardware: c.value,
+          mode: s.estop.latched ? "Idle" : "Manual",
+          samples: [],
+          logs: [],
+        });
+        ui({
+          tool: "Pan",
+          swapped: false,
+          collapsed: false,
+          armView: "Head RGB",
+          mapView: true,
+          mini: true,
+          source: "ALL",
+          joint: 0,
+          channel: cap.base?.enabled ? "angular" : "arm",
+        });
+        log("safety", c.value + " · simulation reset");
+        return;
+      }
       case "connect":
         connect(c.protocol, c.host);
         return;
@@ -689,7 +1020,7 @@ export function createMockAdapter(
         return;
       case "ui":
         ui(c.value);
-        if (c.value.stream) send(c);
+        if (c.value.stream || c.value.armView) send(c);
         return;
       case "copy":
         try {
@@ -734,6 +1065,55 @@ export function createMockAdapter(
         return;
     }
     if (s.estop.latched || s.connection !== "Online") return;
+    if (c.type === "sequence") {
+      cycle(c.value);
+      return;
+    }
+    if (c.type === "arm") {
+      const i = s.arms.findIndex((a) => a.id === c.id);
+      if (i < 0) return;
+      if (inSequence(s)) return;
+      const a = s.arms[i],
+        next = applyArm(a, s.capabilities.arms[i], c, armLocked(s));
+      if (next === a) {
+        log(
+          "safety",
+          baseActive(s)
+            ? "Base active · arm controls locked"
+            : "Command blocked · check enable and motion state",
+          "WARN",
+        );
+        return;
+      }
+      if (next.fault && next.fault !== a.fault) {
+        log("safety", next.fault, "WARN");
+        if (driver) return;
+      }
+      if (driver && c.op === "jog" && !c.value.step) {
+        if (pendingHold) return;
+        pendingHold = c.id;
+      }
+      if (c.op === "disable" && pendingHold === c.id) pendingHold = undefined;
+      if (
+        !driver &&
+        !applySimulatedMotion(s.arms.map((v) => (v === a ? next : v)))
+      )
+        return;
+      send(c);
+      if (!["speed", "target", "opening"].includes(c.op))
+        log(
+          "arms",
+          s.capabilities.arms[i].label +
+            " · " +
+            (c.op === "active" ? (c.value ? "tool on" : "tool off") : c.op),
+        );
+      return;
+    }
+    if (!s.capabilities.base?.enabled || baseLocked(s) || pendingHold) {
+      if (c.type === "stop-nav" && inSequence(s)) cycle("Cancel");
+      else log("safety", "Base locked · stop arm or sequence first", "WARN");
+      return;
+    }
     if (c.type === "limits") {
       const linearLimit = c.linear ?? s.linearLimit,
         angularLimit = c.angular ?? s.angularLimit;
@@ -747,7 +1127,7 @@ export function createMockAdapter(
       return;
     }
     if (c.type === "drive") {
-      if (s.mode !== "Manual" || busy()) return;
+      if (s.workspace !== "Base" || s.mode !== "Manual" || busy()) return;
       const { x, y, z } = c.value,
         n = Math.max(1, Math.hypot(x, y));
       if (!Number.isFinite(n + z)) {
@@ -758,7 +1138,7 @@ export function createMockAdapter(
       charge = 0;
       const twist = {
         x: (x / n) * s.linearLimit,
-        y: (y / n) * s.linearLimit,
+        y: s.capabilities.base?.holonomic ? (y / n) * s.linearLimit : 0,
         z: Math.max(-1, Math.min(1, z)) * s.angularLimit,
       };
       emit({ twist });
@@ -851,7 +1231,7 @@ export function createMockAdapter(
               points: [...m.points, { ...c.value, id: ++waypoint }],
             },
           });
-          ui({ panel: "Mission" });
+          emit({ workspace: "Mission" });
           log("mission", "Waypoint added · " + (m.points.length + 1));
           return;
         }
@@ -911,6 +1291,7 @@ export function createMockAdapter(
   const api: RobotAdapter = {
     getSnapshot: () => s,
     actions,
+    hardware,
     accentPresets: presets,
     endpoints,
     filteredLogs,
@@ -933,7 +1314,10 @@ export function createMockAdapter(
         if (!listeners.size) {
           clearInterval(interval);
           interval = undefined;
+          stopJog();
           stop();
+          if (busy() || baseLocked(s) || s.arms.some((a) => a.enabled))
+            halt(s.estop.latched);
           epoch++;
           driver?.close();
           driver = undefined;

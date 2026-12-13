@@ -9,7 +9,6 @@ import {
   House,
   ScanLine,
   PlugZap,
-  Hand,
   Compass,
   Brush,
   Trash2,
@@ -17,12 +16,14 @@ import {
   Play,
   Pause,
   Square,
-  Gamepad2,
-  ListOrdered,
   ChevronRight,
 } from "lucide-react";
 import { Button } from "./ui/button";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
+import { baseLocked } from "@/services/manipulation";
+import { lazy, Suspense } from "react";
+const SequenceControls = lazy(() =>
+  import("./arms").then((m) => ({ default: m.SequenceControls })),
+);
 import { Slider } from "./ui/slider";
 import { Switch } from "./ui/switch";
 import { Progress } from "./ui/progress";
@@ -39,7 +40,7 @@ import {
 import { Popover, PopoverTrigger, PopoverContent } from "./ui/popover";
 import { adapter, dispatch, input } from "@/services/adapter";
 import type { Snapshot, ActionDefinition } from "@/services/contracts";
-const icons = [House, PlugZap, ScanLine, Hand, Compass, Brush];
+const icons = [House, PlugZap, ScanLine, Compass, Brush];
 function Macro({
   def,
   i,
@@ -196,7 +197,10 @@ function Stick({ s, disabled }: { s: Snapshot; disabled: boolean }) {
           <Button
             key={key}
             variant={on ? "secondary" : "outline"}
-            disabled={disabled}
+            disabled={
+              disabled ||
+              (!s.capabilities.base?.holonomic && ["a", "d"].includes(key))
+            }
             className="h-11 w-9 flex-col gap-0.5 p-0 text-[10px] data-font"
             style={{ touchAction: "none" }}
             aria-label={"Drive " + key.toUpperCase()}
@@ -227,245 +231,256 @@ function Stick({ s, disabled }: { s: Snapshot; disabled: boolean }) {
 export function Panel({ s }: { s: Snapshot }) {
   const m = s.mission,
     a = s.action,
-    locked = s.estop.latched || s.connection !== "Online",
+    locked = baseLocked(s) || s.estop.latched || s.connection !== "Online",
     running = a?.state === "Running",
     busy = running || !!s.goal;
   const manual = !locked && !busy && s.mode === "Manual";
   return (
-    <Tabs
-      className="h-full min-w-0 gap-0 bg-card"
-      value={s.ui.panel}
-      onValueChange={(v) =>
-        dispatch({ type: "ui", value: { panel: v as "Control" | "Mission" } })
-      }
-    >
-      <div className="border-b px-4 py-3">
-        <TabsList className="w-full">
-          <TabsTrigger value="Control">
-            <Gamepad2 />
-            Control
-          </TabsTrigger>
-          <TabsTrigger value="Mission">
-            <ListOrdered />
-            Mission{" "}
-            <span className="data-font text-[10px]">{m.points.length}</span>
-          </TabsTrigger>
-        </TabsList>
-      </div>
-      <TabsContent value="Control" className="min-h-0 overflow-y-auto">
-        <div className="space-y-4 border-b p-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold">Chassis control</h2>
-            <Badge className="data-font text-[10px]" variant="outline">
-              {manual
-                ? "Manual"
-                : locked
-                  ? "Locked"
-                  : busy
-                    ? "Task active"
-                    : s.mode}
-            </Badge>
-          </div>
-          <Stick s={s} disabled={!manual} />
-          <div className="grid grid-cols-3 divide-x rounded-md border bg-background py-2 text-center text-[11px] data-font">
-            {[
-              ["Vx", s.twist.x],
-              ["Vy", s.twist.y],
-              ["ω", s.twist.z],
-            ].map(([key, num]) => (
-              <div key={key}>
-                <span className="mr-2 text-muted-foreground">{key}</span>
-                {Number(num).toFixed(2)}
-              </div>
-            ))}
-          </div>
-          {(["linear", "angular"] as const).map((k) => {
-            const linear = k === "linear",
-              v = linear ? s.linearLimit : s.angularLimit,
-              name = linear ? "Linear limit" : "Angular limit";
-            return (
-              <div key={k} className="space-y-3 pb-1">
-                <div className="flex justify-between text-xs">
-                  <span>{name}</span>
-                  <span className="data-font">
-                    {v.toFixed(2)}{" "}
-                    <span className="text-muted-foreground">
-                      {linear ? "m/s" : "rad/s"}
-                    </span>
-                  </span>
-                </div>
-                <Slider
-                  aria-label={name}
-                  disabled={locked}
-                  value={[v]}
-                  min={0.1}
-                  max={linear ? 2 : 3}
-                  step={0.05}
-                  onValueChange={([value]) =>
-                    dispatch({ type: "limits", [k]: value })
-                  }
-                />
-              </div>
-            );
-          })}
-        </div>
-        <div className="space-y-3 p-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold">Action macros</h2>
-            <Badge variant="outline" className="data-font text-[10px]">
-              {a?.state ?? "Ready"}
-            </Badge>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            {adapter.actions.map((def, i) => (
-              <Macro key={def.id} def={def} i={i} disabled={locked || busy} />
-            ))}
-          </div>
-          {a && (
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs">
-                <span>{adapter.actions.find((d) => d.id === a.id)?.name}</span>
-                <span className="ml-auto data-font">
-                  {Math.floor(a.progress)}%
-                </span>
-                {running && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => dispatch({ type: "cancel-action" })}
-                  >
-                    <X />
-                    Cancel action
-                  </Button>
-                )}
-              </div>
-              <Progress aria-label="Macro progress" value={a.progress} />
-            </div>
+    <div className="h-full min-w-0 overflow-y-auto bg-card" data-controls="">
+      {s.workspace === "Base" ? (
+        <>
+          {baseLocked(s) && (
+            <p className="semantic-warning px-4 pt-3 text-xs">
+              Drive locked · stop arm or sequence first
+            </p>
           )}
-        </div>
-      </TabsContent>
-      <TabsContent value="Mission" className="min-h-0 overflow-y-auto">
-        <div className="space-y-3 border-b p-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold">Patrol queue</h2>
-            <Badge variant="outline" className="data-font">
-              {m.state}
-            </Badge>
-            <Button
-              size="sm"
-              variant="ghost"
-              disabled={busy || locked || !m.points.length}
-              onClick={() => dispatch({ type: "clear" })}
-            >
-              Clear
-            </Button>
-          </div>
-          <div className="max-h-56 overflow-y-auto">
-            {!m.points.length ? (
-              <p className="py-4 text-xs text-muted-foreground">
-                Choose Waypoint and click the map to add a stop.
-              </p>
-            ) : (
-              m.points.map((p, i) => (
-                <div
-                  key={p.id}
-                  className={
-                    "flex items-center gap-1 border-b py-2 data-font text-[11px] " +
-                    (m.index === i && ["Running", "Paused"].includes(m.state)
-                      ? "bg-muted font-semibold"
-                      : "")
-                  }
-                >
-                  {m.index === i && ["Running", "Paused"].includes(m.state) && (
-                    <ChevronRight className="size-3" />
-                  )}
-                  WP {i + 1} · {p.x.toFixed(2)}, {p.y.toFixed(2)} m ·{" "}
-                  {Math.round((p.yaw * 180) / Math.PI)}°{" "}
-                  <Button
-                    className="ml-auto"
-                    aria-label={"Remove waypoint " + (i + 1)}
-                    size="icon-xs"
-                    variant="ghost"
-                    disabled={busy || locked}
-                    onClick={() => dispatch({ type: "delete", id: p.id })}
-                  >
-                    <Trash2 />
-                  </Button>
+          <div className="space-y-4 border-b p-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold">Chassis control</h2>
+              <Badge className="data-font text-[10px]" variant="outline">
+                {manual
+                  ? "Manual"
+                  : locked
+                    ? "Locked"
+                    : busy
+                      ? "Task active"
+                      : s.mode}
+              </Badge>
+            </div>
+            <Stick s={s} disabled={!manual} />
+            <div className="grid grid-cols-3 divide-x rounded-md border bg-background py-2 text-center text-[11px] data-font">
+              {[
+                ["Vx", s.twist.x],
+                ["Vy", s.twist.y],
+                ["ω", s.twist.z],
+              ].map(([key, num]) => (
+                <div key={key}>
+                  <span className="mr-2 text-muted-foreground">{key}</span>
+                  {Number(num).toFixed(2)}
                 </div>
-              ))
+              ))}
+            </div>
+            {(["linear", "angular"] as const).map((k) => {
+              const linear = k === "linear",
+                v = linear ? s.linearLimit : s.angularLimit,
+                name = linear ? "Linear limit" : "Angular limit";
+              return (
+                <div key={k} className="space-y-3 pb-1">
+                  <div className="flex justify-between text-xs">
+                    <span>{name}</span>
+                    <span className="data-font">
+                      {v.toFixed(2)}{" "}
+                      <span className="text-muted-foreground">
+                        {linear ? "m/s" : "rad/s"}
+                      </span>
+                    </span>
+                  </div>
+                  <Slider
+                    aria-label={name}
+                    disabled={locked}
+                    value={[v]}
+                    min={0.1}
+                    max={linear ? 2 : 3}
+                    step={0.05}
+                    onValueChange={([value]) =>
+                      dispatch({ type: "limits", [k]: value })
+                    }
+                  />
+                </div>
+              );
+            })}
+          </div>
+          <div className="space-y-3 p-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold">Action macros</h2>
+              <Badge variant="outline" className="data-font text-[10px]">
+                {a?.state ?? "Ready"}
+              </Badge>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {adapter.actions.map((def, i) => (
+                <Macro key={def.id} def={def} i={i} disabled={locked || busy} />
+              ))}
+            </div>
+            {a && (
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-xs">
+                  <span>
+                    {adapter.actions.find((d) => d.id === a.id)?.name}
+                  </span>
+                  <span className="ml-auto data-font">
+                    {Math.floor(a.progress)}%
+                  </span>
+                  {running && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => dispatch({ type: "cancel-action" })}
+                    >
+                      <X />
+                      Cancel action
+                    </Button>
+                  )}
+                </div>
+                <Progress aria-label="Macro progress" value={a.progress} />
+              </div>
             )}
           </div>
-          <div className="flex justify-between">
-            <Label htmlFor="loop">Loop patrol</Label>
-            <Switch
-              id="loop"
-              checked={m.loop}
-              disabled={locked}
-              onCheckedChange={(value) => dispatch({ type: "loop", value })}
-            />
-          </div>
-          <div className="flex gap-2">
-            {(
-              [
-                ["Start", Play],
-                ["Pause", Pause],
-                ["Cancel", Square],
-              ] as const
-            ).map(([value, Icon]) => (
+        </>
+      ) : (
+        <>
+          {s.sequence.steps.length > 0 && (
+            <Suspense fallback={<p role="status">Loading sequence…</p>}>
+              <SequenceControls s={s} />
+            </Suspense>
+          )}
+          {s.arms.some((a) => a.active || a.move || a.jog) &&
+            s.sequence.state !== "Running" && (
+              <p className="semantic-warning px-4 pt-3 text-xs">
+                Stop arm motion before navigating
+              </p>
+            )}
+          <div className="space-y-3 border-b p-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold">Patrol queue</h2>
+              <Badge variant="outline" className="data-font">
+                {m.state}
+              </Badge>
               <Button
-                key={value}
-                className="flex-1"
                 size="sm"
-                variant={value === "Start" ? "default" : "outline"}
-                disabled={
-                  locked ||
-                  running ||
-                  !m.points.length ||
-                  (value === "Start"
-                    ? !!s.goal && m.state !== "Paused"
-                    : value === "Pause"
-                      ? m.state !== "Running"
-                      : !["Paused", "Running"].includes(m.state))
-                }
-                onClick={() => dispatch({ type: "mission", value })}
+                variant="ghost"
+                disabled={busy || locked || !m.points.length}
+                onClick={() => dispatch({ type: "clear" })}
               >
-                <Icon />
-                {m.state === "Paused" && value === "Start" ? "Resume" : value}
+                Clear
               </Button>
-            ))}
-          </div>
-        </div>
-        <div className="space-y-3 p-4">
-          <h2 className="font-semibold">Drive motors</h2>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Motor</TableHead>
-                <TableHead>Temp.</TableHead>
-                <TableHead>Load</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {s.telemetry.motors.map((motor) => (
-                <TableRow key={motor.name} className="text-xs">
-                  <TableCell>{motor.name}</TableCell>
-                  <TableCell className="data-font">{motor.temp} °C</TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2 data-font">
-                      <Progress
-                        aria-label={motor.name + " load"}
-                        value={motor.load}
-                        className="w-12"
-                      />
-                      {motor.load}%
-                    </div>
-                  </TableCell>
-                </TableRow>
+            </div>
+            <div className="max-h-56 overflow-y-auto">
+              {!m.points.length ? (
+                <p className="py-4 text-xs text-muted-foreground">
+                  Choose Waypoint and click the map to add a stop.
+                </p>
+              ) : (
+                m.points.map((p, i) => (
+                  <div
+                    key={p.id}
+                    className={
+                      "flex items-center gap-1 border-b py-2 data-font text-[11px] " +
+                      (m.index === i && ["Running", "Paused"].includes(m.state)
+                        ? "bg-muted font-semibold"
+                        : "")
+                    }
+                  >
+                    {m.index === i &&
+                      ["Running", "Paused"].includes(m.state) && (
+                        <ChevronRight className="size-3" />
+                      )}
+                    WP {i + 1} · {p.x.toFixed(2)}, {p.y.toFixed(2)} m ·{" "}
+                    {Math.round((p.yaw * 180) / Math.PI)}°{" "}
+                    <Button
+                      className="ml-auto"
+                      aria-label={"Remove waypoint " + (i + 1)}
+                      size="icon-xs"
+                      variant="ghost"
+                      disabled={busy || locked}
+                      onClick={() => dispatch({ type: "delete", id: p.id })}
+                    >
+                      <Trash2 />
+                    </Button>
+                  </div>
+                ))
+              )}
+            </div>
+            <div className="flex justify-between">
+              <Label htmlFor="loop">Loop patrol</Label>
+              <Switch
+                id="loop"
+                checked={m.loop}
+                disabled={locked}
+                onCheckedChange={(value) => dispatch({ type: "loop", value })}
+              />
+            </div>
+            <div className="flex gap-2">
+              {(
+                [
+                  ["Start", Play],
+                  ["Pause", Pause],
+                  ["Cancel", Square],
+                ] as const
+              ).map(([value, Icon]) => (
+                <Button
+                  key={value}
+                  className="flex-1"
+                  size="sm"
+                  variant={
+                    value === "Start" && !s.sequence.steps.length
+                      ? "default"
+                      : "outline"
+                  }
+                  disabled={
+                    locked ||
+                    running ||
+                    !m.points.length ||
+                    (value === "Start"
+                      ? !!s.goal && m.state !== "Paused"
+                      : value === "Pause"
+                        ? m.state !== "Running"
+                        : !["Paused", "Running"].includes(m.state))
+                  }
+                  onClick={() => dispatch({ type: "mission", value })}
+                >
+                  <Icon />
+                  {m.state === "Paused" && value === "Start" ? "Resume" : value}
+                </Button>
               ))}
-            </TableBody>
-          </Table>
-        </div>
-      </TabsContent>
-    </Tabs>
+            </div>
+          </div>
+          {!s.sequence.steps.length && (
+            <div className="space-y-3 p-4">
+              <h2 className="font-semibold">Drive motors</h2>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Motor</TableHead>
+                    <TableHead>Temp.</TableHead>
+                    <TableHead>Load</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {s.telemetry.motors.map((motor) => (
+                    <TableRow key={motor.name} className="text-xs">
+                      <TableCell>{motor.name}</TableCell>
+                      <TableCell className="data-font">
+                        {motor.temp} °C
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-2 data-font">
+                          <Progress
+                            aria-label={motor.name + " load"}
+                            value={motor.load}
+                            className="w-12"
+                          />
+                          {motor.load}%
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+        </>
+      )}
+    </div>
   );
 }

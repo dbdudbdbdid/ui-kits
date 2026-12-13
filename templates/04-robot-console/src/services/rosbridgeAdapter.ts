@@ -8,6 +8,9 @@ type Frame = {
   pose: { pose: RosPose };
   info: { width: number; height: number; resolution: number; origin: RosPose };
   data: string | number[];
+  name: string[];
+  position: number[];
+  effort?: number[];
   ranges: number[];
   angle_min: number;
   angle_increment: number;
@@ -39,6 +42,9 @@ function stamped(p: Pose2D) {
 export function rosbridgeAdapter() {
   let base: Pose2D | undefined;
   const topics = {
+    "/joint_states": "sensor_msgs/msg/JointState",
+    "/left/joint_states": "sensor_msgs/msg/JointState",
+    "/right/joint_states": "sensor_msgs/msg/JointState",
     "/map": "nav_msgs/msg/OccupancyGrid",
     "/odom": "nav_msgs/msg/Odometry",
     "/scan": "sensor_msgs/msg/LaserScan",
@@ -60,6 +66,30 @@ export function rosbridgeAdapter() {
       if (frame.op !== "publish") return;
       const msg = frame.msg as Frame;
       switch (frame.topic) {
+        case "/joint_states":
+        case "/left/joint_states":
+        case "/right/joint_states": {
+          const ns =
+            frame.topic.split("/").length === 3
+              ? frame.topic.split("/")[1] + "_"
+              : "";
+          if (
+            msg.name.length !== msg.position.length ||
+            !msg.position.every(Number.isFinite)
+          )
+            throw Error();
+          const jointFrame = Object.fromEntries(
+            msg.name.map((name, i) => [
+              ns && !name.startsWith(ns) ? ns + name : name,
+              {
+                angle: (msg.position[i] * 180) / Math.PI,
+                torque: msg.effort?.[i],
+              },
+            ]),
+          );
+          receive({ jointFrame });
+          break;
+        }
         case "/map": {
           const { origin, ...info } = msg.info;
           const grid: MapGrid = {
@@ -144,6 +174,11 @@ export function rosbridgeAdapter() {
         });
         return;
       }
+      // Gateway routes arm.id into /left or /right. Convert degrees and mm to SI.
+      // Jog -> MoveIt Servo delta_joint_cmds / delta_twist_cmds (Base or Tool).
+      // Stop must cancel Servo and trajectories. MoveJ/Home -> MoveGroup;
+      // MoveL -> Cartesian path + ExecuteTrajectory after limit & collision checks.
+      // /console/estop must latch both namespaces, Nav2 and the chassis together.
       // Map action / cancel-action to your ROS 2 action server in the gateway.
       publish("/console/command", { data: JSON.stringify(c) });
     },

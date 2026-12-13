@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "mode": "normal",
+      "view": "Arms fallback",
+      "violations": []
+    },
+    {
+      "mode": "no-webgl",
+      "view": "Arms fallback",
+      "violations": []
+    },
+    {
+      "mode": "no-webgl",
+      "view": "Mission fallback",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "interactions": [
+    "Front",
+    "Side",
+    "Top",
+    "Reset",
+    "Front",
+    "Iso",
+    "left drag",
+    "right drag",
+    "zoom",
+    "ArrowLeft",
+    "Shift+ArrowUp",
+    "+",
+    "Home",
+    "Left arm jog",
+    "Trajectory toggle",
+    "Gripper",
+    "Selected arm",
+    "Contact force",
+    "PiP swap / collapse / expand",
+    "Repeated unmounts",
+    "WebGL restored on workspace change"
+  ]
+}

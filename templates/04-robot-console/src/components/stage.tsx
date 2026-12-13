@@ -784,16 +784,53 @@ export default function Stage({ s }: { s: Snapshot }) {
           {coords(s.pose)}
         </span>
       </div>
-      {s.goal && s.action?.state !== "Running" && (
-        <Button
-          className="absolute bottom-14 left-4"
-          variant="secondary"
-          size="sm"
-          onClick={() => dispatch({ type: "stop-nav" })}
-        >
-          Cancel navigation
-        </Button>
-      )}
+      {s.goal &&
+        !["Running", "Paused"].includes(s.sequence.state) &&
+        s.action?.state !== "Running" && (
+          <Button
+            className="absolute bottom-14 left-4"
+            variant="secondary"
+            size="sm"
+            onClick={() => dispatch({ type: "stop-nav" })}
+          >
+            Cancel navigation
+          </Button>
+        )}
     </section>
+  );
+}
+
+export function MiniMap({ s }: { s: Snapshot }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const cache = useRef<{ grid: Snapshot["map"]; image: HTMLCanvasElement }>(
+    undefined,
+  );
+  useEffect(() => {
+    if (ref.current) {
+      if (cache.current?.grid !== s.map)
+        cache.current = { grid: s.map, image: mapImage(s) };
+      paintMap(ref.current, s, origin, cache.current.image);
+    }
+  }, [s]);
+  return (
+    <canvas
+      ref={ref}
+      aria-label="Navigation overview"
+      className="block size-full"
+    />
+  );
+}
+
+export function BaseCamera({ s }: { s: Snapshot }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (ref.current) camera(ref.current, s, s.telemetry.time);
+  }, [s]);
+  return (
+    <canvas
+      ref={ref}
+      className="block size-full"
+      aria-label="Simulated warehouse camera"
+    />
   );
 }

@@ -1,0 +1,887 @@
+{
+  "checks": [
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Base",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Cartesian",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Teach",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "signal",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "signal",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "signal",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "signal",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "emerald",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "emerald",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "emerald",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "emerald",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "mono",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "mono",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "preset": "mono",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "mono",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Base",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Arms",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Cartesian",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Teach",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Mission",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "signal",
+      "name": "Arms",
+      "layout": {
+        "theme": "",
+        "accent": "signal",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "signal",
+      "name": "Mission",
+      "layout": {
+        "theme": "",
+        "accent": "signal",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "emerald",
+      "name": "Arms",
+      "layout": {
+        "theme": "",
+        "accent": "emerald",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "emerald",
+      "name": "Mission",
+      "layout": {
+        "theme": "",
+        "accent": "emerald",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "mono",
+      "name": "Arms",
+      "layout": {
+        "theme": "",
+        "accent": "mono",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "preset": "mono",
+      "name": "Mission",
+      "layout": {
+        "theme": "",
+        "accent": "mono",
+        "overflow": [],
+        "height": [
+          [
+            778,
+            778
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Base",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            568,
+            568
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Cartesian",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            606,
+            606
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Teach",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            276,
+            276
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "signal",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "signal",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "signal",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "signal",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "emerald",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "emerald",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "emerald",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "emerald",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "mono",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "mono",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "preset": "mono",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "mono",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Base",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            568,
+            568
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Arms",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Cartesian",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            606,
+            606
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Teach",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            276,
+            276
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "cobalt",
+      "name": "Mission",
+      "layout": {
+        "theme": "",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "signal",
+      "name": "Arms",
+      "layout": {
+        "theme": "",
+        "accent": "signal",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "signal",
+      "name": "Mission",
+      "layout": {
+        "theme": "",
+        "accent": "signal",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "emerald",
+      "name": "Arms",
+      "layout": {
+        "theme": "",
+        "accent": "emerald",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "emerald",
+      "name": "Mission",
+      "layout": {
+        "theme": "",
+        "accent": "emerald",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "mono",
+      "name": "Arms",
+      "layout": {
+        "theme": "",
+        "accent": "mono",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "preset": "mono",
+      "name": "Mission",
+      "layout": {
+        "theme": "",
+        "accent": "mono",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Base",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            568,
+            568
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Arms",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            602,
+            602
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Cartesian",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            606,
+            606
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Teach",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            276,
+            276
+          ]
+        ]
+      },
+      "violations": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "preset": "cobalt",
+      "name": "Mission",
+      "layout": {
+        "theme": "dark",
+        "accent": "cobalt",
+        "overflow": [],
+        "height": [
+          [
+            551,
+            551
+          ]
+        ]
+      },
+      "violations": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "width": 1920,
+      "name": "Fixed",
+      "errors": [],
+      "overflow": []
+    },
+    {
+      "width": 1920,
+      "name": "Fixed mission",
+      "errors": [],
+      "overflow": []
+    },
+    {
+      "width": 1920,
+      "name": "Base only",
+      "errors": [],
+      "overflow": []
+    },
+    {
+      "width": 1920,
+      "name": "Base patrol",
+      "errors": [],
+      "overflow": []
+    },
+    {
+      "width": 320,
+      "name": "Fixed",
+      "errors": [],
+      "overflow": []
+    },
+    {
+      "width": 320,
+      "name": "Fixed mission",
+      "errors": [],
+      "overflow": []
+    },
+    {
+      "width": 320,
+      "name": "Base only",
+      "errors": [],
+      "overflow": []
+    },
+    {
+      "width": 320,
+      "name": "Base patrol",
+      "errors": [],
+      "overflow": []
+    }
+  ],
+  "errors": []
+}
