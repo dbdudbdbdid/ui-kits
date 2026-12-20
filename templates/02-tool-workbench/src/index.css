@@ -6,6 +6,9 @@
 
 @import "./styles/tokens.css";
 @import "./styles/accents.css";
+@import "./styles/themes.css";
+@import "./styles/crystal.css";
+@import "./styles/workbench.css";
 
 @layer base {
   * {
@@ -40,5 +43,436 @@
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Liquid Glass keeps the legacy preference key. Filter the backdrop only, never the content. */
+:root.dark[data-theme-pack="obsidian"] {
+  --gutter: 10px;
+  --radius: 12px;
+  --crystal-edge: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.1) 38%,
+    rgba(255, 255, 255, 0.05) 65%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  --crystal-face: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  --crystal-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    0 6px 18px -6px rgba(0, 0, 0, 0.7);
+  .console {
+    --sidebar-width-icon: 66px !important;
+    background: var(--background);
+    isolation: isolate;
+  }
+  .smoked-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--background) url("./styles/silver-studio.svg?inline")
+      center / 100% 100% no-repeat;
+  }
+  .console-body {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    padding: var(--gutter) var(--gutter) 0;
+  }
+  #workspace {
+    padding: var(--gutter) 0 0;
+  }
+  .metrics {
+    border: 0;
+    gap: var(--gutter);
+    background: transparent;
+  }
+  [data-slot="sidebar-container"] {
+    margin: var(--gutter) 0 var(--gutter) var(--gutter);
+    height: calc(100svh - 2 * var(--gutter));
+    width: calc(var(--sidebar-width) - var(--gutter));
+  }
+  [data-state="collapsed"] [data-slot="sidebar-container"] {
+    width: calc(var(--sidebar-width-icon) - var(--gutter));
+  }
+  [data-slot="sidebar-inner"] {
+    background: transparent;
+  }
+  /* Preserve shadcn's fixed positioning for the sidebar and the stacking
+     context of each panel. This keeps the readouts and chart crisp. */
+  .crystal-module:not([data-slot="sidebar-container"], .history-sheet) {
+    position: relative;
+  }
+  .crystal-module,
+  [data-slot="sidebar"][data-mobile="true"] {
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background:
+      radial-gradient(
+        ellipse 65% 45% at 12% 0%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.03) 48%,
+        transparent 75%
+      ),
+      linear-gradient(
+        145deg,
+        rgba(20, 25, 35, 0.28) 0%,
+        rgba(9, 12, 18, 0.36) 55%,
+        rgba(24, 30, 42, 0.26) 100%
+      );
+    -webkit-backdrop-filter: blur(18px) saturate(165%) brightness(1.05);
+    backdrop-filter: blur(18px) saturate(165%) brightness(1.05);
+    box-shadow:
+      0 18px 40px -14px rgba(0, 0, 0, 0.68),
+      inset 0 1px 1px rgba(255, 255, 255, 0.3),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+  }
+  .metric.crystal-module {
+    border-radius: 16px;
+  }
+  /* A masked edge catches light at the opposing corners. The transparent
+     border reserves the original pixel without changing control geometry. */
+  .crystal-module::before,
+  [data-slot="sidebar"][data-mobile="true"]::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(239, 246, 255, 0.44),
+      rgba(209, 221, 241, 0.085) 28%,
+      rgba(165, 182, 210, 0.04) 62%,
+      rgba(225, 237, 255, 0.3)
+    );
+    -webkit-mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* Fine specular arcs along the cut edges only. */
+  .crystal-module::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 24% 2px at 18% 0%,
+        rgb(225 238 255 / 0.24),
+        transparent
+      ),
+      radial-gradient(
+        ellipse 18% 2px at 78% 100%,
+        rgb(211 226 251 / 0.16),
+        transparent
+      );
+  }
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .crystal-module,
+    [data-slot="sidebar"][data-mobile="true"] {
+      background-color: #10131b;
+    }
+  }
+  .header-actions {
+    gap: 12px;
+  }
+  .segment {
+    padding: 4px;
+    height: 38px;
+    gap: 2px;
+    background: #0b0d12;
+    border-radius: 999px;
+    border: 0;
+    backdrop-filter: none;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+  }
+  .segment button {
+    border-radius: 999px;
+  }
+  .segment button:is([data-state="active"], [data-state="on"]) {
+    color: #fff;
+  }
+  .system-picker button:not([data-state="on"]) {
+    color: #c3c8d4;
+  }
+  .system-picker button:hover {
+    color: #fff;
+  }
+  .nav-item {
+    border-radius: 12px;
+  }
+  .nav-item[data-active="true"] > svg {
+    color: var(--primary);
+  }
+  .nav-item .crystal-btn {
+    border-radius: 12px;
+  }
+  .crystal-btn {
+    --key-tint: linear-gradient(transparent, transparent);
+    border-radius: 999px;
+    border: none;
+    background: var(--crystal-face), var(--key-tint);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: var(--crystal-shadow);
+    color: white;
+  }
+  button.crystal-btn {
+    position: relative;
+    isolation: isolate;
+  }
+  .crystal-btn.apply,
+  .crystal-btn.acquire[data-running="true"] {
+    --key-tint: linear-gradient(
+      180deg,
+      rgba(245, 158, 11, 0.3),
+      rgba(180, 83, 9, 0.18)
+    );
+    color: #fff;
+  }
+  .crystal-btn::before,
+  .crystal-slider::before,
+  [data-slot="switch"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    pointer-events: none;
+    border-radius: inherit;
+    background: var(--crystal-edge);
+    -webkit-mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
+    mask-composite: exclude;
+    transition: filter 140ms ease;
+  }
+  :is(
+    .crystal-btn:hover:enabled,
+    button:enabled:hover .crystal-btn,
+    [data-slot="switch"]:enabled:hover
+  )::before {
+    filter: brightness(1.2) opacity(1) contrast(1.14);
+    background: linear-gradient(
+      135deg,
+      #ffffffc9,
+      #ffffff28 38%,
+      #ffffff1f 65%,
+      #ffffff7d
+    );
+  }
+  button.crystal-btn,
+  .segment button,
+  [data-slot="switch"] {
+    transition:
+      scale 0.1s ease,
+      background-color 0.13s ease;
+  }
+  button.crystal-btn:enabled:active,
+  .segment button:enabled:active,
+  [data-slot="switch"]:enabled:active {
+    transform: none;
+    translate: none;
+    scale: 0.97;
+  }
+  [data-slot="switch"] {
+    position: relative;
+    width: 36px;
+    height: 21px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--crystal-face), #343b47;
+    box-shadow: var(--crystal-shadow);
+  }
+  [data-slot="switch"][data-state="checked"] {
+    background: var(--crystal-face), linear-gradient(180deg, #db8f20, #b8630c);
+  }
+  [data-slot="switch-thumb"] {
+    width: 15px;
+    height: 15px;
+    transform: none;
+    translate: 3px 0;
+    background: linear-gradient(160deg, #fff, #e1e8f2 72%, #b5c1ce);
+    box-shadow:
+      inset 0 1px #fff,
+      0 1px 3px #080a1066;
+    transition: translate 0.16s ease;
+  }
+  [data-slot="switch-thumb"][data-state="checked"] {
+    translate: 18px 0;
+  }
+
+  /* Radix keeps an unscaled hit target. The recessed track, the lens and
+     the readout never capture the pointer or obscure the focus ring. */
+  .crystal-slider {
+    position: relative;
+    height: 42px;
+    flex: none;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(
+      180deg,
+      rgba(7, 9, 13, 0.88),
+      rgba(20, 24, 32, 0.72)
+    );
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    user-select: none;
+    touch-action: none;
+  }
+  .crystal-slider::before {
+    opacity: 0.58;
+  }
+  .crystal-slider [data-slot="slider"] {
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+    border-radius: inherit;
+    cursor: ew-resize;
+    opacity: 1;
+  }
+  .crystal-slider [data-slot="slider-track"] {
+    height: 100%;
+    border-radius: inherit;
+    pointer-events: none;
+    background: transparent;
+  }
+  .crystal-slider [data-slot="slider-range"] {
+    min-width: 44px;
+    width: calc(44px + (100% - 44px) * var(--fraction));
+    height: 100%;
+    border-radius: 999px;
+    background:
+      radial-gradient(
+        ellipse 34px 26px at calc(100% - 14px) 38%,
+        rgba(215, 234, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.14) 55%,
+        transparent 78%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0.055) 48%,
+        rgba(255, 255, 255, 0.12)
+      ),
+      rgba(74, 93, 120, 0.4);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+      inset 0 -1px 1px #d7eaff30,
+      inset 1px 0 1px #d7eaff40,
+      inset -1px 0 1px #eff6ff50;
+    transition: filter 0.12s;
+  }
+  .crystal-slider [data-slot="slider-thumb"] {
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .crystal-slider:has([role="slider"]:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .crystal-slider-text {
+    position: absolute;
+    inset: 0;
+    padding-inline: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: none;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .crystal-slider-value {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .crystal-slider-value > span:last-child {
+    font-size: 11px;
+  }
+  .crystal-slider-text > span {
+    position: relative;
+    isolation: isolate;
+    white-space: nowrap;
+  }
+  .crystal-slider-text > span::before {
+    content: "";
+    position: absolute;
+    inset: -9px -14px;
+    pointer-events: none;
+    z-index: -1;
+    -webkit-backdrop-filter: brightness(0.6);
+    backdrop-filter: brightness(0.6);
+    mask-image:
+      linear-gradient(
+        90deg,
+        transparent,
+        black 14px,
+        black calc(100% - 14px),
+        transparent
+      ),
+      linear-gradient(
+        transparent,
+        black 9px,
+        black calc(100% - 9px),
+        transparent
+      );
+    mask-composite: intersect;
+  }
+  .crystal-slider[data-disabled="true"] [data-slot="slider"] {
+    cursor: not-allowed;
+  }
+  .crystal-slider[data-disabled="true"] [data-slot="slider-range"] {
+    opacity: 0.52;
+  }
+  .crystal-slider[data-disabled="true"] .crystal-slider-text {
+    color: #c3c9d4;
+  }
+  .crystal-slider[data-invalid="true"] {
+    outline: 1px solid var(--destructive);
+  }
+  @media (max-width: 767px) {
+    .header-actions {
+      gap: 4px;
+    }
+    .system-picker {
+      height: 33px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.dark[data-theme-pack="obsidian"]
+    :is(
+      button.crystal-btn,
+      .segment button,
+      [data-slot="switch"]
+    ):enabled:active {
+    scale: 1;
   }
 }

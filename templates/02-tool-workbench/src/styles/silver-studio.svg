@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+  <defs>
+    <!-- Each curved face has a long, soft falloff and a narrow polished lip.
+         The lip stays in focus in the gutters between modules. -->
+    <radialGradient id="sweep" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"
+                    gradientTransform="translate(-110 -384) scale(1240 1190)">
+      <stop offset=".50" stop-color="#080A0F"/>
+      <stop offset=".72" stop-color="#12151b"/>
+      <stop offset=".88" stop-color="#252b34"/>
+      <stop offset=".948" stop-color="#424B57"/>
+      <stop offset=".982" stop-color="#6D7887"/>
+      <stop offset=".995" stop-color="#8896AA"/>
+      <stop offset=".999" stop-color="#A2AEBF"/>
+      <stop offset="1" stop-color="#101319"/>
+    </radialGradient>
+    <radialGradient id="return" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1"
+                    gradientTransform="translate(2000 1510) rotate(-11) scale(1500 1090)">
+      <stop offset=".53" stop-color="#080A0F" stop-opacity="0"/>
+      <stop offset=".80" stop-color="#161b24"/>
+      <stop offset=".922" stop-color="#333a45"/>
+      <stop offset=".974" stop-color="#5D6778"/>
+      <stop offset=".993" stop-color="#7E8B9E"/>
+      <stop offset=".999" stop-color="#9DAABE"/>
+      <stop offset="1" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fold" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1.2"
+                    gradientTransform="translate(800 -450) scale(1450)">
+      <stop offset=".81" stop-color="#080A0F" stop-opacity="0"/>
+      <stop offset=".831" stop-color="#0A0D12" stop-opacity=".6"/>
+      <stop offset=".833" stop-color="#A2AEBF"/>
+      <stop offset=".836" stop-color="#7E8B9E"/>
+      <stop offset=".85" stop-color="#48505c"/>
+      <stop offset=".90" stop-color="#1a1f26"/>
+      <stop offset="1" stop-color="#080A0F"/>
+    </radialGradient>
+    <linearGradient id="bronze" gradientUnits="userSpaceOnUse" x1="50" x2="780">
+      <stop stop-color="#78583A" stop-opacity="0"/>
+      <stop offset=".46" stop-color="#78583A"/>
+      <stop offset="1" stop-color="#78583A" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Taper the foreground reflection before it reaches the log text. -->
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="340" x2="1560">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".6" stop-color="white" stop-opacity=".58"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="falloff">
+      <rect width="1920" height="1080" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <rect width="1920" height="1080" fill="#080A0F"/>
+  <ellipse cx="-110" cy="-384" rx="1240" ry="1190" fill="url(#sweep)"/>
+  <ellipse cx="-110" cy="-384" rx="1242" ry="1192" stroke="url(#bronze)" stroke-width="6" fill="none"/>
+  <rect width="1920" height="1080" fill="url(#return)"/>
+  <rect width="1920" height="1080" fill="url(#fold)" mask="url(#falloff)"/>
+</svg>

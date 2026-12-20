@@ -67,15 +67,75 @@ test("redaction removes email values and concurrent execution is rejected", asyn
   assert.equal(result.records[0].email, "[redacted]");
   assert.ok(!a.formatResult(result).includes("morgan@example.com"));
 });
-test("record limit and empty arrays are validated, accent preview is transient", async () => {
+test("record limit and empty arrays are validated", async () => {
   const a = createMockAdapter();
-  const saved = a.getSnapshot().accent;
-  await a.dispatch({ type: "preview-accent", value: "signal" });
-  assert.equal(a.getSnapshot().accent, saved);
-  await a.dispatch({ type: "accent", value: "emerald" });
-  assert.equal(a.getSnapshot().ui.previewAccent, null);
   await a.dispatch({ type: "config", value: { limit: 1 } });
   await assert.rejects(a.run(), /record limit/);
   await a.dispatch({ type: "config", value: { input: "[]" } });
   await assert.rejects(a.run(), /at least one/);
+});
+
+test("theme changes keep the draft, selection, history and active run intact", async () => {
+  const a = createMockAdapter();
+  await a.dispatch({ type: "config", value: { name: "Trial" } });
+  await a.dispatch({ type: "tab", value: "logs" });
+  const { history, config, ui } = a.getSnapshot();
+  const running = a.run();
+  for (const value of ["editorial", "swiss", "obsidian"] as const) {
+    await a.dispatch({ type: "theme", value });
+    const s = a.getSnapshot();
+    assert.equal(s.theme, value);
+    assert.equal(s.config, config);
+    assert.equal(s.ui, ui);
+    assert.equal(s.history, history);
+    assert.equal(s.status, "running");
+  }
+  assert.equal((await running).name, "Trial");
+});
+test("packs use a separate key, ignore stale preferences and tolerate blocked storage", async () => {
+  const old = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const values = new Map([
+    ["field-console-theme-pack-v1", "swiss"],
+    ["tool-workbench-theme-pack-v1", "light"],
+  ]);
+  try {
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: {
+        getItem: (key: string) => values.get(key) ?? null,
+        setItem: (key: string, value: string) => values.set(key, value),
+      },
+    });
+    const a = createMockAdapter();
+    assert.equal(a.getSnapshot().theme, "obsidian");
+    await a.dispatch({ type: "theme", value: "editorial" });
+    assert.equal(createMockAdapter().getSnapshot().theme, "editorial");
+    assert.equal(values.get("field-console-theme-pack-v1"), "swiss");
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      get() {
+        throw new Error("blocked");
+      },
+    });
+    const b = createMockAdapter();
+    assert.equal(b.getSnapshot().theme, "obsidian");
+    await b.dispatch({ type: "theme", value: "swiss" });
+    assert.equal(b.getSnapshot().theme, "swiss");
+  } finally {
+    if (old) Object.defineProperty(globalThis, "localStorage", old);
+    else Reflect.deleteProperty(globalThis, "localStorage");
+  }
+});
+
+test("an invalid record limit reopens the precise field without changing history", async () => {
+  const a = createMockAdapter();
+  const initial = a.getSnapshot().history;
+  await a.dispatch({ type: "config", value: { limit: 0 } });
+  await a.dispatch({ type: "toggle", key: "advancedOpen", value: false });
+  await assert.rejects(a.run(), /Record limit/);
+  assert.equal(a.getSnapshot().errorField, "limit");
+  assert.equal(a.getSnapshot().ui.advancedOpen, true);
+  assert.equal(a.getSnapshot().history, initial);
+  await a.dispatch({ type: "config", value: { limit: a.recordLimit.max } });
+  assert.equal(a.getSnapshot().errorField, null);
 });

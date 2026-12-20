@@ -1,13 +1,27 @@
 <!doctype html>
-<html lang="en" class="dark" data-accent="cobalt">
+<html lang="en" class="dark" data-theme-pack="obsidian">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fafafa" />
-    <meta name="description" content="Structured batch processing workbench with a replaceable service adapter." />
-    <script>try { document.documentElement.classList.toggle('dark', localStorage.getItem('tool-workbench-shadcn-v1') !== 'light'); const accent=localStorage.getItem('tool-workbench-accent-v1'); document.documentElement.dataset.accent=['cobalt','signal','emerald','mono'].includes(accent) ? accent : 'cobalt'; } catch {}</script>
+    <meta name="theme-color" content="#080A0F" />
+    <meta
+      name="description"
+      content="Structured batch processing workbench with a replaceable service adapter."
+    />
+    <script>
+      try {
+        const saved = localStorage.getItem("tool-workbench-theme-pack-v1");
+        if (saved === "editorial" || saved === "swiss") {
+          document.documentElement.dataset.themePack = saved;
+          document.documentElement.classList.remove("dark");
+        }
+      } catch {}
+    </script>
     <title>Field — Tool workbench</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

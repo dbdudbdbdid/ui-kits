@@ -1,0 +1,943 @@
+{
+  "browser": "159.0.4402.55",
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "failed": [],
+  "scans": [
+    {
+      "theme": "obsidian",
+      "view": "records",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 76
+    },
+    {
+      "theme": "obsidian",
+      "view": "json",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 42
+    },
+    {
+      "theme": "obsidian",
+      "view": "logs",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 53
+    },
+    {
+      "theme": "obsidian",
+      "view": "history",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 81
+    },
+    {
+      "theme": "obsidian",
+      "view": "mode",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "obsidian",
+      "view": "closed",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 72
+    },
+    {
+      "theme": "editorial",
+      "view": "records",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "editorial",
+      "view": "json",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "editorial",
+      "view": "logs",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "editorial",
+      "view": "history",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "editorial",
+      "view": "mode",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "editorial",
+      "view": "closed",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "swiss",
+      "view": "records",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "swiss",
+      "view": "json",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "swiss",
+      "view": "logs",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "swiss",
+      "view": "history",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "swiss",
+      "view": "mode",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "swiss",
+      "view": "closed",
+      "w": 1920,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 0,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 9
+    },
+    {
+      "theme": "obsidian",
+      "view": "records",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 508,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 23
+    },
+    {
+      "theme": "obsidian",
+      "view": "json",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 24
+    },
+    {
+      "theme": "obsidian",
+      "view": "logs",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 35
+    },
+    {
+      "theme": "obsidian",
+      "view": "history",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 508,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 43
+    },
+    {
+      "theme": "obsidian",
+      "view": "mode",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 508,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "obsidian",
+      "view": "closed",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 508,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 19
+    },
+    {
+      "theme": "editorial",
+      "view": "records",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 520,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 5
+    },
+    {
+      "theme": "editorial",
+      "view": "json",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "editorial",
+      "view": "logs",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "editorial",
+      "view": "history",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 520,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "editorial",
+      "view": "mode",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 520,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "editorial",
+      "view": "closed",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 520,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 5
+    },
+    {
+      "theme": "swiss",
+      "view": "records",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 468,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 5
+    },
+    {
+      "theme": "swiss",
+      "view": "json",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "swiss",
+      "view": "logs",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "swiss",
+      "view": "history",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 468,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "swiss",
+      "view": "mode",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 468,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "swiss",
+      "view": "closed",
+      "w": 390,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 468,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 5
+    },
+    {
+      "theme": "obsidian",
+      "view": "records",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 508,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 22
+    },
+    {
+      "theme": "obsidian",
+      "view": "json",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 24
+    },
+    {
+      "theme": "obsidian",
+      "view": "logs",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 35
+    },
+    {
+      "theme": "obsidian",
+      "view": "history",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 508,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 43
+    },
+    {
+      "theme": "obsidian",
+      "view": "mode",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 508,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace",
+        "slider": 42
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "obsidian",
+      "view": "closed",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 508,
+        "glass": "blur(18px) saturate(1.65) brightness(1.05)",
+        "stage": true,
+        "heading": "Inter, sans-serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 18
+    },
+    {
+      "theme": "editorial",
+      "view": "records",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 520,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 5
+    },
+    {
+      "theme": "editorial",
+      "view": "json",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "editorial",
+      "view": "logs",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "editorial",
+      "view": "history",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 520,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "editorial",
+      "view": "mode",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 520,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "editorial",
+      "view": "closed",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 520,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"Source Serif 4\", serif",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 5
+    },
+    {
+      "theme": "swiss",
+      "view": "records",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 468,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 5
+    },
+    {
+      "theme": "swiss",
+      "view": "json",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "swiss",
+      "view": "logs",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": null,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "swiss",
+      "view": "history",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 468,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 6
+    },
+    {
+      "theme": "swiss",
+      "view": "mode",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 468,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 0
+    },
+    {
+      "theme": "swiss",
+      "view": "closed",
+      "w": 320,
+      "geo": {
+        "overflow": [],
+        "body": 0,
+        "config": 0,
+        "records": 468,
+        "glass": "none",
+        "stage": false,
+        "heading": "\"JetBrains Mono\", monospace",
+        "digits": "\"JetBrains Mono\", monospace"
+      },
+      "violations": [],
+      "contrastIncomplete": 5
+    }
+  ],
+  "axe": "4.14.1"
+}

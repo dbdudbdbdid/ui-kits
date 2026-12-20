@@ -1,4 +1,37 @@
-# 02 Tool Workbench 验收记录
+# 02 · Tool Workbench 三主题验收
+
+以 01 的已验收提交 `ef310c6` 为视觉基准。以下截图来自独立构建，视口为 1920 × 1080。为了直接比较开关与记录上限，截图中展开了 Advanced options。首次加载沿用折叠状态。
+
+[Liquid Glass](assets/02-liquid-glass.png) · [Editorial](assets/02-editorial.png) · [Swiss](assets/02-swiss.png) · [axe 与布局记录](assets/02-themes.json) · [交互与对比度抽检](assets/02-interactions.json)
+
+## 复用与适配
+
+- 直接提取 01 的主题角色、顶栏、侧栏、分段背板、模块光学层和水晶按键。两个模板的 `silver-studio.svg` 校验值一致。Liquid Glass 背景模糊为 18px，烟熏层的三个色标为 28%、36%、26%。Editorial 使用本地 Source Serif 4 和 12px 间距，Swiss 使用 6px 间距、3px 倒角和等宽大写标签。
+- 复用 01 的 Slider、Toggle、ToggleGroup 和 Motion 切换逻辑。02 的 Record limit 滑块和数值输入共享配置。玻璃主题把数字框放入 42px 胶囊右端，其余主题并排显示滑块、数值输入。数据使用 JetBrains Mono 与等宽数字，单行读数使用单位行高，保留多行代码所需的行距。无翻滚数字组件。
+- `tool-workbench-theme-pack-v1` 与 01 隔离。Adapter 管理选择、存储、错误字段以及任务状态，切换主题保留输入、执行进度、输出选项和历史。
+- 根目录 DESIGN.md 的旧版 Zinc 与四色说明未随本轮修改。02 的本地 README 和样式记录了当前行为，模板可独立复制。
+
+## 审查与修正
+
+- `src/styles/workbench.css:51` · 将左栏的滚动区域限制在表单字段内，执行按钮始终可达。1080p 默认数据在高级设置展开和收起时均无多余滚动条。
+- `src/styles/workbench.css:219` · 初稿结果网格没有占满可用高度，四条默认记录现在均分可用空间。长批次和窄屏改由记录区内部滚动。
+- `src/styles/workbench.css:363` · 初稿银光处的编号和手机底栏对比度不足。提亮编号并为状态栏添加局部半透明衬底。针对 axe 无法自动判断的渐变背景，在 1920、1366、1024、390、320 五种宽度共抽检 370 个可见文字区域，最低 5.305∶1。取样仅覆盖测量位置和状态。
+- `src/components/ui/select.tsx:68`、`src/App.tsx:277` · 处理模式展开时，最初扫描提示背景可聚焦、标题与地标丢失。给原语增加可选的 Portal 容器透传，让列表留在主内容区。保留主标题，暂时对背景操作区应用 inert。复测了 Esc 返回、方向键打开和选项切换。未禁用 axe 规则。
+- `src/components/workbench/transitions.tsx:68` · 实测圆形波纹的起点与点击坐标一致。键盘切换、刷新持久化、减少动态效果和无 View Transitions API 的降级均通过。
+- 校验错误由 Adapter 标明字段。记录上限错误会展开高级选项，聚焦对应输入。历史面板关闭后恢复触发按钮焦点。
+
+## 验证
+
+Windows、Node.js 24.21.0、npm 11.19.0、Vite 8.4.2、无头 Edge 159.0.4402.55、axe-core 4.14.1。
+
+- TypeScript、生产构建、8 项 Adapter 测试与 02 的共享样式校验均通过。独立副本排除 node_modules、dist 和 .git，在仓库外执行 `npm install --prefer-offline --no-audit --no-fund` 和 `npm run build` 成功。npm 提示 esbuild 的安装脚本未列入允许清单，未更改安装策略。
+- 用独立副本的生产包逐一检查三套主题，在 1920、390、320 三种宽度分别测试记录、JSON、日志、历史抽屉、模式列表和收起高级选项。54 个场景的 axe 违规数均为 0。未观察到横向溢出、脚本错误、失败请求或外部资源请求。
+- 浏览器回归覆盖可拖拽分栏、记录上限拖动与箭头键、Ctrl + Enter、取消、脱敏、复制、导出、错误恢复、历史焦点和长字段。另在 768 与 1024 宽度针对长字段检查布局。
+- 使用 frontend-design、Impeccable 本地指引及 web-design-guidelines 复核。Impeccable 命令引擎在当前会话不可用，采用本地规则、独立截图复核与 Playwright 实测。未验证其他浏览器内核、实体手机或读屏软件。
+
+---
+
+# 02 Tool Workbench 验收记录（历史版本）
 
 日期：2026-12-11。范围：独立 Vite 模板、Adapter、官方原语组合、主题及截图；01 已于本轮开始提交，未进入 04。
 

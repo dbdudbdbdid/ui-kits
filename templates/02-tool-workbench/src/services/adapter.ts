@@ -1,5 +1,5 @@
 import type {
-  AccentPreset,
+  ThemePack,
   HistoryEntry,
   ResultRecord,
   Snapshot,
@@ -8,7 +8,19 @@ import type {
   WorkbenchAdapter,
 } from "./contracts";
 
-const preferenceKey = "tool-workbench";
+const themeKey = "tool-workbench-theme-pack-v1";
+const recordLimit = { min: 1, max: 1000, step: 1 } as const;
+function isThemePack(value: string | null): value is ThemePack {
+  return value === "obsidian" || value === "editorial" || value === "swiss";
+}
+class ConfigError extends Error {
+  constructor(
+    message: string,
+    readonly field: NonNullable<Snapshot["errorField"]> = "input",
+  ) {
+    super(message);
+  }
+}
 const example = JSON.stringify(
   [
     {
@@ -52,12 +64,6 @@ const defaults: TaskConfig = {
   limit: 100,
 };
 export function createMockAdapter(): WorkbenchAdapter {
-  const accentPresets = [
-    { value: "cobalt", label: "Cobalt", light: "#2563eb", dark: "#3b82f6" },
-    { value: "signal", label: "Signal", light: "#ea580c", dark: "#f97316" },
-    { value: "emerald", label: "Emerald", light: "#059669", dark: "#10b981" },
-    { value: "mono", label: "Monochrome", light: "#18181b", dark: "#e4e4e7" },
-  ] as const;
   const modes = [
     {
       value: "normalize",
@@ -81,34 +87,39 @@ export function createMockAdapter(): WorkbenchAdapter {
     duration: number,
   ): TaskResult {
     if (!config.name.trim())
-      throw new Error("Enter a task name before running.");
+      throw new ConfigError("Enter a task name before running.", "name");
     if (
       !Number.isInteger(config.limit) ||
-      config.limit < 1 ||
-      config.limit > 1000
+      config.limit < recordLimit.min ||
+      config.limit > recordLimit.max
     )
-      throw new Error("Record limit must be an integer between 1 and 1,000.");
+      throw new ConfigError(
+        "Record limit must be an integer between 1 and 1,000.",
+        "limit",
+      );
     let parsed: unknown;
     try {
       parsed = JSON.parse(config.input);
     } catch {
-      throw new Error(
+      throw new ConfigError(
         "Input is not valid JSON. Check quotes, commas and brackets, then run again.",
       );
     }
     if (!Array.isArray(parsed))
-      throw new Error("Expected a JSON array of event objects.");
+      throw new ConfigError("Expected a JSON array of event objects.");
     if (!parsed.length)
-      throw new Error("Add at least one event object to the input array.");
+      throw new ConfigError(
+        "Add at least one event object to the input array.",
+      );
     if (parsed.length > config.limit)
-      throw new Error(
+      throw new ConfigError(
         `Input contains ${parsed.length} records. Increase the record limit or split the batch.`,
       );
     const seen = new Set<string>();
     const records: ResultRecord[] = parsed.map(
       (value: unknown, index: number) => {
         if (!value || typeof value !== "object" || Array.isArray(value))
-          throw new Error(`Record ${index + 1} must be an object.`);
+          throw new ConfigError(`Record ${index + 1} must be an object.`);
         const row = value as Record<string, unknown>;
         const text = (key: string) => {
           const v = typeof row[key] === "string" ? (row[key] as string) : "";
@@ -161,14 +172,10 @@ export function createMockAdapter(): WorkbenchAdapter {
       warnings,
     };
   }
-  let theme: Snapshot["theme"] = "dark",
-    accent: AccentPreset = "cobalt";
+  let theme: ThemePack = "obsidian";
   try {
-    if (localStorage.getItem(`${preferenceKey}-shadcn-v1`) === "light")
-      theme = "light";
-    const saved = localStorage.getItem(`${preferenceKey}-accent-v1`);
-    if (accentPresets.some((p) => p.value === saved))
-      accent = saved as AccentPreset;
+    const saved = localStorage.getItem(themeKey);
+    if (isThemePack(saved)) theme = saved;
   } catch {
     /* Storage is optional. */
   }
@@ -187,7 +194,6 @@ export function createMockAdapter(): WorkbenchAdapter {
   });
   let state: Snapshot = {
     theme,
-    accent,
     config: { ...defaults },
     status: "succeeded",
     result: initial,
@@ -201,9 +207,9 @@ export function createMockAdapter(): WorkbenchAdapter {
     progress: 100,
     elapsed: 842,
     error: "",
+    errorField: null,
     notice: "",
     ui: {
-      previewAccent: null,
       sidebarOpen: false,
       historyOpen: false,
       advancedOpen: false,
@@ -232,15 +238,15 @@ export function createMockAdapter(): WorkbenchAdapter {
       signal.addEventListener("abort", abort, { once: true });
       if (signal.aborted) abort();
     });
-  const persist = (key: string, value: string) => {
+  const persistTheme = (value: ThemePack) => {
     try {
-      localStorage.setItem(`${preferenceKey}-${key}`, value);
+      localStorage.setItem(themeKey, value);
     } catch {
       /* In-memory preferences still work. */
     }
   };
   const api: WorkbenchAdapter = {
-    accentPresets,
+    recordLimit,
     modes,
     getSnapshot: () => state,
     subscribe(listener) {
@@ -271,6 +277,7 @@ export function createMockAdapter(): WorkbenchAdapter {
         elapsed: 0,
         result: null,
         error: "",
+        errorField: null,
         notice: "",
         logs: [log("INFO", `${id} · Task accepted`)],
       });
@@ -330,6 +337,11 @@ export function createMockAdapter(): WorkbenchAdapter {
         emit({
           status: cancelled ? "cancelled" : "failed",
           error: cancelled ? "" : message,
+          errorField: error instanceof ConfigError ? error.field : null,
+          ...(error instanceof ConfigError &&
+            error.field === "limit" && {
+              ui: { ...state.ui, advancedOpen: true },
+            }),
           elapsed: Math.round(performance.now() - started),
           logs: [
             ...state.logs,
@@ -353,21 +365,11 @@ export function createMockAdapter(): WorkbenchAdapter {
     async dispatch(action, signal) {
       if (signal?.aborted) return;
       switch (action.type) {
-        case "theme": {
-          const theme = state.theme === "dark" ? "light" : "dark";
-          emit({ theme });
-          persist("shadcn-v1", theme);
-          break;
-        }
-        case "accent":
-          if (accentPresets.some((p) => p.value === action.value)) {
-            emit({ accent: action.value });
-            ui({ previewAccent: null });
-            persist("accent-v1", action.value);
+        case "theme":
+          if (isThemePack(action.value)) {
+            emit({ theme: action.value });
+            persistTheme(action.value);
           }
-          break;
-        case "preview-accent":
-          ui({ previewAccent: action.value });
           break;
         case "toggle":
           ui({ [action.key]: action.value });
@@ -377,7 +379,11 @@ export function createMockAdapter(): WorkbenchAdapter {
           break;
         case "config":
           if (state.status !== "running")
-            emit({ config: { ...state.config, ...action.value }, error: "" });
+            emit({
+              config: { ...state.config, ...action.value },
+              error: "",
+              errorField: null,
+            });
           break;
         case "run":
           try {
@@ -399,6 +405,7 @@ export function createMockAdapter(): WorkbenchAdapter {
               progress: 100,
               elapsed: item.result.duration,
               error: "",
+              errorField: null,
               notice: `Restored ${item.id}.`,
               logs: [log("INFO", `Restored completed run ${item.id}`)],
             });
@@ -407,7 +414,7 @@ export function createMockAdapter(): WorkbenchAdapter {
           break;
         }
         case "dismiss":
-          emit({ notice: "", error: "" });
+          emit({ notice: "", error: "", errorField: null });
           break;
         case "copy":
         case "export": {

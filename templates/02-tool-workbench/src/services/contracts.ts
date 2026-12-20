@@ -1,11 +1,4 @@
-export type Theme = "light" | "dark";
-export type AccentPreset = "cobalt" | "signal" | "emerald" | "mono";
-export interface AccentOption {
-  value: AccentPreset;
-  label: string;
-  light: string;
-  dark: string;
-}
+export type ThemePack = "obsidian" | "editorial" | "swiss";
 export type Mode = "validate" | "normalize" | "redact";
 export type RunStatus =
   "idle" | "running" | "succeeded" | "failed" | "cancelled";
@@ -50,8 +43,7 @@ export interface HistoryEntry {
   result: TaskResult;
 }
 export interface Snapshot {
-  theme: Theme;
-  accent: AccentPreset;
+  theme: ThemePack;
   config: TaskConfig;
   status: RunStatus;
   progress: number;
@@ -60,9 +52,9 @@ export interface Snapshot {
   logs: LogEntry[];
   history: HistoryEntry[];
   error: string;
+  errorField: "name" | "input" | "limit" | null;
   notice: string;
   ui: {
-    previewAccent: AccentPreset | null;
     sidebarOpen: boolean;
     historyOpen: boolean;
     advancedOpen: boolean;
@@ -70,9 +62,7 @@ export interface Snapshot {
   };
 }
 export type Action =
-  | { type: "theme" }
-  | { type: "accent"; value: AccentPreset }
-  | { type: "preview-accent"; value: AccentPreset | null }
+  | { type: "theme"; value: ThemePack }
   | {
       type: "toggle";
       key: "sidebarOpen" | "historyOpen" | "advancedOpen";
@@ -87,7 +77,7 @@ export type Action =
   | { type: "export" }
   | { type: "dismiss" };
 export interface WorkbenchAdapter {
-  accentPresets: readonly AccentOption[];
+  recordLimit: { min: number; max: number; step: number };
   modes: readonly { value: Mode; label: string; description: string }[];
   getSnapshot(): Snapshot;
   subscribe(listener: () => void): () => void;

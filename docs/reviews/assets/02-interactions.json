@@ -1,0 +1,144 @@
+{
+  "interactions": {
+    "checks": [
+      "Theme reveal at click origin, with draft preserved",
+      "Keyboard switch, persisted pack and reduced motion fallback",
+      "Advanced navigation, drag beyond bounds, arrow, switches and invalid limit focus",
+      "Split pane resizes with pointer",
+      "Mode select, Ctrl+Enter, redaction, progress, clipboard, JSON export, tab arrows",
+      "Cancellation, JSON error, focus, restoration and drawer focus return",
+      "Sidebar history focus return",
+      "No View Transitions API fallback, no rolling numbers",
+      "Long values and splitter reflow at 1024, 768, 390, 320"
+    ],
+    "errors": [],
+    "external": [],
+    "ripple": [
+      [
+        "circle(0px at 979px 38px)",
+        "circle(1430px at 979px 38px)"
+      ]
+    ]
+  },
+  "optics": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrolled": false,
+      "skin": {
+        "target": "fixed",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 86,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 5.305,
+      "failed": []
+    },
+    {
+      "width": 1366,
+      "height": 850,
+      "scrolled": false,
+      "skin": {
+        "target": "fixed",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 85,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 5.97,
+      "failed": []
+    },
+    {
+      "width": 1024,
+      "height": 820,
+      "scrolled": false,
+      "skin": {
+        "target": "fixed",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 60,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 5.695,
+      "failed": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrolled": false,
+      "skin": {
+        "target": "console-header",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 30,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 5.97,
+      "failed": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrolled": true,
+      "skin": {
+        "target": "console-header",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 40,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 7.027,
+      "failed": []
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "scrolled": false,
+      "skin": {
+        "target": "console-header",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 29,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 5.97,
+      "failed": []
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "scrolled": true,
+      "skin": {
+        "target": "console-header",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 40,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 7.006,
+      "failed": []
+    }
+  ]
+}
