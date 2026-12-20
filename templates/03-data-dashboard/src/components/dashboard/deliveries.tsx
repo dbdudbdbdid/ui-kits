@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -21,13 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Segments } from "./transitions";
 import {
   Table,
   TableBody,
@@ -37,7 +32,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { adapter } from "@/services/adapter";
-import type { Delivery, Query, Snapshot, Sorting } from "@/services/contracts";
+import type { Delivery, Snapshot, Sorting } from "@/services/contracts";
 const date = (value: number) =>
   new Intl.DateTimeFormat("en-GB", {
     month: "short",
@@ -71,12 +66,21 @@ const columns: ColumnDef<Delivery>[] = [
     enableSorting: false,
   },
   {
+    accessorKey: "id",
+    header: "Delivery ID",
+    enableSorting: false,
+    cell: ({ row }) => (
+      <span className="data-font delivery-id">{row.original.id}</span>
+    ),
+  },
+  {
     accessorKey: "endpoint",
     header: "Endpoint",
     cell: ({ row }) => (
       <div className="min-w-0">
         <button
-          className="data-font block max-w-[270px] truncate rounded-sm text-left text-[11px] leading-4 font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+          className="data-font endpoint block truncate text-left font-medium hover:underline"
+          title={row.original.endpoint}
           aria-label={`View ${row.original.endpoint.replace(/^https?:\/\//, "")} · ${row.original.id}`}
           onClick={(event) => {
             event.stopPropagation();
@@ -85,9 +89,6 @@ const columns: ColumnDef<Delivery>[] = [
         >
           {row.original.endpoint.replace(/^https?:\/\//, "")}
         </button>
-        <p className="data-font mt-0.5 text-[10px] leading-3 text-muted-foreground">
-          {row.original.id}
-        </p>
       </div>
     ),
   },
@@ -95,7 +96,7 @@ const columns: ColumnDef<Delivery>[] = [
     accessorKey: "event",
     header: "Event",
     cell: ({ row }) => (
-      <span className="data-font text-[11px]">{row.original.event}</span>
+      <span className="data-font event-value">{row.original.event}</span>
     ),
   },
   {
@@ -104,7 +105,7 @@ const columns: ColumnDef<Delivery>[] = [
     cell: ({ row }) => (
       <Badge
         variant="outline"
-        className={`data-font text-[10px] ${row.original.status === "delivered" ? "semantic-positive" : row.original.status === "pending" ? "semantic-warning" : "semantic-negative"}`}
+        className={`data-font delivery-status ${row.original.status === "delivered" ? "semantic-positive" : row.original.status === "pending" ? "semantic-warning" : "semantic-negative"}`}
       >
         <span
           className={`size-1 rounded-full ${row.original.status === "delivered" ? "bg-[var(--status-online)]" : row.original.status === "pending" ? "bg-[var(--status-connecting)]" : "bg-[var(--status-offline)]"}`}
@@ -128,7 +129,12 @@ const columns: ColumnDef<Delivery>[] = [
     header: "Attempts",
     enableSorting: false,
     cell: ({ row }) => (
-      <span className="data-font text-[11px]">{row.original.attempts}</span>
+      <span className="data-font">
+        {row.original.attempts}
+        <span className="attempt-unit">
+          {row.original.attempts === 1 ? " attempt" : " attempts"}
+        </span>
+      </span>
     ),
   },
   {
@@ -146,6 +152,11 @@ const columns: ColumnDef<Delivery>[] = [
 ];
 export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
   const q = s.query;
+  const viewport = useRef<HTMLDivElement>(null);
+  const sort = q.sorting[0];
+  useLayoutEffect(() => {
+    if (viewport.current) viewport.current.scrollTop = 0;
+  }, [q.pageIndex, q.pageSize, q.search, q.status, sort?.id, sort?.desc]);
   const table = useReactTable({
     data: s.rows,
     columns,
@@ -190,10 +201,10 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
   });
   return (
     <section
-      className="min-w-0 overflow-hidden rounded-xl border bg-card shadow-xs"
+      className="deliveries panel crystal-module"
       aria-labelledby="deliveries-title"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+      <div className="module-heading table-heading">
         <div className="flex items-center gap-2">
           <h2 id="deliveries-title" className="text-sm font-semibold">
             Recent deliveries
@@ -202,16 +213,16 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
             {number(s.matching)}
           </Badge>
         </div>
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <div className="relative min-w-0 flex-1 sm:w-56">
-            <Search className="pointer-events-none absolute top-2.5 left-2.5 size-3.5 text-muted-foreground" />
+        <div className="filters">
+          <div className="search-field">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               aria-label="Search deliveries"
               name="delivery-search"
               autoComplete="off"
               spellCheck={false}
               placeholder="Search ID, event or endpoint…"
-              className="h-8 pl-8 text-xs"
+              className="h-9 pl-9 pr-8 text-xs"
               value={q.search}
               onChange={(e) =>
                 void adapter.dispatch({
@@ -220,39 +231,49 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
                 })
               }
             />
+            {q.search && (
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Clear search"
+                onClick={() => {
+                  void adapter.dispatch({
+                    type: "query",
+                    value: { search: "" },
+                  });
+                  document
+                    .querySelector<HTMLInputElement>('[name="delivery-search"]')
+                    ?.focus();
+                }}
+              >
+                <X />
+              </Button>
+            )}
           </div>
-          <Select
+          <Segments
+            id="status-picker"
+            label="Filter delivery status"
+            options={[
+              { value: "all" as const, label: "All" },
+              ...adapter.statuses.map((value) => ({
+                value,
+                label: value.charAt(0).toUpperCase() + value.slice(1),
+              })),
+            ]}
             value={q.status}
-            onValueChange={(value) =>
-              void adapter.dispatch({
-                type: "query",
-                value: { status: value as Query["status"] },
-              })
+            onChange={(status) =>
+              void adapter.dispatch({ type: "query", value: { status } })
             }
-          >
-            <SelectTrigger
-              className="h-8 w-[138px] text-xs"
-              aria-label="Filter delivery status"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All statuses</SelectItem>
-              {adapter.statuses.map((status) => (
-                <SelectItem key={status} value={status}>
-                  {status.charAt(0).toUpperCase() + status.slice(1)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          />
         </div>
       </div>
       {!!s.selectedIds.length && (
-        <div className="flex flex-wrap items-center gap-2 border-b bg-muted/30 px-4 py-2">
+        <div className="bulk-actions flex flex-wrap items-center gap-2">
           <span className="data-font mr-auto text-[11px]">
             {s.selectedIds.length} selected
           </span>
           <Button
+            className="crystal crystal-btn"
             variant="outline"
             size="sm"
             disabled={!!s.pending || !s.retryable}
@@ -262,6 +283,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
             Retry selected
           </Button>
           <Button
+            className="crystal crystal-btn"
             variant="outline"
             size="sm"
             onClick={() =>
@@ -275,6 +297,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
             variant="ghost"
             size="icon-sm"
             aria-label="Clear selection"
+            className="crystal crystal-btn"
             onClick={() =>
               void adapter.dispatch({ type: "selection", ids: [] })
             }
@@ -284,18 +307,21 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
         </div>
       )}
       <div
-        className="overflow-x-auto"
+        ref={viewport}
+        className="table-viewport"
         role="region"
         aria-label="Delivery records table"
         tabIndex={0}
       >
-        <Table className="min-w-[880px]">
+        <Table aria-labelledby="deliveries-title">
           <TableHeader>
             {table.getHeaderGroups().map((group) => (
               <TableRow key={group.id}>
                 {group.headers.map((header) => (
                   <TableHead
                     key={header.id}
+                    scope="col"
+                    data-column={header.column.id}
                     className={`h-10 px-4 text-[11px] ${header.id === "select" ? "w-10" : ""}`}
                     aria-sort={
                       header.column.getCanSort() && header.column.getIsSorted()
@@ -362,6 +388,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
+                      data-column={cell.column.id}
                       className="px-4 py-2"
                       onClick={
                         cell.column.id === "select"
@@ -381,7 +408,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-44 text-center"
+                  className="empty-cell text-center"
                 >
                   <p className="text-sm font-medium">
                     No deliveries match these filters
@@ -392,7 +419,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="mt-4"
+                    className="crystal crystal-btn mt-4"
                     onClick={() =>
                       void adapter.dispatch({ type: "reset-query" })
                     }
@@ -405,36 +432,28 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
           </TableBody>
         </Table>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3">
+      <div className="pagination">
         <span className="data-font text-[10px] text-muted-foreground">
           {s.matching ? q.pageIndex * q.pageSize + 1 : 0}–
           {Math.min((q.pageIndex + 1) * q.pageSize, s.matching)} of{" "}
           {number(s.matching)} deliveries
         </span>
-        <div className="flex flex-wrap items-center gap-3">
-          <Select
-            value={String(q.pageSize)}
-            onValueChange={(value) =>
-              void adapter.dispatch({
-                type: "query",
-                value: { pageSize: Number(value) },
-              })
-            }
-          >
-            <SelectTrigger
-              className="h-7 w-[88px] data-font text-[10px]"
-              aria-label="Rows per page"
-            >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {adapter.pageSizes.map((size) => (
-                <SelectItem key={size} value={String(size)}>
-                  {size} rows
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="page-controls">
+          <div className="page-sizes">
+            <span>Rows</span>
+            <Segments
+              id="size-picker"
+              label="Rows per page"
+              options={adapter.pageSizes.map((value) => ({
+                value,
+                label: String(value),
+              }))}
+              value={q.pageSize}
+              onChange={(pageSize) =>
+                void adapter.dispatch({ type: "query", value: { pageSize } })
+              }
+            />
+          </div>
           <span className="data-font text-[10px] text-muted-foreground">
             Page {q.pageIndex + 1} / {s.pageCount}
           </span>
@@ -442,6 +461,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
             <Button
               variant="outline"
               size="icon-sm"
+              className="crystal crystal-btn"
               aria-label="First page"
               disabled={!table.getCanPreviousPage()}
               onClick={() => table.setPageIndex(0)}
@@ -451,6 +471,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
             <Button
               variant="outline"
               size="icon-sm"
+              className="crystal crystal-btn"
               aria-label="Previous page"
               disabled={!table.getCanPreviousPage()}
               onClick={() => table.previousPage()}
@@ -460,6 +481,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
             <Button
               variant="outline"
               size="icon-sm"
+              className="crystal crystal-btn"
               aria-label="Next page"
               disabled={!table.getCanNextPage()}
               onClick={() => table.nextPage()}
@@ -469,6 +491,7 @@ export function Deliveries({ snapshot: s }: { snapshot: Snapshot }) {
             <Button
               variant="outline"
               size="icon-sm"
+              className="crystal crystal-btn"
               aria-label="Last page"
               disabled={!table.getCanNextPage()}
               onClick={() => table.setPageIndex(s.pageCount - 1)}

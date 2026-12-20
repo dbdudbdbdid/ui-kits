@@ -1,0 +1,2125 @@
+{
+  "browser": "159.0.4402.55",
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "failed": [],
+  "scans": [
+    {
+      "theme": "obsidian",
+      "width": 1920,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 8,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 238,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 142
+    },
+    {
+      "theme": "obsidian",
+      "width": 1920,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 8,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 193,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 145
+    },
+    {
+      "theme": "obsidian",
+      "width": 1920,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 9,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 238,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 164
+    },
+    {
+      "theme": "obsidian",
+      "width": 1920,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 10,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 238,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 169
+    },
+    {
+      "theme": "obsidian",
+      "width": 1920,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 8,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 0,
+        "plot": 238,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 81
+    },
+    {
+      "theme": "editorial",
+      "width": 1920,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 205,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 34
+    },
+    {
+      "theme": "editorial",
+      "width": 1920,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 160,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 34
+    },
+    {
+      "theme": "editorial",
+      "width": 1920,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 205,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 35
+    },
+    {
+      "theme": "editorial",
+      "width": 1920,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 205,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 59
+    },
+    {
+      "theme": "editorial",
+      "width": 1920,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 0,
+        "plot": 205,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 35
+    },
+    {
+      "theme": "swiss",
+      "width": 1920,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 297,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 34
+    },
+    {
+      "theme": "swiss",
+      "width": 1920,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 252,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 36
+    },
+    {
+      "theme": "swiss",
+      "width": 1920,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 297,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 35
+    },
+    {
+      "theme": "swiss",
+      "width": 1920,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 297,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 59
+    },
+    {
+      "theme": "swiss",
+      "width": 1920,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 0,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 0,
+        "plot": 297,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 35
+    },
+    {
+      "theme": "obsidian",
+      "width": 320,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 1427,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 7,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 46
+    },
+    {
+      "theme": "obsidian",
+      "width": 320,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 1491,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 7,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 54
+    },
+    {
+      "theme": "obsidian",
+      "width": 320,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 1427,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 8,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 77
+    },
+    {
+      "theme": "obsidian",
+      "width": 320,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 1427,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 9,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 82
+    },
+    {
+      "theme": "obsidian",
+      "width": 320,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 376,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 7,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 0,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 45
+    },
+    {
+      "theme": "editorial",
+      "width": 320,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 1408,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 19
+    },
+    {
+      "theme": "editorial",
+      "width": 320,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 1472,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 14
+    },
+    {
+      "theme": "editorial",
+      "width": 320,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 1408,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 13
+    },
+    {
+      "theme": "editorial",
+      "width": 320,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 1408,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 38
+    },
+    {
+      "theme": "editorial",
+      "width": 320,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 357,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 0,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 21
+    },
+    {
+      "theme": "swiss",
+      "width": 320,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 1391,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 19
+    },
+    {
+      "theme": "swiss",
+      "width": 320,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 1491,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 14
+    },
+    {
+      "theme": "swiss",
+      "width": 320,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 1391,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 13
+    },
+    {
+      "theme": "swiss",
+      "width": 320,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 1391,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 38
+    },
+    {
+      "theme": "swiss",
+      "width": 320,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 356,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 0,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 21
+    },
+    {
+      "theme": "obsidian",
+      "width": 390,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 1430,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 7,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 47
+    },
+    {
+      "theme": "obsidian",
+      "width": 390,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 1494,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 7,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 55
+    },
+    {
+      "theme": "obsidian",
+      "width": 390,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 1430,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 8,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 78
+    },
+    {
+      "theme": "obsidian",
+      "width": 390,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 1430,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 9,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 8,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 83
+    },
+    {
+      "theme": "obsidian",
+      "width": 390,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 379,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": true,
+        "glass": 7,
+        "heading": "Inter, sans-serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "16px",
+        "gutter": "10px",
+        "rows": 0,
+        "plot": 179,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(255, 175, 37)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(199, 210, 226)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 46
+    },
+    {
+      "theme": "editorial",
+      "width": 390,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 1411,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 20
+    },
+    {
+      "theme": "editorial",
+      "width": 390,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 1475,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 15
+    },
+    {
+      "theme": "editorial",
+      "width": 390,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 1411,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 14
+    },
+    {
+      "theme": "editorial",
+      "width": 390,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 1411,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 8,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 39
+    },
+    {
+      "theme": "editorial",
+      "width": 390,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 360,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"Source Serif 4\", serif",
+        "tableFont": "Inter, sans-serif",
+        "radius": "14px",
+        "gutter": "12px",
+        "rows": 0,
+        "plot": 188,
+        "curves": [
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(120, 114, 105)"
+          },
+          {
+            "bezier": true,
+            "stroke": "rgb(194, 107, 69)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 22
+    },
+    {
+      "theme": "swiss",
+      "width": 390,
+      "name": "overview",
+      "geo": {
+        "body": 0,
+        "workspace": 1394,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 20
+    },
+    {
+      "theme": "swiss",
+      "width": 390,
+      "name": "selected",
+      "geo": {
+        "body": 0,
+        "workspace": 1458,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 15
+    },
+    {
+      "theme": "swiss",
+      "width": 390,
+      "name": "details",
+      "geo": {
+        "body": 0,
+        "workspace": 1394,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 14
+    },
+    {
+      "theme": "swiss",
+      "width": 390,
+      "name": "discard",
+      "geo": {
+        "body": 0,
+        "workspace": 1394,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 8,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 39
+    },
+    {
+      "theme": "swiss",
+      "width": 390,
+      "name": "empty",
+      "geo": {
+        "body": 0,
+        "workspace": 343,
+        "tableHeight": 0,
+        "overflow": [],
+        "stage": false,
+        "glass": 0,
+        "heading": "\"JetBrains Mono\", monospace",
+        "tableFont": "\"JetBrains Mono\", monospace",
+        "radius": "3px",
+        "gutter": "6px",
+        "rows": 0,
+        "plot": 192,
+        "curves": [
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(51, 51, 48)"
+          },
+          {
+            "bezier": false,
+            "stroke": "rgb(255, 79, 0)"
+          }
+        ]
+      },
+      "violations": [],
+      "contrastIncomplete": 22
+    }
+  ],
+  "axe": "4.14.1"
+}

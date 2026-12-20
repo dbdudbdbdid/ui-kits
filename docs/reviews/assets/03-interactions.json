@@ -1,0 +1,1408 @@
+{
+  "interaction": {
+    "checks": [
+      "Theme reveal at click origin, with search retained",
+      "Keyboard switch, persisted pack and reduced motion fallback",
+      "obsidian ranges, KPI changes, two-channel tooltip and interpolation",
+      "editorial ranges, KPI changes, two-channel tooltip and interpolation",
+      "swiss ranges, KPI changes, two-channel tooltip and interpolation",
+      "Table navigation, combined filters, clear empty state, aria-sort and numeric order",
+      "8/16/32 page size, first/previous/next/last, cross-page export and bulk retry",
+      "Keyboard details, endpoint validation, keep editing, status change, save, focus return",
+      "Refresh and CSV export",
+      "View transition fallback and no digit animation",
+      "Long endpoint and responsive widths checked"
+    ],
+    "errors": [],
+    "external": [],
+    "ripple": [
+      [
+        "circle(0px at 979px 38px)",
+        "circle(1430px at 979px 38px)"
+      ]
+    ]
+  },
+  "glassText": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrolled": false,
+      "skin": {
+        "target": "fixed",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 160,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 5.066,
+      "failed": []
+    },
+    {
+      "width": 1366,
+      "height": 850,
+      "scrolled": false,
+      "skin": {
+        "target": "fixed",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 121,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 4.501,
+      "failed": []
+    },
+    {
+      "width": 1024,
+      "height": 820,
+      "scrolled": false,
+      "skin": {
+        "target": "fixed",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 70,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 6.124,
+      "failed": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrolled": false,
+      "skin": {
+        "target": "console-header",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 49,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 6.275,
+      "failed": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrolled": true,
+      "skin": {
+        "target": "console-header",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 58,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 6.921,
+      "failed": []
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "scrolled": false,
+      "skin": {
+        "target": "console-header",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 48,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 6.624,
+      "failed": []
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "scrolled": true,
+      "skin": {
+        "target": "console-header",
+        "bg": "radial-gradient(65% 45% at 12% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(0, 0, 0, 0) 75%), linear-gradient(145deg, rgba(20, 25, 35, 0.28) 0%, rgba(9, 12, 18, 0.36) 55%, rgba(24, 30, 42, 0.26) 100%)",
+        "filter": "blur(18px) saturate(1.65) brightness(1.05)",
+        "shadow": "rgba(0, 0, 0, 0.68) 0px 18px 40px -14px, rgba(255, 255, 255, 0.3) 0px 1px 1px 0px inset, rgba(255, 255, 255, 0.08) 0px -1px 1px 0px inset"
+      },
+      "count": 58,
+      "inconsistent": [],
+      "clip": false,
+      "stage": true,
+      "min": 7.006,
+      "failed": []
+    }
+  ],
+  "chartPaths": [
+    {
+      "theme": "liquid-glass",
+      "width": 1920,
+      "values": [
+        {
+          "where": [
+            480,
+            144,
+            16,
+            20,
+            30
+          ],
+          "key": "metric",
+          "color": "rgb(255, 175, 37)",
+          "samples": 252,
+          "min": 10.002
+        },
+        {
+          "where": [
+            964,
+            131,
+            68,
+            81,
+            102
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 309,
+          "min": 5.257
+        },
+        {
+          "where": [
+            1408,
+            150,
+            11,
+            15,
+            24
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 331,
+          "min": 12.544
+        },
+        {
+          "where": [
+            1879,
+            143,
+            10,
+            15,
+            24
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 308,
+          "min": 12.559
+        },
+        {
+          "where": [
+            827,
+            348,
+            88,
+            92,
+            97
+          ],
+          "key": "signal",
+          "color": "rgb(255, 175, 37)",
+          "samples": 1773,
+          "min": 3.659
+        },
+        {
+          "where": [
+            756,
+            441,
+            79,
+            86,
+            98
+          ],
+          "key": "signal",
+          "color": "rgb(199, 210, 226)",
+          "samples": 1771,
+          "min": 4.84
+        }
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "width": 1366,
+      "values": [
+        {
+          "where": [
+            354,
+            144,
+            16,
+            21,
+            31
+          ],
+          "key": "metric",
+          "color": "rgb(255, 175, 37)",
+          "samples": 152,
+          "min": 9.93
+        },
+        {
+          "where": [
+            684,
+            131,
+            66,
+            78,
+            98
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 195,
+          "min": 5.503
+        },
+        {
+          "where": [
+            995,
+            152,
+            11,
+            15,
+            23
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 209,
+          "min": 12.554
+        },
+        {
+          "where": [
+            1332,
+            143,
+            10,
+            15,
+            22
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 176,
+          "min": 12.578
+        },
+        {
+          "where": [
+            557,
+            317,
+            82,
+            84,
+            84
+          ],
+          "key": "signal",
+          "color": "rgb(255, 175, 37)",
+          "samples": 1205,
+          "min": 4.142
+        },
+        {
+          "where": [
+            1245,
+            378,
+            68,
+            79,
+            98
+          ],
+          "key": "signal",
+          "color": "rgb(199, 210, 226)",
+          "samples": 1204,
+          "min": 5.41
+        }
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "width": 1024,
+      "values": [
+        {
+          "where": [
+            498,
+            140,
+            61,
+            74,
+            92
+          ],
+          "key": "metric",
+          "color": "rgb(255, 175, 37)",
+          "samples": 304,
+          "min": 4.892
+        },
+        {
+          "where": [
+            958,
+            136,
+            11,
+            15,
+            23
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 357,
+          "min": 12.554
+        },
+        {
+          "where": [
+            448,
+            251,
+            61,
+            73,
+            91
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 373,
+          "min": 5.97
+        },
+        {
+          "where": [
+            982,
+            243,
+            10,
+            15,
+            24
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 348,
+          "min": 12.559
+        },
+        {
+          "where": [
+            299,
+            437,
+            80,
+            83,
+            84
+          ],
+          "key": "signal",
+          "color": "rgb(255, 175, 37)",
+          "samples": 877,
+          "min": 4.216
+        },
+        {
+          "where": [
+            225,
+            497,
+            77,
+            84,
+            94
+          ],
+          "key": "signal",
+          "color": "rgb(199, 210, 226)",
+          "samples": 875,
+          "min": 5.007
+        }
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "width": 390,
+      "values": [
+        {
+          "where": [
+            176,
+            199,
+            54,
+            65,
+            82
+          ],
+          "key": "metric",
+          "color": "rgb(255, 175, 37)",
+          "samples": 169,
+          "min": 5.608
+        },
+        {
+          "where": [
+            362,
+            199,
+            10,
+            15,
+            23
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 166,
+          "min": 12.569
+        },
+        {
+          "where": [
+            144,
+            343,
+            45,
+            56,
+            71
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 165,
+          "min": 7.773
+        },
+        {
+          "where": [
+            366,
+            337,
+            35,
+            43,
+            57
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 154,
+          "min": 9.312
+        },
+        {
+          "where": [
+            63,
+            537,
+            77,
+            77,
+            74
+          ],
+          "key": "signal",
+          "color": "rgb(255, 175, 37)",
+          "samples": 360,
+          "min": 4.609
+        },
+        {
+          "where": [
+            222,
+            618,
+            49,
+            58,
+            70
+          ],
+          "key": "signal",
+          "color": "rgb(199, 210, 226)",
+          "samples": 356,
+          "min": 7.535
+        }
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "width": 320,
+      "values": [
+        {
+          "where": [
+            141,
+            196,
+            47,
+            59,
+            75
+          ],
+          "key": "metric",
+          "color": "rgb(255, 175, 37)",
+          "samples": 138,
+          "min": 6.174
+        },
+        {
+          "where": [
+            273,
+            208,
+            10,
+            15,
+            22
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 134,
+          "min": 12.578
+        },
+        {
+          "where": [
+            116,
+            340,
+            41,
+            52,
+            67
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 133,
+          "min": 8.248
+        },
+        {
+          "where": [
+            296,
+            334,
+            26,
+            33,
+            45
+          ],
+          "key": "metric",
+          "color": "rgb(199, 210, 226)",
+          "samples": 119,
+          "min": 10.579
+        },
+        {
+          "where": [
+            57,
+            532,
+            75,
+            73,
+            69
+          ],
+          "key": "signal",
+          "color": "rgb(255, 175, 37)",
+          "samples": 301,
+          "min": 4.88
+        },
+        {
+          "where": [
+            190,
+            607,
+            49,
+            56,
+            66
+          ],
+          "key": "signal",
+          "color": "rgb(199, 210, 226)",
+          "samples": 296,
+          "min": 7.744
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 1920,
+      "values": [
+        {
+          "where": [
+            268,
+            119,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(194, 107, 69)",
+          "samples": 249,
+          "min": 3.83
+        },
+        {
+          "where": [
+            667,
+            118,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 305,
+          "min": 4.762
+        },
+        {
+          "where": [
+            1105,
+            120,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 327,
+          "min": 4.762
+        },
+        {
+          "where": [
+            1578,
+            130,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 304,
+          "min": 4.762
+        },
+        {
+          "where": [
+            325,
+            395,
+            234,
+            229,
+            221
+          ],
+          "key": "signal",
+          "color": "rgb(120, 114, 105)",
+          "samples": 1761,
+          "min": 3.799
+        },
+        {
+          "where": [
+            115,
+            291,
+            255,
+            255,
+            255
+          ],
+          "key": "signal",
+          "color": "rgb(194, 107, 69)",
+          "samples": 1763,
+          "min": 3.83
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 1366,
+      "values": [
+        {
+          "where": [
+            246,
+            119,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(194, 107, 69)",
+          "samples": 149,
+          "min": 3.83
+        },
+        {
+          "where": [
+            513,
+            118,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 191,
+          "min": 4.762
+        },
+        {
+          "where": [
+            819,
+            120,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 205,
+          "min": 4.762
+        },
+        {
+          "where": [
+            1157,
+            130,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 172,
+          "min": 4.762
+        },
+        {
+          "where": [
+            260,
+            353,
+            234,
+            229,
+            221
+          ],
+          "key": "signal",
+          "color": "rgb(120, 114, 105)",
+          "samples": 1202,
+          "min": 3.799
+        },
+        {
+          "where": [
+            115,
+            286,
+            255,
+            255,
+            255
+          ],
+          "key": "signal",
+          "color": "rgb(194, 107, 69)",
+          "samples": 1203,
+          "min": 3.83
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 1024,
+      "values": [
+        {
+          "where": [
+            228,
+            116,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(194, 107, 69)",
+          "samples": 306,
+          "min": 3.83
+        },
+        {
+          "where": [
+            649,
+            116,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 359,
+          "min": 4.762
+        },
+        {
+          "where": [
+            153,
+            222,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 375,
+          "min": 4.762
+        },
+        {
+          "where": [
+            645,
+            232,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 350,
+          "min": 4.762
+        },
+        {
+          "where": [
+            220,
+            486,
+            241,
+            238,
+            232
+          ],
+          "key": "signal",
+          "color": "rgb(120, 114, 105)",
+          "samples": 875,
+          "min": 4.113
+        },
+        {
+          "where": [
+            115,
+            389,
+            255,
+            255,
+            255
+          ],
+          "key": "signal",
+          "color": "rgb(194, 107, 69)",
+          "samples": 877,
+          "min": 3.83
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 390,
+      "values": [
+        {
+          "where": [
+            19,
+            181,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(194, 107, 69)",
+          "samples": 172,
+          "min": 3.83
+        },
+        {
+          "where": [
+            214,
+            181,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 169,
+          "min": 4.762
+        },
+        {
+          "where": [
+            19,
+            316,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 168,
+          "min": 4.762
+        },
+        {
+          "where": [
+            214,
+            322,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 157,
+          "min": 4.762
+        },
+        {
+          "where": [
+            88,
+            595,
+            227,
+            221,
+            210
+          ],
+          "key": "signal",
+          "color": "rgb(120, 114, 105)",
+          "samples": 341,
+          "min": 3.524
+        },
+        {
+          "where": [
+            53,
+            502,
+            255,
+            255,
+            255
+          ],
+          "key": "signal",
+          "color": "rgb(194, 107, 69)",
+          "samples": 346,
+          "min": 3.83
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 320,
+      "values": [
+        {
+          "where": [
+            19,
+            178,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(194, 107, 69)",
+          "samples": 140,
+          "min": 3.83
+        },
+        {
+          "where": [
+            179,
+            178,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 137,
+          "min": 4.762
+        },
+        {
+          "where": [
+            19,
+            313,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 136,
+          "min": 4.762
+        },
+        {
+          "where": [
+            179,
+            319,
+            255,
+            255,
+            255
+          ],
+          "key": "metric",
+          "color": "rgb(120, 114, 105)",
+          "samples": 122,
+          "min": 4.762
+        },
+        {
+          "where": [
+            79,
+            592,
+            227,
+            221,
+            210
+          ],
+          "key": "signal",
+          "color": "rgb(120, 114, 105)",
+          "samples": 284,
+          "min": 3.524
+        },
+        {
+          "where": [
+            53,
+            499,
+            255,
+            255,
+            255
+          ],
+          "key": "signal",
+          "color": "rgb(194, 107, 69)",
+          "samples": 289,
+          "min": 3.83
+        }
+      ]
+    },
+    {
+      "theme": "swiss",
+      "width": 1920,
+      "values": [
+        {
+          "where": [
+            256,
+            115,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(255, 79, 0)",
+          "samples": 266,
+          "min": 3.073
+        },
+        {
+          "where": [
+            656,
+            115,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 323,
+          "min": 11.815
+        },
+        {
+          "where": [
+            1096,
+            117,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 346,
+          "min": 11.815
+        },
+        {
+          "where": [
+            1571,
+            127,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 324,
+          "min": 11.815
+        },
+        {
+          "where": [
+            1503,
+            432,
+            202,
+            202,
+            196
+          ],
+          "key": "signal",
+          "color": "rgb(51, 51, 48)",
+          "samples": 1784,
+          "min": 7.699
+        },
+        {
+          "where": [
+            114,
+            291,
+            252,
+            252,
+            250
+          ],
+          "key": "signal",
+          "color": "rgb(255, 79, 0)",
+          "samples": 1787,
+          "min": 3.209
+        }
+      ]
+    },
+    {
+      "theme": "swiss",
+      "width": 1366,
+      "values": [
+        {
+          "where": [
+            235,
+            115,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(255, 79, 0)",
+          "samples": 162,
+          "min": 3.073
+        },
+        {
+          "where": [
+            503,
+            115,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 208,
+          "min": 11.815
+        },
+        {
+          "where": [
+            810,
+            117,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 223,
+          "min": 11.815
+        },
+        {
+          "where": [
+            1150,
+            127,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 191,
+          "min": 11.815
+        },
+        {
+          "where": [
+            857,
+            333,
+            206,
+            206,
+            200
+          ],
+          "key": "signal",
+          "color": "rgb(51, 51, 48)",
+          "samples": 1204,
+          "min": 8.019
+        },
+        {
+          "where": [
+            114,
+            278,
+            252,
+            252,
+            250
+          ],
+          "key": "signal",
+          "color": "rgb(255, 79, 0)",
+          "samples": 1205,
+          "min": 3.209
+        }
+      ]
+    },
+    {
+      "theme": "swiss",
+      "width": 1024,
+      "values": [
+        {
+          "where": [
+            222,
+            115,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(255, 79, 0)",
+          "samples": 314,
+          "min": 3.073
+        },
+        {
+          "where": [
+            646,
+            115,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 367,
+          "min": 11.815
+        },
+        {
+          "where": [
+            147,
+            215,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 384,
+          "min": 11.815
+        },
+        {
+          "where": [
+            642,
+            225,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 359,
+          "min": 11.815
+        },
+        {
+          "where": [
+            218,
+            467,
+            201,
+            201,
+            195
+          ],
+          "key": "signal",
+          "color": "rgb(51, 51, 48)",
+          "samples": 875,
+          "min": 7.62
+        },
+        {
+          "where": [
+            114,
+            380,
+            252,
+            252,
+            250
+          ],
+          "key": "signal",
+          "color": "rgb(255, 79, 0)",
+          "samples": 876,
+          "min": 3.209
+        }
+      ]
+    },
+    {
+      "theme": "swiss",
+      "width": 390,
+      "values": [
+        {
+          "where": [
+            19,
+            189,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(255, 79, 0)",
+          "samples": 174,
+          "min": 3.073
+        },
+        {
+          "where": [
+            211,
+            189,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 172,
+          "min": 11.815
+        },
+        {
+          "where": [
+            19,
+            315,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 171,
+          "min": 11.815
+        },
+        {
+          "where": [
+            211,
+            321,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 160,
+          "min": 11.815
+        },
+        {
+          "where": [
+            89,
+            582,
+            201,
+            201,
+            195
+          ],
+          "key": "signal",
+          "color": "rgb(51, 51, 48)",
+          "samples": 343,
+          "min": 7.62
+        },
+        {
+          "where": [
+            54,
+            487,
+            252,
+            252,
+            250
+          ],
+          "key": "signal",
+          "color": "rgb(255, 79, 0)",
+          "samples": 348,
+          "min": 3.209
+        }
+      ]
+    },
+    {
+      "theme": "swiss",
+      "width": 320,
+      "values": [
+        {
+          "where": [
+            19,
+            186,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(255, 79, 0)",
+          "samples": 142,
+          "min": 3.073
+        },
+        {
+          "where": [
+            176,
+            186,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 139,
+          "min": 11.815
+        },
+        {
+          "where": [
+            19,
+            312,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 138,
+          "min": 11.815
+        },
+        {
+          "where": [
+            176,
+            318,
+            247,
+            247,
+            245
+          ],
+          "key": "metric",
+          "color": "rgb(51, 51, 48)",
+          "samples": 125,
+          "min": 11.815
+        },
+        {
+          "where": [
+            80,
+            579,
+            201,
+            201,
+            195
+          ],
+          "key": "signal",
+          "color": "rgb(51, 51, 48)",
+          "samples": 286,
+          "min": 7.62
+        },
+        {
+          "where": [
+            54,
+            484,
+            252,
+            252,
+            250
+          ],
+          "key": "signal",
+          "color": "rgb(255, 79, 0)",
+          "samples": 291,
+          "min": 3.209
+        }
+      ]
+    }
+  ]
+}

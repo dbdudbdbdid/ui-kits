@@ -1,23 +1,25 @@
-import { lazy, Suspense, useEffect, useSyncExternalStore } from "react";
 import {
-  ArrowRight,
+  lazy,
+  Suspense,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import {
   ChartNoAxesCombined,
   Check,
   Database,
   Download,
   Loader2,
-  Moon,
   RefreshCw,
-  Sun,
   Table2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
+  useSidebar,
   SidebarGroup,
   SidebarGroupContent,
   SidebarHeader,
@@ -30,7 +32,8 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AccentPicker } from "@/components/accent-picker";
+import { MotionConfig, useReducedMotion } from "motion/react";
+import { Plate, ThemePicker, feel } from "@/components/dashboard/transitions";
 import { Details } from "@/components/dashboard/details";
 import { adapter } from "@/services/adapter";
 const Charts = lazy(() =>
@@ -50,179 +53,192 @@ const clock = (value: number) =>
     second: "2-digit",
     hour12: false,
   }).format(value);
+
+type Section = "overview" | "records";
+function Navigation({
+  active,
+  onNavigate,
+}: {
+  active: Section;
+  onNavigate: (key: Section) => void;
+}) {
+  const { isMobile, setOpenMobile } = useSidebar();
+  const go = (id: Section) => {
+    if (isMobile) setOpenMobile(false);
+    onNavigate(id);
+  };
+  return (
+    <Sidebar collapsible="icon" className="crystal-module">
+      <SidebarHeader className="h-14 justify-center border-b">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size="lg"
+              tooltip="Field operations"
+              aria-label="Field operations"
+              onClick={() => go("overview")}
+            >
+              <div className="flex size-7 items-center justify-center rounded-lg bg-sidebar-accent">
+                <Database className="size-4" />
+              </div>
+              <span className="font-semibold">Field operations</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {(
+                [
+                  {
+                    id: "overview",
+                    label: "Delivery overview",
+                    Icon: ChartNoAxesCombined,
+                  },
+                  { id: "records", label: "Delivery records", Icon: Table2 },
+                ] as const
+              ).map(({ id, label, Icon }) => (
+                <SidebarMenuItem key={id}>
+                  <SidebarMenuButton
+                    tooltip={label}
+                    aria-label={label}
+                    aria-current={active === id ? "location" : undefined}
+                    className="nav-item"
+                    isActive={active === id}
+                    onClick={() => go(id)}
+                  >
+                    <Plate id="navigation" active={active === id} />
+                    <Icon />
+                    <span>{label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarRail />
+    </Sidebar>
+  );
+}
 export default function App() {
   const s = useSyncExternalStore(adapter.subscribe, adapter.getSnapshot);
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", s.theme === "dark");
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState<Section>("overview");
+  const navigate = (id: Section) => {
+    setActive(id);
+    const workspace = document.getElementById("workspace");
+    if (id === "overview") {
+      workspace?.scrollTo({ top: 0 });
+      workspace?.focus({ preventScroll: true });
+    } else {
+      document
+        .getElementById("deliveries-title")
+        ?.scrollIntoView({ block: "start" });
+      document
+        .querySelector<HTMLInputElement>('[name="delivery-search"]')
+        ?.focus({ preventScroll: true });
+    }
+  };
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.themePack = s.theme;
+    root.classList.toggle("dark", s.theme === "obsidian");
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", s.theme === "dark" ? "#09090b" : "#ffffff");
+      ?.setAttribute(
+        "content",
+        { obsidian: "#080A0F", editorial: "#F4F2EC", swiss: "#EAEAE6" }[
+          s.theme
+        ],
+      );
   }, [s.theme]);
-  useEffect(() => {
-    document.documentElement.dataset.accent = s.ui.previewAccent ?? s.accent;
-  }, [s.accent, s.ui.previewAccent]);
+
   return (
-    <TooltipProvider>
-      <a
-        href="#workspace"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:p-3"
-      >
-        Skip to workspace
-      </a>
-      <SidebarProvider
-        open={s.ui.sidebarOpen}
-        onOpenChange={(value) =>
-          void adapter.dispatch({ type: "sidebar", value })
-        }
-        className="h-svh min-h-0 overflow-hidden"
-      >
-        <Sidebar collapsible="icon">
-          <SidebarHeader className="h-14 justify-center border-b">
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  size="lg"
-                  tooltip="Field operations"
-                  onClick={() =>
-                    document
-                      .getElementById("overview-title")
-                      ?.scrollIntoView({ block: "start" })
-                  }
+    <MotionConfig
+      reducedMotion="user"
+      transition={reduce ? { duration: 0 } : feel[s.theme]}
+    >
+      <TooltipProvider>
+        <a
+          href="#workspace"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:p-3"
+        >
+          Skip to workspace
+        </a>
+        <SidebarProvider
+          open={s.ui.sidebarOpen}
+          onOpenChange={(value) =>
+            void adapter.dispatch({ type: "sidebar", value })
+          }
+          className="console h-svh min-h-0 overflow-hidden"
+        >
+          {s.theme === "obsidian" && (
+            <div
+              className="smoked-stage pointer-events-none"
+              aria-hidden="true"
+            />
+          )}
+          <Navigation active={active} onNavigate={navigate} />
+          <SidebarInset className="console-body h-svh min-h-0 overflow-hidden">
+            <header className="console-header crystal-module">
+              <div className="header-brand">
+                <SidebarTrigger />
+                <h1 id="overview-title" className="console-title">
+                  <span className="title-prefix">Delivery </span>overview
+                </h1>
+              </div>
+              <ThemePicker value={s.theme} />
+              <div className="header-actions ml-auto flex items-center">
+                <time
+                  className="last-update data-font text-muted-foreground"
+                  dateTime={new Date(s.updatedAt).toISOString()}
                 >
-                  <div className="flex aspect-square size-7 items-center justify-center rounded-lg bg-sidebar-accent">
-                    <Database className="size-4" />
-                  </div>
-                  <span className="font-semibold">Field operations</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarHeader>
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      isActive
-                      tooltip="Delivery overview"
-                      onClick={() =>
-                        document
-                          .getElementById("overview-title")
-                          ?.scrollIntoView({ block: "start" })
-                      }
-                    >
-                      <ChartNoAxesCombined />
-                      <span>Delivery overview</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      tooltip="Delivery records"
-                      onClick={() => {
-                        document
-                          .getElementById("deliveries-title")
-                          ?.scrollIntoView({ block: "start" });
-                        document
-                          .querySelector<HTMLInputElement>(
-                            '[name="delivery-search"]',
-                          )
-                          ?.focus();
-                      }}
-                    >
-                      <Table2 />
-                      <span>Delivery records</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          </SidebarContent>
-          <SidebarFooter>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  aria-label={`Switch to ${s.theme === "dark" ? "light" : "dark"} theme`}
-                  tooltip={`Switch to ${s.theme === "dark" ? "light" : "dark"} theme`}
-                  onClick={() => void adapter.dispatch({ type: "theme" })}
+                  Updated {clock(s.updatedAt)}
+                </time>
+                <Badge className="data-font" variant="outline">
+                  <span className="size-1.5 rounded-full bg-[var(--status-online)]" />
+                  Mock dataset
+                </Badge>
+                <Button
+                  variant="outline"
+                  className="refresh crystal crystal-btn"
+                  size="sm"
+                  disabled={!!s.pending}
+                  aria-label="Refresh delivery data"
+                  onClick={() => void adapter.dispatch({ type: "refresh" })}
                 >
-                  {s.theme === "dark" ? <Sun /> : <Moon />}
-                  <span>Theme</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <AccentPicker snapshot={s} />
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarFooter>
-          <SidebarRail />
-        </Sidebar>
-        <SidebarInset className="min-w-0 overflow-hidden">
-          <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b px-4">
-            <div className="flex min-w-0 items-center gap-3">
-              <SidebarTrigger />
-              <span className="hidden text-xs text-muted-foreground sm:inline">
-                Workspace
-              </span>
-              <ArrowRight className="hidden size-3 text-muted-foreground sm:block" />
-              <span className="truncate text-sm font-semibold">Operations</span>
-            </div>
-            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-              <Badge
-                variant="outline"
-                className="hidden data-font text-[10px] sm:inline-flex"
-              >
-                <span className="size-1.5 rounded-full bg-[var(--status-online)]" />
-                Mock dataset
-              </Badge>
-              <time
-                className="hidden data-font text-[10px] text-muted-foreground md:inline"
-                dateTime={new Date(s.updatedAt).toISOString()}
-              >
-                Updated {clock(s.updatedAt)}
-              </time>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={!!s.pending}
-                aria-label="Refresh delivery data"
-                onClick={() => void adapter.dispatch({ type: "refresh" })}
-              >
-                <RefreshCw
-                  className={s.pending === "refresh" ? "animate-spin" : ""}
-                />
-                <span className="hidden sm:inline">Refresh</span>
-              </Button>
-              <Button
-                size="sm"
-                onClick={() => void adapter.dispatch({ type: "export" })}
-              >
-                <Download />
-                <span className="hidden sm:inline">Export report</span>
-                <span className="sm:hidden">Export</span>
-              </Button>
-            </div>
-          </header>
-          <ScrollArea
-            className="min-h-0 flex-1"
-            aria-label="Operations dashboard"
-          >
+                  <RefreshCw
+                    className={s.pending === "refresh" ? "animate-spin" : ""}
+                  />
+                  <span>Refresh</span>
+                </Button>
+                <Button
+                  size="sm"
+                  className="acquire apply crystal crystal-btn"
+                  onClick={() => void adapter.dispatch({ type: "export" })}
+                >
+                  <span className="key-led" aria-hidden data-on="true" />
+                  <Download />
+                  <span>
+                    Export<span className="export-suffix"> report</span>
+                  </span>
+                </Button>
+              </div>
+            </header>
             <div
               id="workspace"
               tabIndex={-1}
-              className="mx-auto flex w-full max-w-[1680px] flex-col gap-4 p-4 lg:p-6"
+              role="region"
+              aria-label="Operations dashboard"
+              onFocusCapture={(e) =>
+                setActive(
+                  e.target.closest(".deliveries") ? "records" : "overview",
+                )
+              }
             >
-              <div className="mb-1">
-                <h1
-                  id="overview-title"
-                  className="text-xl font-semibold tracking-tight"
-                >
-                  Delivery overview
-                </h1>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Monitor event delivery, inspect failures and keep endpoints
-                  healthy.
-                </p>
-              </div>
               <Suspense
                 fallback={
                   <div
@@ -250,27 +266,33 @@ export default function App() {
                 <Deliveries snapshot={s} />
               </Suspense>
             </div>
-          </ScrollArea>
-          <footer className="flex h-7 shrink-0 items-center gap-3 border-t bg-muted/20 px-4 text-[10px] text-muted-foreground">
-            <span className="hidden shrink-0 items-center gap-1.5 sm:flex">
-              <Check className="size-3" />
-              Local workspace
-            </span>
-            <span
-              className={`min-w-0 flex-1 truncate ${s.error ? "text-destructive" : ""}`}
-              role="status"
-              aria-live="polite"
-              title={s.error || s.notice}
-            >
-              {s.error ||
-                s.notice ||
-                "Mock delivery data · Changes remain in this session"}
-            </span>
-            <span className="data-font shrink-0">{s.total} records</span>
-          </footer>
-        </SidebarInset>
-        <Details snapshot={s} />
-      </SidebarProvider>
-    </TooltipProvider>
+
+            <footer className="status-footer flex h-7 shrink-0 items-center gap-3 text-muted-foreground">
+              <span className="hidden shrink-0 items-center gap-1.5 sm:flex">
+                <Check className="size-3" />
+                Local workspace
+              </span>
+              <span
+                className={`data-font min-w-0 flex-1 truncate ${s.error ? "text-destructive" : ""}`}
+                role="status"
+                aria-live="polite"
+                title={s.error || s.notice}
+              >
+                {s.error || s.notice || (
+                  <>
+                    <span className="sm:hidden">Mock data · Session only</span>
+                    <span className="hidden sm:inline">
+                      Mock delivery data · Changes remain in this session
+                    </span>
+                  </>
+                )}
+              </span>
+              <span className="data-font shrink-0">{s.total} records</span>
+            </footer>
+          </SidebarInset>
+          <Details snapshot={s} />
+        </SidebarProvider>
+      </TooltipProvider>
+    </MotionConfig>
   );
 }

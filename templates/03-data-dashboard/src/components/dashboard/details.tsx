@@ -12,13 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Segments } from "./transitions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,7 +24,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { adapter } from "@/services/adapter";
-import type { DeliveryStatus, Snapshot } from "@/services/contracts";
+import type { Snapshot } from "@/services/contracts";
 export function Details({ snapshot: s }: { snapshot: Snapshot }) {
   const triggerId = useRef<string | null>(null);
   useEffect(() => {
@@ -56,7 +50,7 @@ export function Details({ snapshot: s }: { snapshot: Snapshot }) {
         }}
       >
         <SheetContent
-          className="w-full sm:max-w-[460px]"
+          className="detail-sheet panel crystal-module w-full sm:max-w-[460px]"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             const row = triggerId.current
@@ -152,29 +146,25 @@ export function Details({ snapshot: s }: { snapshot: Snapshot }) {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="delivery-status" className="text-xs">
+                    <p className="status-label text-xs font-medium">
                       Delivery status
-                    </Label>
-                    <Select
+                    </p>
+                    <Segments
+                      id="edit-status"
+                      label="Delivery status"
+                      disabled={!!s.pending}
                       value={draft.status}
-                      onValueChange={(value) =>
+                      options={adapter.statuses.map((value) => ({
+                        value,
+                        label: value.charAt(0).toUpperCase() + value.slice(1),
+                      }))}
+                      onChange={(status) =>
                         void adapter.dispatch({
                           type: "draft",
-                          value: { status: value as DeliveryStatus },
+                          value: { status },
                         })
                       }
-                    >
-                      <SelectTrigger id="delivery-status" className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {adapter.statuses.map((status) => (
-                          <SelectItem value={status} key={status}>
-                            {status.charAt(0).toUpperCase() + status.slice(1)}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                    />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="delivery-notes" className="text-xs">
@@ -183,6 +173,7 @@ export function Details({ snapshot: s }: { snapshot: Snapshot }) {
                     <Textarea
                       id="delivery-notes"
                       name="notes"
+                      autoComplete="off"
                       maxLength={500}
                       value={draft.notes}
                       onChange={(e) =>
@@ -204,7 +195,7 @@ export function Details({ snapshot: s }: { snapshot: Snapshot }) {
                   )}
                   <Button
                     type="submit"
-                    className="w-full"
+                    className="acquire crystal crystal-btn apply w-full"
                     disabled={!s.ui.draftDirty || !!s.pending}
                   >
                     {s.pending === "save" ? (
@@ -229,7 +220,7 @@ export function Details({ snapshot: s }: { snapshot: Snapshot }) {
           if (!open) void adapter.dispatch({ type: "discard", confirm: false });
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="panel crystal-module discard-panel">
           <AlertDialogHeader>
             <AlertDialogTitle>Discard unsaved changes?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -238,6 +229,7 @@ export function Details({ snapshot: s }: { snapshot: Snapshot }) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel
+              className="crystal crystal-btn"
               onClick={() =>
                 void adapter.dispatch({ type: "discard", confirm: false })
               }
@@ -246,6 +238,7 @@ export function Details({ snapshot: s }: { snapshot: Snapshot }) {
             </AlertDialogCancel>
             <AlertDialogAction
               variant="secondary"
+              className="crystal crystal-btn emergency-button"
               onClick={() =>
                 void adapter.dispatch({ type: "discard", confirm: true })
               }

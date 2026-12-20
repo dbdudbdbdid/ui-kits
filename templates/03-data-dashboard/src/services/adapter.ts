@@ -1,5 +1,5 @@
 import type {
-  AccentPreset,
+  ThemePack,
   DashboardAdapter,
   Delivery,
   DeliveryDraft,
@@ -10,15 +10,12 @@ import type {
   TimeRange,
   TrendPoint,
 } from "./contracts";
-const preferenceKey = "data-dashboard";
+const themeKey = "data-dashboard-theme-pack-v1";
+function isThemePack(value: string | null): value is ThemePack {
+  return value === "obsidian" || value === "editorial" || value === "swiss";
+}
 const DAY = 86400000;
 export function createMockAdapter(): DashboardAdapter {
-  const accentPresets = [
-    { value: "cobalt", label: "Cobalt", light: "#2563eb", dark: "#3b82f6" },
-    { value: "signal", label: "Signal", light: "#ea580c", dark: "#f97316" },
-    { value: "emerald", label: "Emerald", light: "#059669", dark: "#10b981" },
-    { value: "mono", label: "Monochrome", light: "#18181b", dark: "#e4e4e7" },
-  ] as const;
   const statuses = ["delivered", "pending", "failed"] as const;
   const ranges = [
     { value: "7d", label: "7 days" },
@@ -69,14 +66,10 @@ export function createMockAdapter(): DashboardAdapter {
         : "",
     createdAt: now - i * 187000 - 45000,
   }));
-  let theme: Snapshot["theme"] = "dark",
-    accent: AccentPreset = "cobalt";
+  let theme: ThemePack = "obsidian";
   try {
-    if (localStorage.getItem(`${preferenceKey}-shadcn-v1`) === "light")
-      theme = "light";
-    const saved = localStorage.getItem(`${preferenceKey}-accent-v1`);
-    if (accentPresets.some((p) => p.value === saved))
-      accent = saved as AccentPreset;
+    const saved = localStorage.getItem(themeKey);
+    if (isThemePack(saved)) theme = saved;
   } catch {
     /* Preferences are optional. */
   }
@@ -89,7 +82,6 @@ export function createMockAdapter(): DashboardAdapter {
   };
   let state: Snapshot = {
     theme,
-    accent,
     range: "30d",
     trend: [],
     metrics: [],
@@ -108,7 +100,6 @@ export function createMockAdapter(): DashboardAdapter {
     pending: "",
     updatedAt: now,
     ui: {
-      previewAccent: null,
       sidebarOpen: false,
       detailOpen: false,
       discardOpen: false,
@@ -235,9 +226,9 @@ export function createMockAdapter(): DashboardAdapter {
   };
   const ui = (patch: Partial<Snapshot["ui"]>) =>
     emit({ ui: { ...state.ui, ...patch } });
-  const persist = (key: string, value: string) => {
+  const persistTheme = (value: ThemePack) => {
     try {
-      localStorage.setItem(`${preferenceKey}-${key}`, value);
+      localStorage.setItem(themeKey, value);
     } catch {
       /* Session preferences still work. */
     }
@@ -309,7 +300,6 @@ export function createMockAdapter(): DashboardAdapter {
   }
   const api: DashboardAdapter = {
     pageSizes: [8, 16, 32],
-    accentPresets,
     statuses,
     ranges,
     getSnapshot: () => state,
@@ -437,21 +427,11 @@ export function createMockAdapter(): DashboardAdapter {
     async dispatch(action, signal) {
       if (signal?.aborted) return;
       switch (action.type) {
-        case "theme": {
-          const theme = state.theme === "dark" ? "light" : "dark";
-          emit({ theme });
-          persist("shadcn-v1", theme);
-          break;
-        }
-        case "accent":
-          if (accentPresets.some((p) => p.value === action.value)) {
-            emit({ accent: action.value });
-            ui({ previewAccent: null });
-            persist("accent-v1", action.value);
+        case "theme":
+          if (isThemePack(action.value) && action.value !== state.theme) {
+            emit({ theme: action.value });
+            persistTheme(action.value);
           }
-          break;
-        case "preview-accent":
-          ui({ previewAccent: action.value });
           break;
         case "sidebar":
           ui({ sidebarOpen: action.value });

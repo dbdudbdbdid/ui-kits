@@ -1,11 +1,4 @@
-export type Theme = "light" | "dark";
-export type AccentPreset = "cobalt" | "signal" | "emerald" | "mono";
-export interface AccentOption {
-  value: AccentPreset;
-  label: string;
-  light: string;
-  dark: string;
-}
+export type ThemePack = "obsidian" | "editorial" | "swiss";
 export type DeliveryStatus = "delivered" | "pending" | "failed";
 export type TimeRange = "7d" | "30d" | "90d";
 export type SortKey =
@@ -56,8 +49,7 @@ export interface Query {
   pageSize: number;
 }
 export interface Snapshot {
-  theme: Theme;
-  accent: AccentPreset;
+  theme: ThemePack;
   range: TimeRange;
   trend: TrendPoint[];
   metrics: Metric[];
@@ -76,7 +68,6 @@ export interface Snapshot {
   pending: "" | "refresh" | "retry" | "save";
   updatedAt: number;
   ui: {
-    previewAccent: AccentPreset | null;
     sidebarOpen: boolean;
     detailOpen: boolean;
     discardOpen: boolean;
@@ -84,9 +75,7 @@ export interface Snapshot {
   };
 }
 export type Action =
-  | { type: "theme" }
-  | { type: "accent"; value: AccentPreset }
-  | { type: "preview-accent"; value: AccentPreset | null }
+  | { type: "theme"; value: ThemePack }
   | { type: "sidebar"; value: boolean }
   | { type: "range"; value: TimeRange }
   | { type: "query"; value: Partial<Query> }
@@ -103,7 +92,6 @@ export type Action =
   | { type: "dismiss" };
 export interface DashboardAdapter {
   pageSizes: readonly number[];
-  accentPresets: readonly AccentOption[];
   statuses: readonly DeliveryStatus[];
   ranges: readonly { value: TimeRange; label: string }[];
   getSnapshot(): Snapshot;

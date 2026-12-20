@@ -112,12 +112,55 @@ test("time ranges change true aggregates; export includes filtered rows and esca
   assert.equal(csv.split("\r\n").length, 2);
   assert.ok(csv.includes("'=value@example.com"));
 });
-test("accent previews never commit until explicitly selected", async () => {
+
+test("changing theme preserves the time range, query, selection and unsaved edits", async () => {
   const a = createMockAdapter();
-  const saved = a.getSnapshot().accent;
-  await a.dispatch({ type: "preview-accent", value: "signal" });
-  assert.equal(a.getSnapshot().accent, saved);
-  await a.dispatch({ type: "accent", value: "emerald" });
-  assert.equal(a.getSnapshot().accent, "emerald");
-  assert.equal(a.getSnapshot().ui.previewAccent, null);
+  await a.dispatch({ type: "range", value: "7d" });
+  await a.dispatch({
+    type: "query",
+    value: { status: "failed", sorting: [{ id: "duration", desc: true }] },
+  });
+  const id = a.getSnapshot().rows[0].id;
+  await a.dispatch({ type: "selection", ids: [id] });
+  await a.dispatch({ type: "detail", id });
+  await a.dispatch({ type: "draft", value: { notes: "In review" } });
+  const initial = a.getSnapshot();
+  for (const value of ["editorial", "swiss", "obsidian"] as const) {
+    await a.dispatch({ type: "theme", value });
+    assert.deepEqual(a.getSnapshot(), { ...initial, theme: value });
+  }
+});
+test("pack preference is local to this dashboard and works when storage is unavailable", async () => {
+  const old = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const values = new Map([
+    ["field-console-theme-pack-v1", "editorial"],
+    ["data-dashboard-theme-pack-v1", "dark"],
+  ]);
+  try {
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: {
+        getItem: (k: string) => values.get(k) ?? null,
+        setItem: (k: string, v: string) => values.set(k, v),
+      },
+    });
+    const a = createMockAdapter();
+    assert.equal(a.getSnapshot().theme, "obsidian");
+    await a.dispatch({ type: "theme", value: "swiss" });
+    assert.equal(createMockAdapter().getSnapshot().theme, "swiss");
+    assert.equal(values.get("field-console-theme-pack-v1"), "editorial");
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      get() {
+        throw new Error("blocked");
+      },
+    });
+    const b = createMockAdapter();
+    assert.equal(b.getSnapshot().theme, "obsidian");
+    await b.dispatch({ type: "theme", value: "editorial" });
+    assert.equal(b.getSnapshot().theme, "editorial");
+  } finally {
+    if (old) Object.defineProperty(globalThis, "localStorage", old);
+    else Reflect.deleteProperty(globalThis, "localStorage");
+  }
 });
