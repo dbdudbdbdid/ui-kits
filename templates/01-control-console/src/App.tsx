@@ -1,22 +1,32 @@
-import { lazy, Suspense, useEffect, useSyncExternalStore } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useSyncExternalStore,
+} from "react";
 import {
   Activity,
   Cable,
   Check,
-  ChevronRight,
   Command as CommandIcon,
   Cpu,
-  Loader2,
-  Moon,
-  Pause,
-  Play,
   Search,
   Settings2,
   SlidersHorizontal,
-  Sun,
   Terminal,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
+import { MotionConfig, useReducedMotion } from "motion/react";
+import {
+  AcquisitionButton,
+  ThemePicker,
+  Plate,
+  feel,
+  useTerminalDrawer,
+} from "@/components/console/transitions";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -40,7 +50,13 @@ import {
   ResizablePanel,
   ResizableHandle,
 } from "@/components/ui/resizable";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { AnimatedNumber } from "@/components/console/AnimatedNumber";
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipProvider,
+} from "@/components/ui/tooltip";
 import {
   Sheet,
   SheetContent,
@@ -82,11 +98,6 @@ const Monitor = lazy(() =>
 import { ParametersPanel } from "@/components/console/parameters";
 import { EventTerminal } from "@/components/console/terminal";
 import { useIsMobile } from "@/hooks/use-mobile";
-const AccentPicker = lazy(() =>
-  import("@/components/console/accent-picker").then((module) => ({
-    default: module.AccentPicker,
-  })),
-);
 import { adapter } from "@/services/adapter";
 import type { ConsoleAction, Snapshot } from "@/services/contracts";
 const dispatch = (action: ConsoleAction) => {
@@ -95,7 +106,7 @@ const dispatch = (action: ConsoleAction) => {
 
 function ConnectionSettings({ snapshot: s }: { snapshot: Snapshot }) {
   return (
-    <section className="h-full overflow-auto p-5">
+    <section className="settings panel crystal-module h-full overflow-auto p-5">
       <h1 className="text-base font-semibold">Connection settings</h1>
       <p className="mt-1 text-xs text-muted-foreground">
         Manage the acquisition target and recovery simulation.
@@ -185,16 +196,22 @@ export default function App() {
   const mobile = useIsMobile();
   const s = useSyncExternalStore(adapter.subscribe, adapter.getSnapshot);
   const { ui } = s;
+  const drawer = useTerminalDrawer(ui.terminalOpen, s.theme, mobile);
+  const reduce = useReducedMotion();
   const connected = s.connection === "connected";
   const busy = !!ui.pending;
-  useEffect(() => {
-    document.documentElement.dataset.accent = ui.previewAccent ?? s.accent;
-  }, [s.accent, ui.previewAccent]);
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", s.theme === "dark");
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.themePack = s.theme;
+    root.classList.toggle("dark", s.theme === "obsidian");
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", s.theme === "dark" ? "#171717" : "#ffffff");
+      ?.setAttribute(
+        "content",
+        { obsidian: "#080A0F", editorial: "#F4F2EC", swiss: "#EAEAE6" }[
+          s.theme
+        ],
+      );
   }, [s.theme]);
   useEffect(() => {
     const keys = (event: KeyboardEvent) => {
@@ -245,393 +262,387 @@ export default function App() {
     return () => window.removeEventListener("beforeunload", guard);
   }, [ui.draft, s.parameters]);
   return (
-    <TooltipProvider>
-      <a
-        href="#workspace"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:p-3"
-      >
-        Skip to workspace
-      </a>
-      <SidebarProvider
-        open={ui.sidebarOpen}
-        onOpenChange={(value) =>
-          dispatch({ type: "toggle", key: "sidebarOpen", value })
-        }
-        className="h-svh min-h-0 overflow-hidden"
-      >
-        <Sidebar collapsible="icon">
-          <SidebarHeader className="h-14 justify-center border-b">
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  size="lg"
-                  tooltip="Field console"
-                  onClick={() => dispatch({ type: "view", value: "monitor" })}
-                >
-                  <div className="flex aspect-square size-7 items-center justify-center rounded-lg bg-sidebar-accent text-sidebar-accent-foreground">
-                    <Cpu className="size-4" />
-                  </div>
-                  <div className="grid text-left text-sm leading-tight">
-                    <span className="font-semibold">Field console</span>
-                    <span className="text-[10px] text-muted-foreground">
-                      Engineering workspace
-                    </span>
-                  </div>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarHeader>
-          <SidebarContent>
-            <SidebarGroup>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {[
-                    {
-                      label: "Acquisition",
-                      icon: Activity,
-                      action: () =>
-                        dispatch({ type: "view", value: "monitor" }),
-                      active: ui.view === "monitor",
-                    },
-                    {
-                      label: "Event terminal",
-                      icon: Terminal,
-                      action: () =>
-                        dispatch({ type: "toggle", key: "terminalOpen" }),
-                      active: false,
-                    },
-                    {
-                      label: "Connection settings",
-                      icon: Settings2,
-                      action: () =>
-                        dispatch({ type: "view", value: "settings" }),
-                      active: ui.view === "settings",
-                    },
-                  ].map((item) => (
-                    <SidebarMenuItem key={item.label}>
-                      <SidebarMenuButton
-                        tooltip={item.label}
-                        isActive={item.active}
-                        onClick={item.action}
-                      >
-                        <item.icon />
-                        <span>{item.label}</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          </SidebarContent>
-          <SidebarFooter className="border-t">
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  tooltip="Search actions"
+    <MotionConfig
+      reducedMotion="user"
+      transition={reduce ? { duration: 0 } : feel[s.theme]}
+    >
+      <TooltipProvider>
+        <a
+          href="#workspace"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:p-3"
+        >
+          Skip to workspace
+        </a>
+        <SidebarProvider
+          open={ui.sidebarOpen}
+          onOpenChange={(value) =>
+            dispatch({ type: "toggle", key: "sidebarOpen", value })
+          }
+          className="console h-svh min-h-0 overflow-hidden"
+        >
+          {s.theme === "obsidian" && (
+            <div
+              className="smoked-stage pointer-events-none"
+              aria-hidden="true"
+            />
+          )}
+          <Sidebar collapsible="icon" className="crystal-module">
+            <SidebarHeader className="h-14 justify-center border-b">
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    size="lg"
+                    tooltip="Field console"
+                    aria-label="Field console"
+                    onClick={() => dispatch({ type: "view", value: "monitor" })}
+                  >
+                    <div className="flex aspect-square size-7 items-center justify-center rounded-lg bg-sidebar-accent text-sidebar-accent-foreground">
+                      <Cpu className="size-4" />
+                    </div>
+                    <div className="grid text-left text-sm leading-tight">
+                      <span className="font-semibold">Field console</span>
+                      <span className="text-[10px] text-muted-foreground">
+                        Engineering workspace
+                      </span>
+                    </div>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarGroup>
+                <SidebarGroupContent>
+                  <SidebarMenu>
+                    {[
+                      {
+                        label: "Acquisition",
+                        icon: Activity,
+                        action: () =>
+                          dispatch({ type: "view", value: "monitor" }),
+                        active: ui.view === "monitor",
+                      },
+                      {
+                        label: "Event terminal",
+                        icon: Terminal,
+                        action: () =>
+                          dispatch({ type: "toggle", key: "terminalOpen" }),
+                        active: false,
+                      },
+                      {
+                        label: "Connection settings",
+                        icon: Settings2,
+                        action: () =>
+                          dispatch({ type: "view", value: "settings" }),
+                        active: ui.view === "settings",
+                      },
+                    ].map((item) => (
+                      <SidebarMenuItem key={item.label}>
+                        <SidebarMenuButton
+                          tooltip={item.label}
+                          className="nav-item"
+                          aria-label={item.label}
+                          aria-current={item.active ? "page" : undefined}
+                          isActive={item.active}
+                          onClick={item.action}
+                        >
+                          <Plate id="navigation" active={item.active} />
+                          <item.icon />
+                          <span>{item.label}</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    ))}
+                  </SidebarMenu>
+                </SidebarGroupContent>
+              </SidebarGroup>
+            </SidebarContent>
+            <SidebarFooter className="border-t">
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    aria-label="Search actions"
+                    tooltip="Search actions"
+                    onClick={() =>
+                      dispatch({ type: "toggle", key: "commandOpen" })
+                    }
+                  >
+                    <CommandIcon />
+                    <span>Search actions</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarFooter>
+            <SidebarRail />
+          </Sidebar>
+          <SidebarInset className="console-body h-svh min-h-0 overflow-hidden">
+            <header className="console-header crystal-module">
+              <div className="header-brand">
+                <SidebarTrigger />
+                <span className="console-title">Control console</span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="search-actions hidden h-8 w-44 justify-between text-xs text-muted-foreground"
                   onClick={() =>
                     dispatch({ type: "toggle", key: "commandOpen" })
                   }
                 >
-                  <CommandIcon />
-                  <span>Search actions</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  aria-label={
-                    s.theme === "dark"
-                      ? "Switch to light theme"
-                      : "Switch to dark theme"
-                  }
-                  tooltip={
-                    s.theme === "dark"
-                      ? "Switch to light theme"
-                      : "Switch to dark theme"
-                  }
-                  onClick={() => dispatch({ type: "theme" })}
-                >
-                  {s.theme === "dark" ? <Sun /> : <Moon />}
-                  <span>Toggle theme</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <Suspense fallback={null}>
-                  <AccentPicker snapshot={s} />
-                </Suspense>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarFooter>
-          <SidebarRail />
-        </Sidebar>
-        <SidebarInset className="h-svh min-h-0 overflow-hidden">
-          <header className="flex h-14 shrink-0 items-center gap-3 border-b px-4">
-            <SidebarTrigger className="-ml-1" />
-            <Separator orientation="vertical" className="h-4!" />
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="hidden text-xs text-muted-foreground lg:inline">
-                Workspace
-              </span>
-              <ChevronRight className="hidden size-3 text-muted-foreground lg:block" />
-              <span className="truncate text-sm font-medium">
-                Control console
-              </span>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="ml-5 hidden h-7 w-48 justify-between text-xs text-muted-foreground xl:flex"
-              onClick={() => dispatch({ type: "toggle", key: "commandOpen" })}
-            >
-              <span className="flex items-center gap-2">
-                <Search className="size-3" />
-                Search actions…
-              </span>
-              <kbd className="data-font text-[10px]">⌘ K</kbd>
-            </Button>
-            <div className="ml-auto flex items-center gap-4">
-              <div className="hidden items-center gap-4 text-[11px] text-muted-foreground md:flex">
-                <span className="data-font">{s.telemetry.latency} ms</span>
-                <span className="data-font">
-                  {connected && s.run === "running"
-                    ? s.telemetry.frequency.toFixed(2)
-                    : "—"}{" "}
-                  Hz
-                </span>
-              </div>
-              <Badge
-                variant="outline"
-                className="data-font hidden gap-1.5 text-[10px] sm:flex"
-              >
-                <span
-                  className={`size-1.5 rounded-full connection-dot ${s.connection}`}
-                />
-                {s.connection}
-              </Badge>
-              <Button
-                size="sm"
-                disabled={busy || s.run === "halted"}
-                onClick={() => dispatch({ type: "command", value: "toggle" })}
-                aria-keyshortcuts="Space"
-              >
-                {busy ? (
-                  <Loader2 className="animate-spin" />
-                ) : s.run === "running" ? (
-                  <Pause />
-                ) : (
-                  <Play />
-                )}
-                <span className="hidden sm:inline">
-                  {busy
-                    ? "Working…"
-                    : !connected
-                      ? "Reconnect"
-                      : s.run === "halted"
-                        ? "Reset required"
-                        : s.run === "running"
-                          ? "Stop acquisition"
-                          : "Start acquisition"}
-                </span>
-                <span className="sm:hidden">
-                  {s.run === "running" ? "Stop" : "Start"}
-                </span>
-                <kbd
-                  aria-hidden
-                  className="ml-3 hidden text-[10px] opacity-100 md:inline"
-                >
-                  Space
-                </kbd>
-              </Button>
-              <Button
-                variant="outline"
-                size="icon-sm"
-                className="md:hidden"
-                aria-label="Open parameter controls"
-                aria-haspopup="dialog"
-                aria-expanded={ui.controlsOpen}
-                onClick={() =>
-                  dispatch({ type: "toggle", key: "controlsOpen", value: true })
-                }
-              >
-                <SlidersHorizontal />
-              </Button>
-            </div>
-          </header>
-          <div
-            className="flex min-h-0 flex-1 flex-col"
-            id="workspace"
-            tabIndex={-1}
-          >
-            <ResizablePanelGroup orientation="vertical">
-              <ResizablePanel
-                id="main-workspace"
-                defaultSize="76%"
-                minSize="40%"
-              >
-                <ResizablePanelGroup orientation="horizontal">
-                  <ResizablePanel id="monitor" defaultSize="76%" minSize="40%">
-                    <div className="h-full min-h-0 overflow-auto bg-muted/20">
-                      {ui.view === "monitor" ? (
-                        <Suspense
-                          fallback={
-                            <div
-                              role="status"
-                              className="flex h-full items-center justify-center text-sm text-muted-foreground"
-                            >
-                              Loading signal monitor…
-                            </div>
-                          }
-                        >
-                          <Monitor snapshot={s} />
-                        </Suspense>
-                      ) : (
-                        <ConnectionSettings snapshot={s} />
-                      )}
-                    </div>
-                  </ResizablePanel>
-                  {!mobile && <ResizableHandle withHandle />}
-                  {!mobile && (
-                    <ResizablePanel
-                      id="parameter-controls"
-                      defaultSize="24%"
-                      minSize={300}
-                      maxSize={420}
-                      className="hidden md:block"
-                    >
-                      <ParametersPanel snapshot={s} />
-                    </ResizablePanel>
-                  )}
-                </ResizablePanelGroup>
-              </ResizablePanel>
-              <ResizableHandle withHandle />
-              <ResizablePanel
-                id="event-terminal"
-                defaultSize="24%"
-                minSize={ui.terminalOpen ? 150 : 40}
-                maxSize={ui.terminalOpen ? "45%" : 40}
-              >
-                <EventTerminal snapshot={s} />
-              </ResizablePanel>
-            </ResizablePanelGroup>
-          </div>
-          <footer className="flex h-7 shrink-0 items-center gap-4 border-t bg-muted/20 px-4 text-[10px] text-muted-foreground">
-            <span className="flex shrink-0 items-center gap-1.5">
-              <Check className="size-3" />
-              Local simulation
-            </span>
-            <span className="data-font hidden sm:inline">
-              {s.target.session} / v{s.target.firmware}
-            </span>
-            <div
-              role="status"
-              aria-live="polite"
-              className={`flex min-w-0 flex-1 items-center gap-1 ${ui.error ? "text-destructive" : ""}`}
-            >
-              <span className="truncate" title={ui.error || ui.notice}>
-                {ui.error || ui.notice}
-              </span>
-              {(ui.error || ui.notice) && (
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  aria-label="Dismiss notification"
-                  onClick={() => dispatch({ type: "dismiss" })}
-                >
-                  <X />
+                  <span className="flex items-center gap-2">
+                    <Search className="size-3" />
+                    Search actions…
+                  </span>
+                  <kbd className="data-font text-[10px]">⌘ K</kbd>
                 </Button>
-              )}
+              </div>
+              <ThemePicker value={s.theme} />
+              <div className="header-actions ml-auto flex items-center gap-3">
+                <div className="header-readings hidden items-center gap-4 text-[11px] text-muted-foreground xl:flex">
+                  <span className="data-font">
+                    <AnimatedNumber
+                      value={String(s.telemetry.latency)}
+                      places={2}
+                    />{" "}
+                    ms
+                  </span>
+                  <span className="data-font">
+                    <AnimatedNumber
+                      value={
+                        connected && s.run === "running"
+                          ? s.telemetry.frequency.toFixed(2)
+                          : "—"
+                      }
+                      places={6}
+                    />{" "}
+                    Hz
+                  </span>
+                </div>
+                <Badge
+                  variant="outline"
+                  className="data-font hidden gap-1.5 text-[10px] sm:flex"
+                >
+                  <span
+                    className={`size-1.5 rounded-full connection-dot ${s.connection}`}
+                  />
+                  {s.connection}
+                </Badge>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      className="sound-toggle"
+                      aria-label="Control sounds"
+                      aria-pressed={ui.sound}
+                      onClick={() =>
+                        dispatch({ type: "sound", value: !ui.sound })
+                      }
+                    >
+                      {ui.sound ? <Volume2 /> : <VolumeX />}
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    {ui.sound ? "Mute feedback" : "Enable sound feedback"}
+                  </TooltipContent>
+                </Tooltip>
+                <AcquisitionButton snapshot={s} />
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  className="md:hidden"
+                  aria-label="Open parameter controls"
+                  aria-haspopup="dialog"
+                  aria-expanded={ui.controlsOpen}
+                  onClick={() =>
+                    dispatch({
+                      type: "toggle",
+                      key: "controlsOpen",
+                      value: true,
+                    })
+                  }
+                >
+                  <SlidersHorizontal />
+                </Button>
+              </div>
+            </header>
+            <div
+              className="flex min-h-0 flex-1 flex-col"
+              id="workspace"
+              tabIndex={-1}
+            >
+              <ResizablePanelGroup orientation="vertical">
+                <ResizablePanel
+                  id="main-workspace"
+                  defaultSize={mobile ? "71%" : "78%"}
+                  minSize="40%"
+                >
+                  <ResizablePanelGroup orientation="horizontal">
+                    <ResizablePanel
+                      id="monitor"
+                      defaultSize="76%"
+                      minSize="40%"
+                    >
+                      <div className="monitor-scroll h-full min-h-0 overflow-auto">
+                        {ui.view === "monitor" ? (
+                          <Suspense
+                            fallback={
+                              <div
+                                role="status"
+                                className="flex h-full items-center justify-center text-sm text-muted-foreground"
+                              >
+                                Loading signal monitor…
+                              </div>
+                            }
+                          >
+                            <Monitor snapshot={s} />
+                          </Suspense>
+                        ) : (
+                          <ConnectionSettings snapshot={s} />
+                        )}
+                      </div>
+                    </ResizablePanel>
+                    {!mobile && <ResizableHandle withHandle />}
+                    {!mobile && (
+                      <ResizablePanel
+                        id="parameter-controls"
+                        defaultSize="24%"
+                        minSize={308}
+                        maxSize={364}
+                        className="hidden md:block"
+                      >
+                        <ParametersPanel snapshot={s} />
+                      </ResizablePanel>
+                    )}
+                  </ResizablePanelGroup>
+                </ResizablePanel>
+                <ResizableHandle withHandle disabled={!ui.terminalOpen} />
+                <ResizablePanel
+                  id="event-terminal"
+                  defaultSize={mobile ? "29%" : "22%"}
+                  {...drawer}
+                >
+                  <EventTerminal snapshot={s} />
+                </ResizablePanel>
+              </ResizablePanelGroup>
             </div>
-            <span className="data-font shrink-0">{s.run}</span>
-          </footer>
-          {ui.commandOpen && (
-            <Suspense fallback={null}>
-              <ConsoleCommands ui={ui} />
-            </Suspense>
-          )}
-        </SidebarInset>
-      </SidebarProvider>
-      <Sheet
-        open={ui.controlsOpen}
-        onOpenChange={(value) =>
-          dispatch({ type: "toggle", key: "controlsOpen", value })
-        }
-      >
-        <SheetContent
-          className="gap-0 p-0 data-[side=right]:w-full sm:max-w-sm"
-          onCloseAutoFocus={(event) => {
-            event.preventDefault();
-            document
-              .querySelector<HTMLButtonElement>(
-                '[aria-label="Open parameter controls"]',
-              )
-              ?.focus();
+            <footer className="status-footer flex h-7 shrink-0 items-center gap-4 border-t bg-muted/20 px-4 text-[10px] text-muted-foreground">
+              <span className="flex shrink-0 items-center gap-1.5">
+                <Check className="size-3" />
+                Local simulation
+              </span>
+              <span className="data-font hidden sm:inline">
+                {s.target.session} / v{s.target.firmware}
+              </span>
+              <div
+                role="status"
+                aria-live="polite"
+                className={`flex min-w-0 flex-1 items-center gap-1 ${ui.error ? "text-destructive" : ""}`}
+              >
+                <span className="truncate" title={ui.error || ui.notice}>
+                  {ui.error || ui.notice}
+                </span>
+                {(ui.error || ui.notice) && (
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label="Dismiss notification"
+                    onClick={() => dispatch({ type: "dismiss" })}
+                  >
+                    <X />
+                  </Button>
+                )}
+              </div>
+              <span className="data-font shrink-0">{s.run}</span>
+            </footer>
+            {ui.commandOpen && (
+              <Suspense fallback={null}>
+                <ConsoleCommands ui={ui} />
+              </Suspense>
+            )}
+          </SidebarInset>
+        </SidebarProvider>
+        <Sheet
+          open={ui.controlsOpen}
+          onOpenChange={(value) =>
+            dispatch({ type: "toggle", key: "controlsOpen", value })
+          }
+        >
+          <SheetContent
+            className="gap-0 p-0 data-[side=right]:w-full sm:max-w-sm"
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              document
+                .querySelector<HTMLButtonElement>(
+                  '[aria-label="Open parameter controls"]',
+                )
+                ?.focus();
+            }}
+          >
+            <SheetHeader className="sr-only">
+              <SheetTitle>Acquisition parameters</SheetTitle>
+              <SheetDescription>
+                Adjust sensor parameters and session safeguards.
+              </SheetDescription>
+            </SheetHeader>
+            <ParametersPanel snapshot={s} />
+          </SheetContent>
+        </Sheet>
+        <AlertDialog
+          open={!!ui.confirmation}
+          onOpenChange={(open) => {
+            if (!open && !busy) dispatch({ type: "confirm", value: null });
           }}
         >
-          <SheetHeader className="sr-only">
-            <SheetTitle>Acquisition parameters</SheetTitle>
-            <SheetDescription>
-              Adjust sensor parameters and session safeguards.
-            </SheetDescription>
-          </SheetHeader>
-          <ParametersPanel snapshot={s} />
-        </SheetContent>
-      </Sheet>
-      <AlertDialog
-        open={!!ui.confirmation}
-        onOpenChange={(open) => {
-          if (!open && !busy) dispatch({ type: "confirm", value: null });
-        }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {ui.confirmation === "clear"
-                ? "Clear event history?"
-                : ui.confirmation === "reset"
-                  ? "Reset this session?"
-                  : "Emergency stop?"}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {ui.confirmation === "clear"
-                ? "All retained events will be removed. New events will continue to be recorded."
-                : ui.confirmation === "reset"
-                  ? "Acquisition will stop. Parameters and sample counters will be restored to defaults. Event history is retained."
-                  : "Stop acquisition and latch the session. Reset is required before starting again. This controls the simulated session only."}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          {ui.error && (
-            <p className="text-xs text-destructive" role="alert">
-              {ui.error}
-            </p>
-          )}
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              variant="secondary"
-              disabled={busy}
-              onClick={(event) => {
-                event.preventDefault();
-                dispatch({
-                  type: "command",
-                  value:
-                    ui.confirmation === "clear"
-                      ? "clear"
-                      : ui.confirmation === "reset"
-                        ? "reset"
-                        : "emergency",
-                });
-              }}
-            >
-              {busy
-                ? "Executing…"
-                : ui.confirmation === "clear"
-                  ? "Clear history"
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>
+                {ui.confirmation === "clear"
+                  ? "Clear event history?"
                   : ui.confirmation === "reset"
-                    ? "Reset session"
-                    : "Confirm stop"}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </TooltipProvider>
+                    ? "Reset this session?"
+                    : "Emergency stop?"}
+              </AlertDialogTitle>
+              <AlertDialogDescription>
+                {ui.confirmation === "clear"
+                  ? "All retained events will be removed. New events will continue to be recorded."
+                  : ui.confirmation === "reset"
+                    ? "Acquisition will stop. Parameters and sample counters will be restored to defaults. Event history is retained."
+                    : "Stop acquisition and latch the session. Reset is required before starting again. This controls the simulated session only."}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            {ui.error && (
+              <p className="text-xs text-destructive" role="alert">
+                {ui.error}
+              </p>
+            )}
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                variant="secondary"
+                disabled={busy}
+                onClick={(event) => {
+                  event.preventDefault();
+                  dispatch({
+                    type: "command",
+                    value:
+                      ui.confirmation === "clear"
+                        ? "clear"
+                        : ui.confirmation === "reset"
+                          ? "reset"
+                          : "emergency",
+                  });
+                }}
+              >
+                {busy
+                  ? "Executing…"
+                  : ui.confirmation === "clear"
+                    ? "Clear history"
+                    : ui.confirmation === "reset"
+                      ? "Reset session"
+                      : "Confirm stop"}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </TooltipProvider>
+    </MotionConfig>
   );
 }

@@ -33,6 +33,8 @@ export function driveInput(robot: RobotAdapter) {
   function update() {
     const s = robot.getSnapshot();
     if (
+      s.ui.showcase ||
+      s.ui.commands ||
       s.workspace !== "Base" ||
       !s.capabilities.base?.enabled ||
       s.arms.some((a) => a.active || a.move || a.jog) ||

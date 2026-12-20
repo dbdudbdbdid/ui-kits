@@ -1,3 +1,4 @@
+import { Scrub } from "./scrub";
 import { useEffect, useRef, useState } from "react";
 import {
   Bot,
@@ -119,20 +120,26 @@ export function ArmToolbar({ s }: Props) {
         Clear Fault
       </Button>
       <div className="flex items-center gap-3 text-xs sm:border-l sm:pl-4">
-        Speed
+        <Scrub
+          key={a.id + "label"}
+          a={a}
+          field="speed"
+          disabled={locked}
+          label
+        />
         <Slider
           className="w-28"
           aria-label="Arm speed"
           min={5}
           max={100}
-          step={5}
+          step={1}
           value={[a.speed]}
           disabled={locked}
           onValueChange={([value]) =>
             dispatch({ type: "arm", id: a.id, op: "speed", value })
           }
         />
-        <span className="w-10 text-right data-font">{a.speed}%</span>
+        <Scrub key={a.id} a={a} field="speed" disabled={locked} />
       </div>
     </div>
   );
@@ -242,10 +249,19 @@ function EndTool({
       {spec.endEffector !== "io" && (
         <>
           <div className="flex justify-between text-xs">
-            <span>{grip ? "Opening" : "Target force"}</span>
-            <span className="data-font">
-              {grip ? a.opening + "%" : a.target + " N"}
-            </span>
+            <Scrub
+              key={id + "label"}
+              a={a}
+              field={grip ? "opening" : "target"}
+              disabled={disabled}
+              label
+            />
+            <Scrub
+              key={id}
+              a={a}
+              field={grip ? "opening" : "target"}
+              disabled={disabled}
+            />
           </div>
           <Slider
             aria-label={grip ? "Gripper opening" : "Target force"}
@@ -520,7 +536,36 @@ export function ArmPanel({ s }: Props) {
                   ? spec.joints[i]
                   : { min: i < 3 ? -500 : -180, max: i < 3 ? 900 : 180 };
                 return (
-                  <div className="flex items-center gap-2 py-2" key={space + i}>
+                  <div
+                    className="joint-row flex items-center gap-2 py-2"
+                    key={space + i}
+                    data-joint={joint ? i + 1 : undefined}
+                    data-highlighted={
+                      joint &&
+                      (s.ui.inspect ?? s.ui.pinned)?.id === a.id &&
+                      (s.ui.inspect ?? s.ui.pinned)?.index === i
+                    }
+                    onMouseEnter={() => {
+                      if (joint)
+                        dispatch({
+                          type: "inspect",
+                          value: { id: a.id, index: i },
+                        });
+                    }}
+                    onMouseLeave={() => {
+                      if (joint) dispatch({ type: "inspect", value: null });
+                    }}
+                    onFocus={() => {
+                      if (joint)
+                        dispatch({
+                          type: "inspect",
+                          value: { id: a.id, index: i },
+                        });
+                    }}
+                    onBlur={() => {
+                      if (joint) dispatch({ type: "inspect", value: null });
+                    }}
+                  >
                     <span className="w-6 data-font text-xs text-muted-foreground">
                       {label}
                     </span>

@@ -1,3 +1,12 @@
+export type ThemePack = "obsidian" | "atelier" | "instrument";
+export type ViewAngle = "Iso" | "Front" | "Side" | "Top";
+export type JointFocus = { id: string; index: number };
+export type PaletteAction = {
+  label: string;
+  group: string;
+  command: Command;
+  disabled?: boolean;
+};
 export interface JointSpec {
   name: string;
   min: number;
@@ -49,7 +58,7 @@ export interface ArmState {
   active: boolean;
   opening: number;
   jog: Jog | null;
-  move: { kind: "Home" | "MoveJ" | "MoveL"; to: Teaching } | null;
+  move: { kind: "Stow" | "Home" | "MoveJ" | "MoveL"; to: Teaching } | null;
   poses: Teaching[];
 }
 export interface Sequence {
@@ -63,7 +72,14 @@ export type ArmCommand =
   | {
       type: "arm";
       id: string;
-      op: "enable" | "disable" | "clear-fault" | "home" | "record" | "stop";
+      op:
+        | "enable"
+        | "disable"
+        | "clear-fault"
+        | "stow"
+        | "home"
+        | "record"
+        | "stop";
     }
   | {
       type: "arm";
@@ -183,9 +199,20 @@ export interface Snapshot extends RobotData {
   workspace: Workspace;
   selected: string;
   notice: string;
+  pack: ThemePack;
   theme: "dark" | "light";
   accent: AccentPreset;
   ui: {
+    previewPack: ThemePack | null;
+    inspect: JointFocus | null;
+    pinned: JointFocus | null;
+    showcase: boolean;
+    commands: boolean;
+    sound: boolean;
+    orbit: boolean;
+    feed: boolean;
+    envelope: boolean;
+    view: { angle: ViewAngle; revision: number };
     previewAccent: AccentPreset | null;
     tool: MapTool;
     stream: VideoStream;
@@ -215,10 +242,17 @@ type SimpleCommand =
   | "cancel-action"
   | "clear"
   | "copy"
-  | "theme"
+  | "showcase"
+  | "orbit"
+  | "sound"
   | "stop-nav";
 export type Command =
   | ArmCommand
+  | { type: "pack"; value: ThemePack }
+  | { type: "preview-pack"; value: ThemePack | null }
+  | { type: "inspect"; value: JointFocus | null; pin?: boolean }
+  | { type: "view"; value: ViewAngle }
+  | { type: "commands"; value: boolean }
   | { type: "workspace"; value: Workspace }
   | { type: "preset" | "select-arm"; value: string }
   | { type: "sequence"; value: "Start" | "Pause" | "Cancel" }

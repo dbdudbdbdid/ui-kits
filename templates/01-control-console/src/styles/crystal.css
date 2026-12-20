@@ -1,0 +1,334 @@
+/* Optical interfaces are local to a few controls, never a page filter. */
+:root[data-theme-pack="obsidian"] {
+  --key-body: rgb(22 27 38 / 0.79);
+  --key-face: rgb(124 142 171 / 0.19);
+  --key-edge: rgb(182 201 229 / 0.31);
+  --key-top: rgb(237 247 255 / 0.32);
+  --key-base: rgb(219 231 255 / 0.1);
+  --key-contact: 0 2px 4px rgb(3 6 15 / 0.27);
+  --key-lamp: #ffb632;
+  --key-press: 1px;
+}
+:root[data-theme-pack="editorial"] {
+  --key-body: rgb(255 254 250 / 0.76);
+  --key-face: rgb(255 255 255 / 0.68);
+  --key-edge: rgb(90 74 54 / 0.26);
+  --key-top: #fff;
+  --key-base: rgb(180 163 144 / 0.2);
+  --key-contact: 0 2px 5px rgb(40 32 23 / 0.07);
+  --key-lamp: #db7745;
+  --key-press: 1px;
+}
+:root[data-theme-pack="swiss"] {
+  --key-body: rgb(249 250 248 / 0.8);
+  --key-face: rgb(255 255 255 / 0.83);
+  --key-edge: rgb(32 36 32 / 0.32);
+  --key-top: white;
+  --key-base: rgb(69 75 72 / 0.2);
+  --key-contact: 0 1px 1px #1a1d1b35, 0 2px 3px #191b1812;
+  --key-lamp: #ff4f00;
+  --key-press: 1.5px;
+}
+
+:root[data-theme-pack] .crystal,
+:root[data-theme-pack="swiss"] .profiles .slide-plate {
+  background-color: var(--key-body);
+  background-image: linear-gradient(180deg, var(--key-face), transparent 62%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--key-edge);
+  color: var(--foreground);
+  box-shadow:
+    inset 0 1px 0.5px var(--key-top),
+    inset 0 -1px 1px var(--key-base),
+    var(--key-contact);
+}
+:root[data-theme-pack] .system-picker.crystal {
+  height: 36px;
+  padding: 3px;
+}
+:root[data-theme-pack] .system-picker button {
+  color: var(--foreground);
+  font-weight: 500;
+}
+:root[data-theme-pack] .system-picker .slide-plate {
+  background: var(--secondary);
+  box-shadow:
+    inset 0 1px 0.5px var(--key-top),
+    0 1px 2px rgb(0 0 0 / 0.12);
+}
+:root[data-theme-pack="editorial"] .system-picker.crystal {
+  --key-body: rgb(231 226 215 / 0.67);
+  --key-face: rgb(255 255 255 / 0.3);
+}
+:root[data-theme-pack="editorial"] .system-picker .slide-plate {
+  background: #fff;
+}
+:root[data-theme-pack="editorial"] .system-picker [data-state="on"] {
+  font-weight: 600;
+}
+:root[data-theme-pack="editorial"] .acquire.crystal {
+  --key-face: rgba(255, 253, 246, 0.18);
+  --key-body: rgba(28, 25, 23, 0.94);
+  --key-top: #ffffff54;
+  --key-base: #ffffff28;
+  color: #fffcf6;
+}
+:root[data-theme-pack="swiss"] .system-picker.crystal {
+  --key-body: rgb(220 223 220 / 0.55);
+  --key-face: rgb(255 255 255 / 0.22);
+  border-radius: 3px;
+}
+:root[data-theme-pack="swiss"] .system-picker .slide-plate {
+  background: #fcfcfb;
+  border-radius: 2px;
+}
+:root[data-theme-pack="swiss"] .profiles {
+  padding: 3px;
+  gap: 3px;
+  background: #edede9;
+}
+:root[data-theme-pack="swiss"] .profiles button {
+  border: 0;
+}
+:root[data-theme-pack="swiss"] .profiles .slide-plate {
+  border-bottom: 2px solid var(--primary);
+  border-radius: 3px;
+}
+:root[data-theme-pack="swiss"] .acquire.crystal {
+  --key-edge: rgb(17 17 17 / 0.55);
+  font-weight: 600;
+}
+:root[data-theme-pack="swiss"] .acquire.crystal:hover {
+  --key-edge: var(--primary);
+}
+:root[data-theme-pack] button.crystal {
+  transition:
+    transform 90ms ease-out,
+    box-shadow 120ms,
+    border-color 120ms;
+}
+:root[data-theme-pack] button.crystal:active:enabled {
+  transform: translateY(var(--key-press));
+  scale: 1;
+  --key-contact: inset 0 1px 3px rgba(12, 12, 16, 0.14);
+}
+:root[data-theme-pack] .system-picker button:active,
+:root[data-theme-pack="swiss"] .profiles button:active {
+  transform: translateY(var(--key-press));
+}
+:root[data-theme-pack] .crystal.apply:hover:enabled {
+  border-color: var(--input);
+}
+:root[data-theme-pack] .crystal.apply > span:last-child {
+  color: var(--foreground);
+}
+.sound-toggle[aria-pressed="true"] {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+.key-led {
+  display: inline-block;
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fafafb;
+  box-shadow:
+    0 0 0 1px #11182744,
+    inset 0 -1px 1px #10182350;
+}
+.key-led[data-on="true"] {
+  background: var(--key-lamp);
+  box-shadow:
+    0 0 0 1px rgb(35 26 18 / 0.29),
+    inset 0 1px 0.6px #ffffff88,
+    0 0 4px color-mix(in srgb, var(--key-lamp) 42%, transparent);
+}
+:root[data-theme-pack="swiss"] .key-led {
+  border-radius: 1.5px;
+  width: 6px;
+  height: 9px;
+}
+.apply .key-led {
+  order: 1;
+  margin-left: 6px;
+}
+:root[data-theme-pack] .acquire {
+  height: 36px;
+  gap: 9px;
+}
+@media (max-width: 1370px) {
+  .header-actions {
+    gap: 8px;
+  }
+}
+@media (max-width: 767px) {
+  :root[data-theme-pack] .acquire {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .action-roll {
+    min-width: 0;
+  }
+  :root[data-theme-pack] .console-header .system-picker {
+    height: 32px;
+  }
+}
+@media (max-width: 335px) {
+  :root[data-theme-pack] .console-header {
+    padding-inline: 6px;
+    gap: 3px;
+  }
+  .header-actions {
+    gap: 3px;
+  }
+  .action-phase {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-pack] button.crystal:active:enabled,
+  :root[data-theme-pack] .system-picker button:active,
+  :root[data-theme-pack] .profiles button:active {
+    transform: none;
+  }
+}
+
+/* The real number input remains focusable and editable. Only the inactive
+   presentation uses the digit strip, with a single accessible value. */
+.animated-number,
+.digit-row {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.animated-number {
+  vertical-align: bottom;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.digit-window {
+  display: block;
+  overflow: hidden;
+  inline-size: 1ch;
+  block-size: 1.2em;
+  line-height: 1.2em;
+}
+.digit-strip {
+  display: block;
+  transform: translateY(-50%);
+}
+.digit-strip > span {
+  display: block;
+  height: 1.2em;
+}
+.header-readings .animated-number,
+.parameter-reading .animated-number {
+  justify-content: flex-end;
+}
+.parameter-value {
+  position: relative;
+  flex: none;
+}
+.parameter-reading {
+  display: none;
+}
+@media (forced-colors: none) {
+  .parameter-value input:not(:focus) {
+    -webkit-text-fill-color: transparent;
+  }
+  .parameter-value input:not(:focus) + .parameter-reading {
+    display: flex;
+    position: absolute;
+    inset: 0 10px 0 auto;
+    pointer-events: none;
+    align-items: center;
+    font-size: 12px;
+  }
+  .parameter-value input:disabled + .parameter-reading {
+    color: var(--muted-foreground);
+  }
+}
+.precision-slider {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  --thumb-width: 14px;
+  --edge-clearance: 0px;
+}
+:root[data-theme-pack="swiss"] .precision-slider {
+  --thumb-width: 8px;
+}
+.precision-slider [data-slot="slider-thumb"] {
+  width: var(--thumb-width);
+}
+.ruler {
+  position: absolute;
+  inset: auto calc(var(--thumb-width) / 2) 0;
+  display: flex;
+  justify-content: space-between;
+  height: 5px;
+  pointer-events: none;
+  align-items: flex-start;
+}
+.ruler i {
+  height: 2px;
+  width: 1px;
+  background: var(--muted-foreground);
+  opacity: 0.48;
+}
+.ruler i:nth-child(5n + 1) {
+  height: 5px;
+  opacity: 0.82;
+}
+.precision-slider:has([data-disabled]) .ruler {
+  opacity: 0.4;
+}
+.value-anchor {
+  position: absolute;
+  z-index: 3;
+  bottom: 26px;
+  transform: translateX(-50%);
+}
+:root[data-theme-pack] .value-lens {
+  border-radius: min(var(--radius), 9px);
+  height: 31px;
+  min-width: 48px;
+  padding: 0 7px;
+  gap: 4px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 29px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.value-lens small {
+  font-size: 10px;
+}
+@container controls (max-width:340px) {
+  .precision-slider {
+    --edge-clearance: 12px;
+  }
+}
+/* Move the field name out of the path of the live readout, without changing the row height. */
+.parameter:has(.value-lens) > div:first-child > span {
+  visibility: hidden;
+}
+.parameter:has(.value-lens[data-start="true"]) > div:first-child {
+  flex-direction: row-reverse;
+}
+@media (forced-colors: active) {
+  .key-led {
+    outline: 1px solid CanvasText;
+  }
+  .key-led[data-on="true"] {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

@@ -1,3 +1,6 @@
+import { feedback } from "./feedback";
+import { packs, packKeys } from "./console";
+import { limitState } from "./kinematics";
 import type {
   RobotAdapter,
   RobotCapabilities,
@@ -281,6 +284,8 @@ export function createMockAdapter(
     };
   }
   const saved = preference("accent");
+  const pack = packKeys.find((k) => k === preference("pack")) ?? "obsidian";
+  const sound = feedback();
   const initial: RobotData = {
     ...layout(capabilities),
     map,
@@ -328,9 +333,20 @@ export function createMockAdapter(
     angularLimit: 1.2,
     notice: "",
     estop: { latched: false, confirming: false, releasing: false },
-    theme: preference("shadcn") === "light" ? "light" : "dark",
+    pack,
+    theme: packs[pack].mode,
     accent: presets.find((p) => p.value === saved)?.value ?? "cobalt",
     ui: {
+      previewPack: null,
+      inspect: null,
+      pinned: null,
+      showcase: false,
+      sound: false,
+      commands: false,
+      orbit: false,
+      envelope: false,
+      feed: false,
+      view: { angle: "Iso", revision: 0 },
       previewAccent: null,
       tool: "Pan",
       stream: "Front RGB",
@@ -385,6 +401,25 @@ export function createMockAdapter(
     ],
   };
   function emit(p: Partial<Snapshot>) {
+    if (
+      s.ui.sound &&
+      p.arms &&
+      !p.capabilities &&
+      p.arms.some(
+        (a, i) =>
+          a.joints !== s.arms[i]?.joints &&
+          a.joints.some((v, k) => {
+            const spec = s.capabilities.arms[i]?.joints[k];
+            if (!spec || !s.arms[i]) return false;
+            const level = limitState(v, spec);
+            return (
+              level !== "normal" &&
+              level !== limitState(s.arms[i].joints[k], spec)
+            );
+          }),
+      )
+    )
+      sound.play("limit");
     s = { ...s, ...p };
     listeners.forEach((fn) => fn());
   }
@@ -410,7 +445,9 @@ export function createMockAdapter(
     if (driver) {
       if (
         cmd.type === "arm" &&
-        ["active", "jog", "home", "MoveJ", "MoveL", "opening"].includes(cmd.op)
+        ["active", "jog", "home", "stow", "MoveJ", "MoveL", "opening"].includes(
+          cmd.op,
+        )
       )
         emit({ awaiting: "arms" });
       if (cmd.type === "sequence" && cmd.value === "Start")
@@ -483,6 +520,10 @@ export function createMockAdapter(
     halt(s.estop.latched);
     ui({
       settings: false,
+      inspect: null,
+      pinned: null,
+      feed: false,
+      orbit: false,
       tool: "Pan",
       armView: "Head RGB",
       mapView: true,
@@ -562,6 +603,10 @@ export function createMockAdapter(
             ui({
               channel: s.capabilities.base?.enabled ? "angular" : "arm",
               joint: 0,
+              inspect: null,
+              pinned: null,
+              feed: false,
+              orbit: false,
               armView: "Head RGB",
               mapView: true,
             });
@@ -658,6 +703,7 @@ export function createMockAdapter(
     );
   }
   function arrive() {
+    sound.play("arrive");
     const m = s.mission;
     emit({ pose: { ...s.goal! }, goal: null, path: [], twist: zero });
     if (m.state === "Running") {
@@ -936,7 +982,8 @@ export function createMockAdapter(
       halt(true);
       send(c);
       send({ type: "zero" });
-      ui({ settings: false, tool: "Pan" });
+      ui({ settings: false, tool: "Pan", commands: false, orbit: false });
+      sound.play("stop");
       log("safety", "E-Stop latched · motion and tasks interrupted", "ERROR");
       return;
     }
@@ -954,12 +1001,106 @@ export function createMockAdapter(
     }
     if (signal?.aborted) return;
     switch (c.type) {
+      case "sound": {
+        if (s.ui.sound) {
+          sound.close();
+          ui({ sound: false });
+        } else if (sound.open()) {
+          ui({ sound: true });
+          sound.play("step");
+        } else emit({ notice: "Audio unavailable in this browser" });
+        return;
+      }
+      case "pack":
+        if (!packKeys.includes(c.value)) return;
+        if (s.pack !== c.value) sound.play("pack");
+        emit({
+          pack: c.value,
+          theme: packs[c.value].mode,
+          ui: { ...s.ui, previewPack: null },
+        });
+        persist("pack", c.value);
+        return;
+      case "preview-pack":
+        if (c.value && !packKeys.includes(c.value)) return;
+        emit({
+          theme: packs[c.value ?? s.pack].mode,
+          ui: { ...s.ui, previewPack: c.value },
+        });
+        return;
+      case "commands":
+      case "showcase":
+        if (s.estop.confirming || s.ui.settings) return;
+        if (c.type === "showcase" || c.value) {
+          if (s.mode === "Manual" && s.twist !== zero) stop();
+          stopJog();
+        }
+        if (c.type === "showcase")
+          ui({
+            showcase: !s.ui.showcase,
+            commands: false,
+            inspect: null,
+            pinned: null,
+            tool: "Pan",
+            swapped: false,
+            feed: false,
+          });
+        else ui({ commands: c.value, inspect: null });
+        return;
+      case "inspect": {
+        const hit = c.value;
+        if (!hit) {
+          ui({ inspect: null, ...(c.pin ? { pinned: null } : {}) });
+          return;
+        }
+        const target = s.arms.find((a) => a.id === hit.id);
+        if (
+          !target ||
+          !Number.isInteger(hit.index) ||
+          hit.index < 0 ||
+          hit.index >= target.joints.length ||
+          s.ui.commands ||
+          s.ui.showcase
+        )
+          return;
+        if (s.selected !== hit.id && (s.arms.some((a) => a.jog) || pendingHold))
+          return;
+        emit({
+          selected: hit.id,
+          ui: {
+            ...s.ui,
+            joint: hit.index,
+            inspect: hit,
+            pinned: c.pin
+              ? hit
+              : s.ui.pinned?.id === hit.id
+                ? s.ui.pinned
+                : null,
+          },
+        });
+        return;
+      }
+      case "view":
+        ui({
+          mapView: false,
+          feed: false,
+          orbit: false,
+          view: { angle: c.value, revision: s.ui.view.revision + 1 },
+        });
+        return;
+      case "orbit":
+        ui({ mapView: false, feed: false, orbit: !s.ui.orbit, inspect: null });
+        return;
       case "workspace":
         if (!workspaces(s.capabilities).includes(c.value)) return;
         if (s.mode === "Manual" && s.twist !== zero) stop();
         stopJog();
         emit({ workspace: c.value });
         ui({
+          inspect: null,
+          pinned: null,
+          orbit: false,
+          feed: false,
           mapView: c.value === "Base" || !s.arms.length,
           tool: "Pan",
           swapped: false,
@@ -975,7 +1116,7 @@ export function createMockAdapter(
         if (!s.arms.some((a) => a.id === c.value)) return;
         stopJog();
         emit({ selected: c.value });
-        ui({ joint: 0 });
+        ui({ joint: 0, inspect: null, pinned: null });
         return;
       case "preset": {
         const cap = c.value === "Custom" ? capabilities : profiles[c.value];
@@ -993,6 +1134,10 @@ export function createMockAdapter(
           tool: "Pan",
           swapped: false,
           collapsed: false,
+          inspect: null,
+          pinned: null,
+          feed: false,
+          orbit: false,
           armView: "Head RGB",
           mapView: true,
           mini: true,
@@ -1005,10 +1150,6 @@ export function createMockAdapter(
       }
       case "connect":
         connect(c.protocol, c.host);
-        return;
-      case "theme":
-        emit({ theme: s.theme === "dark" ? "light" : "dark" });
-        persist("shadcn", s.theme);
         return;
       case "accent":
         emit({ accent: c.value });
@@ -1100,6 +1241,7 @@ export function createMockAdapter(
       )
         return;
       send(c);
+      if (c.op === "jog" && c.value.step && !next.fault) sound.play("step");
       if (!["speed", "target", "opening"].includes(c.op))
         log(
           "arms",
@@ -1127,7 +1269,14 @@ export function createMockAdapter(
       return;
     }
     if (c.type === "drive") {
-      if (s.workspace !== "Base" || s.mode !== "Manual" || busy()) return;
+      if (
+        s.ui.commands ||
+        s.ui.showcase ||
+        s.workspace !== "Base" ||
+        s.mode !== "Manual" ||
+        busy()
+      )
+        return;
       const { x, y, z } = c.value,
         n = Math.max(1, Math.hypot(x, y));
       if (!Number.isFinite(n + z)) {
@@ -1314,6 +1463,8 @@ export function createMockAdapter(
         if (!listeners.size) {
           clearInterval(interval);
           interval = undefined;
+          sound.close();
+          ui({ sound: false });
           stopJog();
           stop();
           if (busy() || baseLocked(s) || s.arms.some((a) => a.enabled))

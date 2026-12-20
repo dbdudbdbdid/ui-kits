@@ -1,0 +1,21 @@
+{
+  "external": [],
+  "errors": [],
+  "checks": [
+    "Atelier",
+    "Instrument",
+    "Obsidian",
+    "Audio cue dispatch and mute",
+    "Hardware presets, telemetry and Showcase"
+  ],
+  "audio": [
+    18,
+    35,
+    35,
+    35,
+    18,
+    75,
+    130,
+    62
+  ]
+}

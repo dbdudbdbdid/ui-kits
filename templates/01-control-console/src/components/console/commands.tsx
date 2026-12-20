@@ -1,4 +1,4 @@
-import { Activity, Cable, Settings2, Terminal, Sun } from "lucide-react";
+import { Activity, Cable, Settings2, Terminal } from "lucide-react";
 import {
   Command,
   CommandDialog,
@@ -9,6 +9,7 @@ import {
   CommandItem,
   CommandShortcut,
 } from "@/components/ui/command";
+import { chooseTheme, packs } from "./transitions";
 import { adapter } from "@/services/adapter";
 import type { ConsoleUI, ConsoleAction } from "@/services/contracts";
 const dispatch = (action: ConsoleAction) => {
@@ -45,11 +46,6 @@ export function ConsoleCommands({ ui }: { ui: ConsoleUI }) {
                 icon: Terminal,
                 action: { type: "toggle", key: "terminalOpen" },
               },
-              {
-                label: "Toggle color theme",
-                icon: Sun,
-                action: { type: "theme" },
-              },
             ].map((item) => (
               <CommandItem
                 key={item.label}
@@ -64,6 +60,24 @@ export function ConsoleCommands({ ui }: { ui: ConsoleUI }) {
               >
                 <item.icon />
                 {item.label}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+          <CommandGroup heading="Theme">
+            {packs.map(({ value, label, icon: Icon }) => (
+              <CommandItem
+                key={value}
+                onSelect={() => {
+                  dispatch({
+                    type: "toggle",
+                    key: "commandOpen",
+                    value: false,
+                  });
+                  chooseTheme(value);
+                }}
+              >
+                <Icon />
+                {label}
               </CommandItem>
             ))}
           </CommandGroup>

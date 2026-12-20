@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "name": "pack preview",
+      "violations": []
+    },
+    {
+      "name": "Map showcase",
+      "violations": []
+    },
+    {
+      "name": "jog",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "soundCount": 4,
+  "external": [],
+  "interactions": "passed"
+}

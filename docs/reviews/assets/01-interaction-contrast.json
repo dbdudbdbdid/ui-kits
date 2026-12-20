@@ -1,0 +1,1009 @@
+{
+  "interaction": {
+    "passed": [
+      "Native ViewTransition: click origin and farthest corner",
+      "Local serif and persisted pack after reload",
+      "editorial start/stop, terminal restore, filters, tabs, navigation, slider and arrow key",
+      "swiss start/stop, terminal restore, filters, tabs, navigation, slider and arrow key",
+      "obsidian start/stop, terminal restore, filters, tabs, navigation, slider and arrow key",
+      "Apply draft, cancel emergency confirmation, command palette",
+      "Reduced-motion and unsupported browser fallback",
+      "Responsive header and workspace bounds: 320, 390, 768, 1024, 1366"
+    ],
+    "errors": [],
+    "warnings": [
+      "You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/troubleshooting/reduced-motion-disabled"
+    ],
+    "external": [],
+    "browser": "159.0.4402.55",
+    "ripple": [
+      "circle(0px at 965px 27px)",
+      "circle(1429px at 965px 27px)"
+    ]
+  },
+  "contrast": [
+    {
+      "pack": "obsidian",
+      "checks": [
+        {
+          "label": "body on card",
+          "ratio": 14.849,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on card",
+          "ratio": 8.363,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "body on secondary",
+          "ratio": 13.074,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on secondary",
+          "ratio": 7.363,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "body on background",
+          "ratio": 16.453,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on background",
+          "ratio": 9.266,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "CTA",
+          "ratio": 15.154,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "graph axis",
+          "ratio": 8.363,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "switch",
+          "ratio": 7.6,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "switch thumb",
+          "ratio": 8.421,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "slider track",
+          "ratio": 4.403,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "slider fill",
+          "ratio": 7.6,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "numeric outline",
+          "ratio": 4.403,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "channel A",
+          "ratio": 7.6,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "channel B",
+          "ratio": 8.772,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "focus",
+          "ratio": 7.6,
+          "target": 3,
+          "pass": true
+        }
+      ],
+      "visibleTextCount": 97,
+      "minimumText": 5.48,
+      "issues": []
+    },
+    {
+      "pack": "editorial",
+      "checks": [
+        {
+          "label": "body on card",
+          "ratio": 17.488,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on card",
+          "ratio": 5.762,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "body on secondary",
+          "ratio": 14.434,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on secondary",
+          "ratio": 4.756,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "body on background",
+          "ratio": 15.622,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on background",
+          "ratio": 5.147,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "CTA",
+          "ratio": 14.603,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "graph axis",
+          "ratio": 5.762,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "switch",
+          "ratio": 3.83,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "switch thumb",
+          "ratio": 3.83,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "slider track",
+          "ratio": 3.557,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "slider fill",
+          "ratio": 3.83,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "numeric outline",
+          "ratio": 3.557,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "channel A",
+          "ratio": 3.83,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "channel B",
+          "ratio": 4.762,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "focus",
+          "ratio": 6.762,
+          "target": 3,
+          "pass": true
+        }
+      ],
+      "visibleTextCount": 97,
+      "minimumText": 4.756,
+      "issues": []
+    },
+    {
+      "pack": "swiss",
+      "checks": [
+        {
+          "label": "body on card",
+          "ratio": 17.604,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on card",
+          "ratio": 6.071,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "body on secondary",
+          "ratio": 15.655,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on secondary",
+          "ratio": 5.399,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "body on background",
+          "ratio": 15.655,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "muted on background",
+          "ratio": 5.399,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "CTA",
+          "ratio": 17.949,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "graph axis",
+          "ratio": 6.071,
+          "target": 4.5,
+          "pass": true
+        },
+        {
+          "label": "switch",
+          "ratio": 3.073,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "switch thumb",
+          "ratio": 5.728,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "slider track",
+          "ratio": 3.7,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "slider fill",
+          "ratio": 3.073,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "numeric outline",
+          "ratio": 3.7,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "channel A",
+          "ratio": 3.073,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "channel B",
+          "ratio": 11.815,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "focus",
+          "ratio": 17.604,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "tab marker",
+          "ratio": 3.073,
+          "target": 3,
+          "pass": true
+        },
+        {
+          "label": "CTA ink",
+          "ratio": 17.604,
+          "target": 4.5,
+          "pass": true
+        }
+      ],
+      "visibleTextCount": 97,
+      "minimumText": 5.399,
+      "issues": []
+    }
+  ],
+  "crystal": {
+    "browser": "159.0.4402.55",
+    "probes": [
+      {
+        "theme": "obsidian",
+        "selector": ".acquire",
+        "state": "normal",
+        "ratios": [
+          [
+            "Stop acquisition",
+            12.469
+          ],
+          [
+            "Space",
+            12.643
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".acquire",
+        "state": "hover",
+        "ratios": [
+          [
+            "Stop acquisition",
+            12.469
+          ],
+          [
+            "Space",
+            12.643
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".acquire",
+        "state": "down",
+        "ratios": [
+          [
+            "Stop acquisition",
+            13.54
+          ],
+          [
+            "Space",
+            13.578
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".apply",
+        "state": "normal",
+        "ratios": [
+          [
+            "Apply parameters",
+            12.404
+          ],
+          [
+            "⌘ ↵",
+            12.978
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".apply",
+        "state": "hover",
+        "ratios": [
+          [
+            "Apply parameters",
+            12.404
+          ],
+          [
+            "⌘ ↵",
+            12.978
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".apply",
+        "state": "down",
+        "ratios": [
+          [
+            "Apply parameters",
+            13.426
+          ],
+          [
+            "⌘ ↵",
+            13.779
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "normal",
+        "ratios": [
+          [
+            "Titanium",
+            6.626
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "hover",
+        "ratios": [
+          [
+            "Titanium",
+            6.626
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "down",
+        "ratios": [
+          [
+            "Titanium",
+            6.626
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "normal",
+        "ratios": [
+          [
+            "Editorial",
+            13.617
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "hover",
+        "ratios": [
+          [
+            "Editorial",
+            13.617
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "down",
+        "ratios": [
+          [
+            "Editorial",
+            13.635
+          ]
+        ]
+      },
+      {
+        "theme": "obsidian",
+        "selector": ".value-lens",
+        "state": "drag",
+        "ratios": [
+          [
+            "88",
+            8.606
+          ],
+          [
+            "Hz",
+            9.303
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".acquire",
+        "state": "normal",
+        "ratios": [
+          [
+            "Stop acquisition",
+            11.19
+          ],
+          [
+            "Space",
+            12.012
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".acquire",
+        "state": "hover",
+        "ratios": [
+          [
+            "Stop acquisition",
+            11.19
+          ],
+          [
+            "Space",
+            12.012
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".acquire",
+        "state": "down",
+        "ratios": [
+          [
+            "Stop acquisition",
+            11.19
+          ],
+          [
+            "Space",
+            12.012
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".apply",
+        "state": "normal",
+        "ratios": [
+          [
+            "Apply parameters",
+            17.488
+          ],
+          [
+            "⌘ ↵",
+            17.488
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".apply",
+        "state": "hover",
+        "ratios": [
+          [
+            "Apply parameters",
+            14.434
+          ],
+          [
+            "⌘ ↵",
+            14.434
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".apply",
+        "state": "down",
+        "ratios": [
+          [
+            "Apply parameters",
+            14.434
+          ],
+          [
+            "⌘ ↵",
+            14.434
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "normal",
+        "ratios": [
+          [
+            "Editorial",
+            17.488
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "hover",
+        "ratios": [
+          [
+            "Editorial",
+            17.488
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "down",
+        "ratios": [
+          [
+            "Editorial",
+            17.488
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "normal",
+        "ratios": [
+          [
+            "Titanium",
+            14.183
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "hover",
+        "ratios": [
+          [
+            "Titanium",
+            14.183
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "down",
+        "ratios": [
+          [
+            "Titanium",
+            14.183
+          ]
+        ]
+      },
+      {
+        "theme": "editorial",
+        "selector": ".value-lens",
+        "state": "drag",
+        "ratios": [
+          [
+            "41",
+            17.203
+          ],
+          [
+            "Hz",
+            17.203
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".acquire",
+        "state": "normal",
+        "ratios": [
+          [
+            "Stop acquisition",
+            17.725
+          ],
+          [
+            "Space",
+            17.725
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".acquire",
+        "state": "hover",
+        "ratios": [
+          [
+            "Stop acquisition",
+            17.725
+          ],
+          [
+            "Space",
+            17.725
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".acquire",
+        "state": "down",
+        "ratios": [
+          [
+            "Stop acquisition",
+            17.725
+          ],
+          [
+            "Space",
+            17.725
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".apply",
+        "state": "normal",
+        "ratios": [
+          [
+            "Apply parameters",
+            17.88
+          ],
+          [
+            "⌘ ↵",
+            17.88
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".apply",
+        "state": "hover",
+        "ratios": [
+          [
+            "Apply parameters",
+            17.725
+          ],
+          [
+            "⌘ ↵",
+            17.725
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".apply",
+        "state": "down",
+        "ratios": [
+          [
+            "Apply parameters",
+            17.869
+          ],
+          [
+            "⌘ ↵",
+            17.869
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "normal",
+        "ratios": [
+          [
+            "Swiss",
+            18.394
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "hover",
+        "ratios": [
+          [
+            "Swiss",
+            18.394
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".system-picker button[data-state=on]",
+        "state": "down",
+        "ratios": [
+          [
+            "Swiss",
+            18.394
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "normal",
+        "ratios": [
+          [
+            "Titanium",
+            15.605
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "hover",
+        "ratios": [
+          [
+            "Titanium",
+            15.605
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".system-picker button[data-state=off]",
+        "state": "down",
+        "ratios": [
+          [
+            "Titanium",
+            15.605
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".profiles button[data-state=on]",
+        "state": "normal",
+        "ratios": [
+          [
+            "Balanced",
+            17.55
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".profiles button[data-state=on]",
+        "state": "hover",
+        "ratios": [
+          [
+            "Balanced",
+            17.55
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".profiles button[data-state=on]",
+        "state": "down",
+        "ratios": [
+          [
+            "Balanced",
+            17.561
+          ]
+        ]
+      },
+      {
+        "theme": "swiss",
+        "selector": ".value-lens",
+        "state": "drag",
+        "ratios": [
+          [
+            "88",
+            17.88
+          ],
+          [
+            "Hz",
+            17.88
+          ]
+        ]
+      }
+    ],
+    "checks": [
+      "Default silence; live digit slots have stable widths",
+      "obsidian slider tracks thumb / fades on release, min ink ratio 6.626",
+      "editorial slider tracks thumb / fades on release, min ink ratio 11.19",
+      "swiss slider tracks thumb / fades on release, min ink ratio 15.605",
+      "Web Audio click, theme, damped ticks, mute, idle LED and silent reload"
+    ],
+    "errors": [],
+    "warnings": [],
+    "external": [],
+    "feedback": [
+      {
+        "time": 0,
+        "length": 32
+      },
+      {
+        "time": 3.88,
+        "length": 14
+      },
+      {
+        "time": 3.992,
+        "length": 14
+      },
+      {
+        "time": 4.0906666666666665,
+        "length": 14
+      },
+      {
+        "time": 4.152,
+        "length": 14
+      },
+      {
+        "time": 4.24,
+        "length": 14
+      },
+      {
+        "time": 4.341333333333333,
+        "length": 14
+      },
+      {
+        "time": 4.432,
+        "length": 14
+      },
+      {
+        "time": 5.04,
+        "length": 140
+      },
+      {
+        "time": 8.861333333333333,
+        "length": 14
+      },
+      {
+        "time": 8.970666666666666,
+        "length": 14
+      },
+      {
+        "time": 9.08,
+        "length": 14
+      },
+      {
+        "time": 9.141333333333334,
+        "length": 14
+      },
+      {
+        "time": 9.232,
+        "length": 14
+      },
+      {
+        "time": 9.32,
+        "length": 14
+      },
+      {
+        "time": 9.421333333333333,
+        "length": 14
+      },
+      {
+        "time": 10.050666666666666,
+        "length": 140
+      },
+      {
+        "time": 14.472,
+        "length": 14
+      },
+      {
+        "time": 14.552,
+        "length": 14
+      },
+      {
+        "time": 14.621333333333334,
+        "length": 14
+      },
+      {
+        "time": 14.72,
+        "length": 14
+      },
+      {
+        "time": 14.850666666666667,
+        "length": 14
+      },
+      {
+        "time": 14.930666666666667,
+        "length": 14
+      },
+      {
+        "time": 15,
+        "length": 14
+      }
+    ]
+  }
+}

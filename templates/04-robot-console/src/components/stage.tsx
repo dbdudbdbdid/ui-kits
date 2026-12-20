@@ -1,3 +1,42 @@
+import { currentPack } from "@/services/console";
+const mapColors = {
+  obsidian: {
+    paper: "#06070a",
+    floor: "#141820",
+    hatch: "#46505f",
+    wall: "#404857",
+    edge: "#94a1b2",
+    ink: "#a3adbd",
+    fine: "#afc5fa11",
+    major: "#a5beeb26",
+    ring: "#a4b8d332",
+    scan: "#54d3df",
+  },
+  atelier: {
+    paper: "#f2f1ec",
+    floor: "#fcfbf8",
+    hatch: "#d7d5cc",
+    wall: "#cac9c1",
+    edge: "#525958",
+    ink: "#585d59",
+    fine: "#605b4816",
+    major: "#68604f34",
+    ring: "#776f5f52",
+    scan: "#027c83",
+  },
+  instrument: {
+    paper: "#0a0d10",
+    floor: "#0d161c",
+    hatch: "#2e4148",
+    wall: "#203038",
+    edge: "#9ab9c6",
+    ink: "#98b4bf",
+    fine: "#83c0d51c",
+    major: "#9ad8ec38",
+    ring: "#a2d4e452",
+    scan: "#85e5e8",
+  },
+};
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   ArrowLeftRight,
@@ -118,6 +157,7 @@ function projection(s: Snapshot, w: number, h: number, v: View) {
   return { scale, local, project, world };
 }
 function mapImage(s: Snapshot) {
+  const p = mapColors[currentPack(s)];
   const m = s.map,
     el = document.createElement("canvas");
   el.width = m.width * 4;
@@ -131,13 +171,13 @@ function mapImage(s: Snapshot) {
         py = (m.height - 1 - y) * 4;
       if (value < 0) continue;
       if (value < 50) {
-        c.fillStyle = "#191e25";
+        c.fillStyle = p.floor;
         c.fillRect(px, py, 4, 4);
         continue;
       }
-      c.fillStyle = (x + y) % 4 === 0 ? "#56606d" : "#4a535f";
+      c.fillStyle = (x + y) % 4 === 0 ? p.hatch : p.wall;
       c.fillRect(px, py, 4, 4);
-      c.fillStyle = "#a6afbc";
+      c.fillStyle = p.edge;
       if (m.data[i - 1] !== value) c.fillRect(px, py, 1, 4);
       if (m.data[i + 1] !== value) c.fillRect(px + 3, py, 1, 4);
       if (m.data[i + m.width] !== value) c.fillRect(px, py, 4, 1);
@@ -157,7 +197,9 @@ function paintMap(
   const { c, w, h } = g,
     { map: m } = s;
   c.textAlign = "left";
-  c.fillStyle = "#0c0f14";
+  const pack = currentPack(s),
+    tone = mapColors[pack];
+  c.fillStyle = tone.paper;
   c.fillRect(0, 0, w, h);
   if (!m.width) {
     c.fillStyle = "#d4d4d8";
@@ -182,9 +224,9 @@ function paintMap(
   ) {
     const x = base.x + i * step * k,
       major = i % 5 === 0;
-    line(c, { x, y: 0 }, { x, y: h }, major ? "#98aec02c" : "#91a5bb15");
+    line(c, { x, y: 0 }, { x, y: h }, major ? tone.major : tone.fine);
     if (major) {
-      c.fillStyle = "#9ca8b6";
+      c.fillStyle = tone.ink;
       c.fillText(String(i * step), x, h - 11);
     }
   }
@@ -195,16 +237,16 @@ function paintMap(
   ) {
     const y = base.y - i * step * k,
       major = i % 5 === 0;
-    line(c, { x: 0, y }, { x: w, y }, major ? "#98aec02c" : "#91a5bb15");
+    line(c, { x: 0, y }, { x: w, y }, major ? tone.major : tone.fine);
     if (major) {
-      c.fillStyle = "#9ca8b6";
+      c.fillStyle = tone.ink;
       c.fillText(String(i * step), 15, y + 3);
     }
   }
   const robot = P(s.pose);
   if (s.protocol === "Mock" && k > 21) {
     c.font = '11px "JetBrains Mono"';
-    c.fillStyle = "#9ca8b6";
+    c.fillStyle = tone.ink;
     for (const [x, y, label] of [
       [6, 14.12, "STORAGE  A"],
       [6, 1.87, "STORAGE  B"],
@@ -217,10 +259,23 @@ function paintMap(
   }
   for (const d of [2, 4, 6]) {
     c.setLineDash([3, 5]);
-    circle(c, robot.x, robot.y, d * k, "#afc3dd3d");
+    circle(c, robot.x, robot.y, d * k, tone.ring);
     c.setLineDash([]);
   }
-  c.fillStyle = "#45d3df";
+  if (pack === "instrument") {
+    for (let j = 0; j < 120; j++) {
+      const a = (j * Math.PI) / 60,
+        r = 4 * k;
+      const point = (d: number) => ({
+        x: robot.x + Math.cos(a) * d,
+        y: robot.y + Math.sin(a) * d,
+      });
+      line(c, point(r), point(r + (j % 5 ? 3 : 9)), tone.ink);
+    }
+    for (let x = 0; x < w; x += 10)
+      line(c, { x, y: 0 }, { x, y: x % 50 ? 4 : 9 }, tone.ink);
+  }
+  c.fillStyle = tone.scan;
   for (const dot of s.scan.points) {
     const { x, y } = P(dot);
     c.fillRect(x - 1, y - 1, 2, 2);
@@ -293,8 +348,8 @@ function paintMap(
   c.fill();
   c.restore();
   if (drag) {
-    line(c, drag.from, drag.to, "#fff", 2);
-    circle(c, drag.from.x, drag.from.y, 6, "#fff");
+    line(c, drag.from, drag.to, tone.ink, 2);
+    circle(c, drag.from.x, drag.from.y, 6, tone.ink);
     const a = Math.atan2(drag.to.y - drag.from.y, drag.to.x - drag.from.x);
     for (const offset of [-0.5, 0.5])
       line(
@@ -304,13 +359,13 @@ function paintMap(
           x: drag.to.x - 12 * Math.cos(a + offset),
           y: drag.to.y - 12 * Math.sin(a + offset),
         },
-        "#fff",
+        tone.ink,
         2,
       );
   }
   const meters = k < 28 ? 5 : k > 90 ? 0.5 : 2;
   if (w > 400) {
-    c.fillStyle = "#e4e4e7";
+    c.fillStyle = tone.ink;
     c.fillRect(28, h - 38, k * meters, 2);
     c.fillText(meters + " m", 28 + (k * meters) / 2, h - 45);
   }
@@ -449,9 +504,11 @@ export default function Stage({ s }: { s: Snapshot }) {
       view: View;
       tool: MapTool;
     }>();
-  const cache = useRef<{ grid: Snapshot["map"]; image: HTMLCanvasElement }>(
-    undefined,
-  );
+  const cache = useRef<{
+    grid: Snapshot["map"];
+    pack: string;
+    image: HTMLCanvasElement;
+  }>(undefined);
   const { swapped, collapsed, stream, tool } = s.ui;
   const ui = (value: Partial<Snapshot["ui"]>) =>
     dispatch({ type: "ui", value });
@@ -469,8 +526,15 @@ export default function Stage({ s }: { s: Snapshot }) {
   }, [swapped, collapsed]);
   useEffect(() => {
     if (map.current) {
-      if (cache.current?.grid !== s.map)
-        cache.current = { grid: s.map, image: mapImage(s) };
+      if (
+        cache.current?.grid !== s.map ||
+        cache.current.pack !== currentPack(s)
+      )
+        cache.current = {
+          grid: s.map,
+          pack: currentPack(s),
+          image: mapImage(s),
+        };
       paintMap(
         map.current,
         s,
@@ -535,7 +599,7 @@ export default function Stage({ s }: { s: Snapshot }) {
       onPointerCancel={() => draw(undefined)}
       onPointerUp={(e) => {
         if (!drag || !e.isPrimary) return;
-        if (drag.tool !== "Pan" && s.map.width)
+        if (!s.ui.showcase && drag.tool !== "Pan" && s.map.width)
           dispatch({
             type: "point",
             tool: drag.tool,
@@ -582,7 +646,7 @@ export default function Stage({ s }: { s: Snapshot }) {
     );
   return (
     <section
-      className="dark relative isolate h-full min-h-0 overflow-hidden bg-zinc-950 text-zinc-100"
+      className="map-stage relative isolate h-full min-h-0 overflow-hidden bg-background text-foreground"
       aria-label="Navigation workspace"
     >
       <div className="absolute inset-0">{swapped ? video : canvas}</div>
@@ -599,7 +663,7 @@ export default function Stage({ s }: { s: Snapshot }) {
             size="sm"
             value={tool}
             aria-label="Map interaction"
-            className="bg-card p-1 border"
+            className="viewport-tools bg-card p-1 border"
             onValueChange={(v) => {
               if (v) ui({ tool: v as MapTool });
             }}
@@ -740,7 +804,7 @@ export default function Stage({ s }: { s: Snapshot }) {
       {(swapped || !collapsed) && (
         <div
           className={
-            "pointer-events-none absolute flex items-center justify-between data-font text-[10px] " +
+            "pointer-events-none absolute flex items-center justify-between text-white data-font text-[10px] " +
             (swapped
               ? "left-4 top-4 gap-2"
               : "right-5 top-[calc(4.5rem+40px)] w-[min(276px,54%)] xl:top-14")
@@ -802,13 +866,22 @@ export default function Stage({ s }: { s: Snapshot }) {
 
 export function MiniMap({ s }: { s: Snapshot }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const cache = useRef<{ grid: Snapshot["map"]; image: HTMLCanvasElement }>(
-    undefined,
-  );
+  const cache = useRef<{
+    grid: Snapshot["map"];
+    pack: string;
+    image: HTMLCanvasElement;
+  }>(undefined);
   useEffect(() => {
     if (ref.current) {
-      if (cache.current?.grid !== s.map)
-        cache.current = { grid: s.map, image: mapImage(s) };
+      if (
+        cache.current?.grid !== s.map ||
+        cache.current.pack !== currentPack(s)
+      )
+        cache.current = {
+          grid: s.map,
+          pack: currentPack(s),
+          image: mapImage(s),
+        };
       paintMap(ref.current, s, origin, cache.current.image);
     }
   }, [s]);

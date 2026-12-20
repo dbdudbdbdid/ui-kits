@@ -1,6 +1,8 @@
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import type {
+  ThemePack,
+  JointFocus,
   ArmSpec,
   RobotCapabilities,
   Snapshot,
@@ -29,7 +31,7 @@ function alloy(color: number, metalness = 0.38, roughness = 0.49) {
   return new T.MeshStandardMaterial({ color, metalness, roughness });
 }
 function solid(color: number) {
-  return new T.MeshBasicMaterial({ color });
+  return new T.MeshBasicMaterial({ color, toneMapped: false });
 }
 function mesh(
   p: T.Object3D,
@@ -83,8 +85,16 @@ function fasteners(
 }
 function paint() {
   return {
-    shell: alloy(0xe0e4e9, 0.26, 0.45),
-    trim: alloy(0x989fa9),
+    shell: new T.MeshPhysicalMaterial({
+      color: 0xe0e4e9,
+      metalness: 0.26,
+      roughness: 0.45,
+    }),
+    trim: new T.MeshPhysicalMaterial({
+      color: 0x989fa9,
+      metalness: 0.38,
+      roughness: 0.49,
+    }),
     steel: alloy(0xb1bbc7, 0.62, 0.36),
     carbon: alloy(0x252a32, 0.15, 0.64),
     graphite: alloy(darkAlloy),
@@ -231,7 +241,10 @@ function arm(
     pedestal(group(root, "Pedestal", origin[0], origin[1], 0), b, origin[2]);
   const base = group(root, spec.id, ...origin);
   base.rotation.z = (spec.mountYaw ?? 0) * rad;
-  const outline = new T.MeshBasicMaterial({ side: T.BackSide });
+  const outline = new T.MeshBasicMaterial({
+    side: T.BackSide,
+    toneMapped: false,
+  });
   outline.onBeforeCompile = (shader) => {
     shader.vertexShader = shader.vertexShader.replace(
       "#include <begin_vertex>",
@@ -244,8 +257,18 @@ function arm(
     offset: Pos = [0, 0, 0];
   for (let i = 0; i < spec.dof; i++) {
     const joint = group(parent, "J" + (i + 1), ...offset);
+    joint.userData.focus = { id: spec.id, index: i } satisfies JointFocus;
     joints.push(joint);
     const l = lengthAt(spec, i);
+    const beacon = new T.Mesh(
+      new T.TorusGeometry([96, 99, 86, 65, 66, 54][i] ?? 52, 3, 8, 64),
+      solid(0xfafafa),
+    );
+    if (axis(i) === "x") beacon.rotation.y = Math.PI / 2;
+    if (axis(i) === "y") beacon.rotation.x = Math.PI / 2;
+    beacon.userData.beacon = true;
+    beacon.visible = false;
+    joint.add(beacon);
     const ring = solid(darkAlloy);
     rings.push(ring);
     if (i === 0) {
@@ -372,11 +395,13 @@ function arm(
   function update(s: Snapshot, accent: string, trails: boolean) {
     const a = s.arms[index];
     const selected = a.id === s.selected;
+    const focus = s.ui.inspect ?? s.ui.pinned;
     outline.visible = selected;
     outline.color.set(accent);
     for (let i = 0; i < joints.length; i++) {
       joints[i].rotation[axis(i)] = (rest(i) + a.joints[i]) * rad;
       const level = limitState(a.joints[i], spec.joints[i]);
+      const hot = focus?.id === a.id && focus.index === i;
       rings[i].color.set(
         level === "critical"
           ? 0xef4444
@@ -386,6 +411,13 @@ function arm(
               ? accent
               : 0x717784,
       );
+      if (hot && level === "normal")
+        rings[i].color.lerp(
+          new T.Color(0xffffff),
+          s.theme === "light" ? 0.17 : 0.68,
+        );
+      for (const child of joints[i].children)
+        if (child.userData.beacon) child.visible = hot;
     }
     fingers.forEach(
       (f, i) => (f.position.y = (i ? 1 : -1) * (13 + 0.46 * a.opening)),
@@ -420,8 +452,60 @@ export function createRobot(cap: RobotCapabilities) {
   const b = paint();
   if (cap.base?.enabled) chassis(root, b, cap);
   const arms = cap.arms.map((a, i) => arm(root, a, i, cap, b));
+  const edges: T.LineSegments[] = [];
+  const edgeMat = new T.LineBasicMaterial({
+    color: 0xd5edf7,
+    transparent: true,
+    opacity: 0.34,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  const targets: T.Mesh[] = [];
+  root.traverse((node) => {
+    if (
+      node instanceof T.Mesh &&
+      node.material instanceof T.MeshStandardMaterial
+    )
+      targets.push(node);
+  });
+  for (const mesh of targets) {
+    if (
+      ![b.shell, b.graphite, b.trim, b.steel].includes(
+        mesh.material as T.MeshStandardMaterial,
+      )
+    )
+      continue;
+    mesh.geometry.computeBoundingSphere();
+    if ((mesh.geometry.boundingSphere?.radius ?? 0) < 36) continue;
+    const edge = new T.LineSegments(
+      new T.EdgesGeometry(mesh.geometry, 28),
+      edgeMat,
+    );
+    edge.visible = false;
+    mesh.add(edge);
+    edges.push(edge);
+  }
+  function style(pack: ThemePack) {
+    const studio = pack === "obsidian",
+      tech = pack === "instrument";
+    for (const edge of edges) edge.visible = tech;
+    b.shell.color.set(studio ? 0x50596a : tech ? 0x8ea2ad : 0xf4f3ed);
+    b.shell.metalness = studio ? 0.84 : tech ? 0.48 : 0.18;
+    b.shell.roughness = studio ? 0.32 : tech ? 0.61 : 0.46;
+    // Satin ceramic and brushed collars catch the studio lights along the links.
+    b.shell.anisotropy = pack === "atelier" ? 0.42 : 0;
+    b.trim.anisotropy = pack === "atelier" ? 0.8 : 0;
+    b.trim.color.set(studio ? 0x333a48 : tech ? 0x566472 : 0xbbbdbe);
+    b.trim.metalness = studio ? 0.78 : 0.55;
+    b.steel.color.set(studio ? 0x8491a2 : tech ? 0x93a9b7 : 0xb8b8b5);
+    b.graphite.color.set(studio ? 0x252a33 : tech ? 0x384754 : 0x414245);
+    b.graphite.roughness = studio ? 0.36 : 0.67;
+    b.carbon.color.set(studio ? 0x171b22 : tech ? 0x222d35 : 0x323336);
+  }
   return {
     root,
+    style,
+    targets,
     arms,
     update(s: Snapshot, accent: string, trails: boolean) {
       b.accent.color.set(accent);
@@ -448,4 +532,10 @@ export function disposeGraph(scene: T.Object3D) {
   geometries.forEach((g) => g.dispose());
   materials.forEach((m) => m.dispose());
   scene.clear();
+}
+
+export function pickedJoint(hit: T.Object3D | undefined): JointFocus | null {
+  for (let p: T.Object3D | null | undefined = hit; p; p = p.parent)
+    if (p.userData.focus) return p.userData.focus;
+  return null;
 }

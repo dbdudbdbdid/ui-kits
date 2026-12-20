@@ -1,13 +1,35 @@
 <!doctype html>
-<html lang="en" class="dark" data-accent="cobalt">
+<html lang="en" class="dark" data-accent="cobalt" data-theme-pack="obsidian">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fafafa" />
-    <meta name="description" content="Robot navigation console with simulated telemetry and replaceable services." />
-    <script>try { document.documentElement.classList.toggle('dark', localStorage.getItem('robot-console-shadcn-v1') !== 'light'); const accent=localStorage.getItem('robot-console-accent-v1'); document.documentElement.dataset.accent=['cobalt','signal','emerald','mono'].includes(accent) ? accent : 'cobalt'; } catch {}</script>
+    <meta
+      name="description"
+      content="Robot navigation console with simulated telemetry and replaceable services."
+    />
+    <script>
+      try {
+        const pack = localStorage.getItem("robot-console-pack-v1");
+        if (["obsidian", "atelier", "instrument"].includes(pack))
+          document.documentElement.dataset.themePack = pack;
+        document.documentElement.classList.toggle("dark", pack !== "atelier");
+        const accent = localStorage.getItem("robot-console-accent-v1");
+        document.documentElement.dataset.accent = [
+          "cobalt",
+          "signal",
+          "emerald",
+          "mono",
+        ].includes(accent)
+          ? accent
+          : "cobalt";
+      } catch {}
+    </script>
     <title>Field — Robot console</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

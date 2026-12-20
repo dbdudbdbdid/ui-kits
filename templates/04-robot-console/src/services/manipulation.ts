@@ -251,14 +251,28 @@ export function applyArm(
     const next = advance(a, spec, j, j.step || 0.001);
     return j.step || next.fault ? next : { ...a, jog: j };
   }
-  if (c.op === "home" || c.op === "MoveJ" || c.op === "MoveL") {
+  if (
+    c.op === "home" ||
+    c.op === "stow" ||
+    c.op === "MoveJ" ||
+    c.op === "MoveL"
+  ) {
     const home = newArm(spec);
+    const folded = home.joints.map((v, i) => [0, -48, 104, 0, 15, 0][i] ?? v);
     const to: Teaching | undefined =
-      c.op === "home"
-        ? { id: 0, joints: home.joints, tcp: home.tcp }
-        : a.poses.find((t) => "value" in c && t.id === c.value);
+      c.op === "stow"
+        ? { id: 0, joints: folded, tcp: forward(spec, folded) }
+        : c.op === "home"
+          ? { id: 0, joints: home.joints, tcp: home.tcp }
+          : a.poses.find((t) => "value" in c && t.id === c.value);
     if (to && !limit(spec, to.joints))
-      return { ...a, move: { kind: c.op === "home" ? "Home" : c.op, to } };
+      return {
+        ...a,
+        move: {
+          kind: c.op === "stow" ? "Stow" : c.op === "home" ? "Home" : c.op,
+          to,
+        },
+      };
   }
   return a;
 }

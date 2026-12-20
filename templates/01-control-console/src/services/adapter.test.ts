@@ -2,20 +2,49 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createMockAdapter } from "./adapter";
 
-test("accent preview stays transient and committing an accent clears preview", async () => {
+test("theme changes preserve the live session, edited parameters and log filter", async () => {
   const mock = createMockAdapter();
-  const original = mock.getSnapshot().accent;
-  await mock.dispatch({ type: "preview-accent", value: "signal" });
-  assert.equal(mock.getSnapshot().accent, original);
-  assert.equal(mock.getSnapshot().ui.previewAccent, "signal");
-  await mock.dispatch({ type: "preview-accent", value: null });
-  assert.equal(mock.getSnapshot().accent, original);
-  await mock.dispatch({ type: "accent", value: "emerald" });
-  assert.equal(mock.getSnapshot().accent, "emerald");
-  assert.equal(mock.getSnapshot().ui.previewAccent, null);
-  assert.equal(mock.accentPresets.length, 4);
+  await mock.dispatch({ type: "draft", value: { frequency: 72 } });
+  await mock.dispatch({ type: "filter", value: { level: "WARN" } });
+  const before = mock.getSnapshot();
+  for (const value of ["editorial", "swiss", "obsidian"] as const) {
+    await mock.dispatch({ type: "theme", value });
+    assert.deepEqual(mock.getSnapshot(), { ...before, theme: value });
+  }
 });
-
+test("theme pack persists, rejects stale keys and works when storage is blocked", async () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const data = new Map([
+    ["field-console-theme-pack-v1", "invalid"],
+    ["field-console-shadcn-v1", "light"],
+  ]);
+  try {
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: {
+        getItem: (k: string) => data.get(k),
+        setItem: (k: string, v: string) => data.set(k, v),
+      },
+    });
+    const mock = createMockAdapter();
+    assert.equal(mock.getSnapshot().theme, "obsidian");
+    await mock.dispatch({ type: "theme", value: "swiss" });
+    assert.equal(createMockAdapter().getSnapshot().theme, "swiss");
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      get() {
+        throw new Error("storage disabled");
+      },
+    });
+    const fresh = createMockAdapter();
+    assert.equal(fresh.getSnapshot().theme, "obsidian");
+    await fresh.dispatch({ type: "theme", value: "editorial" });
+    assert.equal(fresh.getSnapshot().theme, "editorial");
+  } finally {
+    if (original) Object.defineProperty(globalThis, "localStorage", original);
+    else Reflect.deleteProperty(globalThis, "localStorage");
+  }
+});
 test("UI command dispatch preserves failed drafts and releases the busy state", async () => {
   const mock = createMockAdapter();
   await mock.dispatch({ type: "draft", value: { frequency: 60 } });
@@ -106,4 +135,68 @@ test("log filtering intersects level and case-insensitive text; clear empties hi
   assert.equal(logs[0].level, "WARN");
   await mock.clearLogs();
   assert.equal(mock.getSnapshot().logs.length, 0);
+});
+
+test("sound is opt-in; slider changes, theme changes and key presses have distinct feedback", async () => {
+  const calls: string[] = [];
+  const mock = createMockAdapter({
+    enable: async () => {
+      calls.push("enabled");
+    },
+    play: (kind) => calls.push(kind),
+    dispose: () => calls.push("disposed"),
+  });
+  assert.equal(mock.getSnapshot().ui.sound, false);
+  await mock.dispatch({ type: "theme", value: "editorial" });
+  assert.deepEqual(calls, []);
+  await mock.dispatch({ type: "sound", value: true });
+  await mock.dispatch({ type: "theme", value: "swiss" });
+  await mock.dispatch({ type: "theme", value: "swiss" });
+  for (const frequency of [41, 41])
+    await mock.dispatch({
+      type: "draft",
+      value: { frequency },
+      source: "slider",
+    });
+  await mock.dispatch({ type: "draft", value: { frequency: 42 } });
+  await mock.dispatch({ type: "command", value: "toggle" });
+  await mock.dispatch({ type: "sound", value: false });
+  await mock.dispatch({ type: "theme", value: "obsidian" });
+  assert.deepEqual(calls, [
+    "enabled",
+    "key",
+    "theme",
+    "tick",
+    "key",
+    "disposed",
+  ]);
+  assert.equal(mock.getSnapshot().ui.sound, false);
+});
+test("muting while AudioContext resumes and denied audio leave controls usable", async () => {
+  let resume = () => {};
+  const early = createMockAdapter({
+    enable: () =>
+      new Promise<void>((resolve) => {
+        resume = resolve;
+      }),
+    play: () => assert.fail("stale sound"),
+    dispose: () => {},
+  });
+  const enabling = early.dispatch({ type: "sound", value: true });
+  await early.dispatch({ type: "sound", value: false });
+  resume();
+  await enabling;
+  assert.equal(early.getSnapshot().ui.sound, false);
+  const mock = createMockAdapter({
+    enable: async () => {
+      throw new Error("blocked");
+    },
+    play: () => assert.fail("unexpected sound"),
+    dispose: () => {},
+  });
+  await mock.dispatch({ type: "sound", value: true });
+  assert.equal(mock.getSnapshot().ui.sound, false);
+  assert.match(mock.getSnapshot().ui.notice, /unavailable/);
+  await mock.dispatch({ type: "draft", value: { frequency: 75 } });
+  assert.equal(mock.getSnapshot().ui.draft.frequency, 75);
 });

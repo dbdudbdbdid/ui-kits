@@ -2,6 +2,7 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useLayoutEffect,
   useSyncExternalStore,
   useState,
   useRef,
@@ -17,7 +18,6 @@ import {
   Bot,
   Map,
   MapPinned,
-  Moon,
   OctagonAlert,
   Pause,
   Play,
@@ -25,7 +25,6 @@ import {
   Radio,
   Scan,
   Settings2,
-  Sun,
   Terminal,
   Wifi,
 } from "lucide-react";
@@ -71,6 +70,15 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
 } from "./components/ui/alert-dialog";
+import {
+  PackPicker,
+  ShowStatus,
+  TopActions,
+  showcase,
+} from "./components/console-actions";
+import { currentPack, shortcuts } from "./services/console";
+import { useConsoleMotion } from "./components/console-motion";
+const Commands = lazy(() => import("./components/commands"));
 import { AccentPicker } from "./components/accent-picker";
 import { adapter, dispatch, input } from "./services/adapter";
 import type { Snapshot, Mode, Protocol } from "./services/contracts";
@@ -103,9 +111,10 @@ function Diagnostics({ s }: { s: Snapshot }) {
   return (
     <Tabs
       className={
-        "min-w-0 shrink-0 gap-0 border-t bg-card " +
+        "diagnostics min-w-0 shrink-0 gap-0 border-t bg-card " +
         (drawer ? "h-[280px] sm:h-[218px]" : "h-11")
       }
+      inert={s.ui.showcase}
       value={diagnostics === "System Logs" ? "logs" : diagnostics}
       onValueChange={(v) =>
         ui({
@@ -311,40 +320,63 @@ function Connection({ s }: { s: Snapshot }) {
 export default function App() {
   const s = useSyncExternalStore(adapter.subscribe, adapter.getSnapshot);
   const { ui: u, estop, telemetry: t } = s;
+  const pack = currentPack(s);
+  useConsoleMotion(pack, u.showcase);
   const stop = () => {
     dispatch({ type: "estop" });
     input.release();
   };
-  useEffect(() => {
+  useLayoutEffect(() => {
+    document.documentElement.dataset.themePack = pack;
     document.documentElement.classList.toggle("dark", s.theme === "dark");
     document.documentElement.dataset.accent = u.previewAccent ?? s.accent;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", s.theme === "dark" ? "#09090b" : "#ffffff");
-  }, [s.theme, s.accent, u.previewAccent]);
+      ?.setAttribute(
+        "content",
+        pack === "atelier"
+          ? "#F2F1EC"
+          : pack === "instrument"
+            ? "#0A0D10"
+            : "#06070A",
+      );
+  }, [pack, s.theme, s.accent, u.previewAccent]);
   useEffect(() => {
     function keys(e: KeyboardEvent) {
-      if (
-        e.key === "Escape" &&
-        !e.repeat &&
-        !adapter.getSnapshot().estop.latched
-      ) {
+      const state = adapter.getSnapshot();
+      const modal = !!document.querySelector(
+        '[role="dialog"],[role="listbox"],[role="alertdialog"]',
+      );
+      const editing =
+        e.target instanceof Element &&
+        !!e.target.closest("input,textarea,select,[contenteditable=true]");
+      const shortcut = shortcuts(e, editing, modal);
+      if (shortcut === "estop" && !state.estop.latched) {
         stop();
         return;
       }
+      if (shortcut === "commands") {
+        e.preventDefault();
+        input.release();
+        dispatch({ type: "commands", value: true });
+        return;
+      }
+      if (shortcut === "showcase") {
+        e.preventDefault();
+        showcase();
+        return;
+      }
       if (
+        state.ui.showcase ||
+        state.ui.commands ||
+        modal ||
+        editing ||
         e.repeat ||
-        e.ctrlKey ||
-        e.altKey ||
-        e.metaKey ||
         e.isComposing ||
-        document.querySelector(
-          '[role="dialog"],[role="listbox"],[role="alertdialog"]',
-        ) ||
-        (e.target instanceof Element &&
-          e.target.closest(
-            "input,textarea,select,[contenteditable=true],[role=slider]",
-          ))
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        (e.target instanceof Element && e.target.closest("[role=slider]"))
       )
         return;
       if (/^[wasdqe]$/i.test(e.key)) {
@@ -364,6 +396,11 @@ export default function App() {
       )
         input.release();
     }
+    function full() {
+      if (!document.fullscreenElement && adapter.getSnapshot().ui.showcase)
+        dispatch({ type: "showcase" });
+    }
+    document.addEventListener("fullscreenchange", full);
     window.addEventListener("keydown", keys, true);
     window.addEventListener("keyup", up, true);
     window.addEventListener("blur", input.release);
@@ -371,6 +408,7 @@ export default function App() {
     document.addEventListener("visibilitychange", input.release);
     document.addEventListener("focusin", focus);
     return () => {
+      document.removeEventListener("fullscreenchange", full);
       window.removeEventListener("keydown", keys, true);
       window.removeEventListener("keyup", up, true);
       window.removeEventListener("blur", input.release);
@@ -392,6 +430,7 @@ export default function App() {
         Skip to viewport
       </a>
       <SidebarProvider
+        data-showcase={u.showcase}
         open={u.sidebar}
         onOpenChange={(sidebar) => ui({ sidebar })}
         className="h-svh min-h-0 overflow-hidden"
@@ -466,14 +505,7 @@ export default function App() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton
-                  tooltip="Toggle theme"
-                  aria-label="Toggle theme"
-                  onClick={() => dispatch({ type: "theme" })}
-                >
-                  {s.theme === "dark" ? <Sun /> : <Moon />}
-                  <span>Theme</span>
-                </SidebarMenuButton>
+                <PackPicker s={s} />
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <AccentPicker snapshot={s} />
@@ -482,7 +514,7 @@ export default function App() {
           </SidebarFooter>
         </Sidebar>
         <SidebarInset className="min-w-0 overflow-hidden">
-          <header className="flex shrink-0 flex-wrap items-center gap-2 border-b px-2 py-2 sm:px-4 2xl:min-h-14 2xl:gap-3">
+          <header className="console-bar flex shrink-0 flex-wrap items-center gap-2 border-b px-2 py-2 sm:px-4 2xl:min-h-14 2xl:gap-3">
             <SidebarTrigger />
             <Button
               variant="ghost"
@@ -627,9 +659,11 @@ export default function App() {
                   </span>
                 ))}
             </div>
+            <TopActions s={s} />
+            {u.showcase && <ShowStatus s={s} />}
             <Button
               key={String(estop.latched)}
-              className="ml-auto h-9 gap-2 border-red-700 bg-red-700 px-3 text-white hover:bg-red-800"
+              className="estop ml-auto h-9 gap-2 border-red-700 bg-red-700 px-3 text-white hover:bg-red-800"
               disabled={estop.latched && !online}
               onPointerDown={(e) => {
                 if (!estop.latched && e.button === 0) stop();
@@ -655,7 +689,7 @@ export default function App() {
             role="region"
             aria-label="Robot workspace"
           >
-            <div className="grid shrink-0 grid-cols-1 lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="console-body grid shrink-0 grid-cols-1 lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_340px]">
               <div
                 id="stage"
                 tabIndex={-1}
@@ -726,6 +760,7 @@ export default function App() {
                 )}
               </div>
               <aside
+                inert={u.showcase}
                 aria-label="Robot controls"
                 className="min-h-0 min-w-0 border-l"
               >
@@ -762,6 +797,11 @@ export default function App() {
           </footer>
         </SidebarInset>
         {u.settings && <Connection s={s} />}
+        {u.commands && (
+          <Suspense fallback={null}>
+            <Commands s={s} />
+          </Suspense>
+        )}
         <AlertDialog
           open={estop.confirming}
           onOpenChange={(v) => {

@@ -10,7 +10,25 @@ npm test
 npm run build
 ```
 
-打开 http://127.0.0.1:5176/ 。主题和色点分别使用 robot-console-shadcn-v1、robot-console-accent-v1，不依赖仓库根目录。启动前可在 index.html 和 mockAdapter.ts 同步更改默认 cobalt。组件源来自 01 的官方 shadcn CLI 文件，Select 和 Progress 来自 02。字体与组件许可见 public/licenses。
+打开 http://127.0.0.1:5176/ 。主题和色点分别使用 robot-console-pack-v1、robot-console-accent-v1，不依赖仓库根目录。启动前可在 index.html 和 mockAdapter.ts 同步更改默认 cobalt。组件源来自 01 的官方 shadcn CLI 文件，Select 和 Progress 来自 02。字体与组件许可见 public/licenses。
+
+## 主题与直接操控
+
+侧栏底部的图层按钮打开 Theme packs。悬停或键盘聚焦即可预览，移出会恢复，点击保存。下方色点独立切换 cobalt、signal、emerald、mono。默认使用 obsidian 和 cobalt。首屏从本地恢复 `data-theme-pack` 与 `data-accent`，无需外部主题资源。
+
+| 主题 | 控制界面 | 模型和地图 |
+| --- | --- | --- |
+| Obsidian | 黑曜石底色、炭黑表面与悬浮磨砂胶囊 | 深钛灰金属、影棚反射、渐隐地面与暗色占用图 |
+| Atelier | 暖灰底、白色控件、微凸按键与内凹分段槽 | 陶瓷外壳、拉丝金属套环与浅色工业图纸 |
+| Instrument | 深石墨、锐角、等宽标题与角标 | 边缘线、双层刻度地板与扫描图。视角栏可开关工作空间参考弧 |
+
+- **定位关节**　悬停 Joint 列表查看对应关节环，或指向三维机械臂自动选择目标和关节。点击可固定读数，点空白解除。角落显示角度、力矩和距最近软限位的余量。按住点动时禁止拾取切换到另一条臂。
+- **精调**　拖动速度倍率、夹爪开度或目标力的标签或读数，每横移 4 像素调整一个单位。点击后输入整数并按 Enter，也可使用原有滑块。
+- **命令菜单**　按 Ctrl / ⌘ + K 或点顶栏搜索按钮，输入关键词，用上下方向键和 Enter 执行。支持切换主题、工作区与 Mock 硬件、Home、Stow、Clear Fault、视角和 Auto-Orbit。精确匹配优先。动作针对当前臂，仍需符合使能与互锁条件。切换 Mock 硬件会清除当前仿真状态。
+- **演示**　按 F 或点击顶栏全屏按钮进入，再按 F 或点左上角退出。浏览器限制全屏时会铺满当前页面。进入时停止手动驾驶和按住点动，不会取消已经启动的自动任务。右下保留 E-Stop。输入框和弹层内屏蔽演示快捷键，Esc 始终保留给急停。视角栏可以切换慢速环绕，选定固定视角会停止环绕。
+- **机械反馈**　顶栏扬声器默认静音，每次打开页面需主动开启。Web Audio 只合成短促的滤波噪声，反馈主题确认、步进点动、仿真到站、限位预警和急停。无音频文件、无背景音乐，浏览器禁用音频时仍可使用控制台。
+
+`src/styles/packs.css` 在原有 Zinc 和强调色变量之上按主题覆盖材质和排版。`studio.ts` 负责环境反射、地板和参考弧，`robot-model.ts` 负责外壳和关节材质，`stage.tsx` 根据同一主题更新地图。参考弧仅示意连杆尺度，不参与机械臂规划。
 
 ## 硬件与工作区
 
@@ -119,7 +137,7 @@ axis 从 0 开始，step 为 0 表示 Hold。网关必须在命令处理后按�
 
 示例假设 odom 位姿已对齐 map，雷达位于底盘原点。存在 TF 偏移时在网关完成时间同步和 map ← odom、base ← laser 坐标变换。依据实际 QoS、话题重映射、底盘类型和速度消息版本调整适配器。仅发布 /goal_pose 不保证导航栈已接收或取消目标。
 
-将 /console/command 中的 arm.id 路由至对应命名空间。网关可将 Joint / Cartesian 点动映射到 MoveIt Servo 的 delta_joint_cmds / delta_twist_cmds，在网关完成单位与参考系转换。MoveJ 与 Home 走 MoveGroup，MoveL 经笛卡尔路径规划及校验后执行。stop 应撤销当前轨迹和 Servo，夹爪与力控使用设备专用接口。以上映射需在机器人侧实现，单独订阅 joint_states 不提供使能、末端力或急停回执。
+将 /console/command 中的 arm.id 路由至对应命名空间。网关可将 Joint / Cartesian 点动映射到 MoveIt Servo 的 delta_joint_cmds / delta_twist_cmds，在网关完成单位与参考系转换。MoveJ 与 Home 可走 MoveGroup，stow 对接设备端经校验的收臂姿态，MoveL 经笛卡尔路径规划及校验后执行。stop 应撤销当前轨迹和 Servo，夹爪与力控使用设备专用接口。以上映射需在机器人侧实现，单独订阅 joint_states 不提供使能、末端力或急停回执。
 
 网关需把 mode、mission、stop-nav、point/Waypoint、action、cancel-action、视频选路等映射到现场 Action 或 Service。例如导航可映射到 Nav2 NavigateToPose / FollowWaypoints，保存 goal ID 并在取消和急停时撤销。用 /console/state 回传 mode、mission、goal、path、action、telemetry、视频、latched。设备锁存优先于任何速度、导航和动作命令。若缺少这些自定义端点，仅标准话题部分可用。Online 表示 WebSocket 已连接，不代表控制器就绪。
 

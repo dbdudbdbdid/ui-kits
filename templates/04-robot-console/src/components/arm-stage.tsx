@@ -390,7 +390,11 @@ export function ArmStage({ s }: { s: Snapshot }) {
   const a = s.arms.find((a) => a.id === s.selected);
   const [failed, fail] = useState(false);
   const onUnavailable = useCallback(() => fail(true), []);
-  const [feed, setFeed] = useState(false);
+  const feed = s.ui.feed;
+  const hit = s.ui.inspect ?? s.ui.pinned;
+  const joint =
+    hit && s.capabilities.arms.find((x) => x.id === hit.id)?.joints[hit.index];
+  const jointAngle = a && hit ? a.joints[hit.index] : 0;
   const model = failed ? "2D View" : "3D Model";
   const views = s.arms.length
     ? armViews(s.capabilities).filter((v) => v !== "Joint view")
@@ -436,8 +440,10 @@ export function ArmStage({ s }: { s: Snapshot }) {
     "absolute right-3 top-14 z-10 w-[min(270px,52%)] max-sm:max-w-[172px] overflow-hidden rounded-lg border bg-card shadow-sm sm:top-3 lg:w-[min(270px,30%)]";
   const main = "absolute inset-0";
   const toggle = () => {
-    setFeed((v) => !v);
-    dispatch({ type: "ui", value: { mini: true } });
+    dispatch({
+      type: "ui",
+      value: { mini: true, feed: !feed, inspect: null, orbit: false },
+    });
   };
   const actions = (
     <>
@@ -462,7 +468,7 @@ export function ArmStage({ s }: { s: Snapshot }) {
   );
   return (
     <>
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-muted">
+      <div className="model-stage relative min-h-0 flex-1 overflow-hidden bg-muted">
         <div className={feed ? inset : main}>
           {feed && (
             <div className="flex h-9 items-center gap-1 px-1">
@@ -497,13 +503,17 @@ export function ArmStage({ s }: { s: Snapshot }) {
                 <Robot3DViewport
                   cap={s.capabilities}
                   inset={feed}
+                  instrument={(s.ui.previewPack ?? s.pack) === "instrument"}
+                  orbit={s.ui.orbit}
+                  showcase={s.ui.showcase}
+                  envelope={s.ui.envelope}
                   onUnavailable={onUnavailable}
                 />
               </Suspense>
             )}
           </div>
         </div>
-        <div className={!feed ? inset : main}>
+        <div className={!feed ? inset : main} hidden={s.ui.showcase}>
           {!feed && (
             <div className="flex h-9 items-center gap-1 px-1">
               {camera}
@@ -524,7 +534,7 @@ export function ArmStage({ s }: { s: Snapshot }) {
             </div>
           )}
         </div>
-        <div className="absolute left-3 top-3 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-1 rounded-lg border bg-card p-1 shadow-sm">
+        <div className="viewport-tools mode-picker absolute left-3 top-3 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-1 rounded-lg border bg-card p-1 shadow-sm">
           <ToggleGroup
             aria-label="Main viewport"
             variant="outline"
@@ -569,7 +579,30 @@ export function ArmStage({ s }: { s: Snapshot }) {
             <TriangleAlert className="size-4" /> {warning.join(" / ")}
           </div>
         )}
-        {!feed && !failed && (
+        {!feed &&
+          !failed &&
+          !s.ui.showcase &&
+          a &&
+          hit &&
+          joint &&
+          hit.id === a.id && (
+            <div className="joint-hud pointer-events-none absolute left-3 bottom-16 flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border bg-card px-3 py-2 text-[11px] data-font">
+              <strong>
+                {a.id.toUpperCase()} / J{hit.index + 1}
+              </strong>
+              <span>{jointAngle.toFixed(2)}°</span>
+              <span>{a.torques[hit.index].toFixed(2)} Nm</span>
+              <span>
+                Margin{" "}
+                {Math.min(
+                  joint.max - jointAngle,
+                  jointAngle - joint.min,
+                ).toFixed(1)}
+                °
+              </span>
+            </div>
+          )}
+        {!feed && !failed && !s.ui.showcase && (
           <div className="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-3 rounded border bg-card px-2 py-1.5 data-font text-[10px] text-muted-foreground sm:flex">
             {a && (
               <span>
@@ -582,8 +615,8 @@ export function ArmStage({ s }: { s: Snapshot }) {
           </div>
         )}
       </div>
-      {a && (
-        <div className="grid shrink-0 grid-cols-4 divide-x border-t bg-card py-2 data-font text-[11px] sm:text-xs lg:grid-cols-7">
+      {a && !s.ui.showcase && (
+        <div className="tcp-strip grid shrink-0 grid-cols-4 divide-x border-t bg-card py-2 data-font text-[11px] sm:text-xs lg:grid-cols-7">
           {["X", "Y", "Z", "Roll", "Pitch", "Yaw", "Fz"].map((k, i) => (
             <div key={k} className="space-y-1 px-1 sm:px-2 xl:px-4">
               <div className="text-[10px] text-muted-foreground">

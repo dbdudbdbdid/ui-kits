@@ -1,0 +1,1056 @@
+{
+  "browser": "159.0.4402.55",
+  "probes": [
+    {
+      "theme": "liquid-glass",
+      "selector": ".acquire",
+      "state": "normal",
+      "ratios": [
+        [
+          "Stop acquisition",
+          9.005
+        ],
+        [
+          "Space",
+          9.469
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".acquire",
+      "state": "hover",
+      "ratios": [
+        [
+          "Stop acquisition",
+          9.005
+        ],
+        [
+          "Space",
+          9.469
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".acquire",
+      "state": "down",
+      "ratios": [
+        [
+          "Stop acquisition",
+          9.005
+        ],
+        [
+          "Space",
+          9.469
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".apply",
+      "state": "normal",
+      "ratios": [
+        [
+          "Apply parameters",
+          8.967
+        ],
+        [
+          "⌘ ↵",
+          8.844
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".apply",
+      "state": "hover",
+      "ratios": [
+        [
+          "Apply parameters",
+          8.967
+        ],
+        [
+          "⌘ ↵",
+          8.844
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".apply",
+      "state": "down",
+      "ratios": [
+        [
+          "Apply parameters",
+          8.967
+        ],
+        [
+          "⌘ ↵",
+          8.844
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".system-picker button[data-state=on]",
+      "state": "normal",
+      "ratios": [
+        [
+          "Liquid Glass",
+          16.492
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".system-picker button[data-state=on]",
+      "state": "hover",
+      "ratios": [
+        [
+          "Liquid Glass",
+          16.492
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".system-picker button[data-state=on]",
+      "state": "down",
+      "ratios": [
+        [
+          "Liquid Glass",
+          16.492
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".system-picker button[data-state=off]",
+      "state": "normal",
+      "ratios": [
+        [
+          "Editorial",
+          11.599
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".system-picker button[data-state=off]",
+      "state": "hover",
+      "ratios": [
+        [
+          "Editorial",
+          19.435
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".system-picker button[data-state=off]",
+      "state": "down",
+      "ratios": [
+        [
+          "Editorial",
+          19.435
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".profiles button[data-state=on]",
+      "state": "normal",
+      "ratios": [
+        [
+          "Balanced",
+          16.303
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".profiles button[data-state=on]",
+      "state": "hover",
+      "ratios": [
+        [
+          "Balanced",
+          16.303
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".profiles button[data-state=on]",
+      "state": "down",
+      "ratios": [
+        [
+          "Balanced",
+          16.303
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".graph-tabs button[data-state=active]",
+      "state": "normal",
+      "ratios": [
+        [
+          "Waveform",
+          16.303
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".graph-tabs button[data-state=active]",
+      "state": "hover",
+      "ratios": [
+        [
+          "Waveform",
+          16.303
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".graph-tabs button[data-state=active]",
+      "state": "down",
+      "ratios": [
+        [
+          "Waveform",
+          16.303
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".log-levels button[data-state=on]",
+      "state": "normal",
+      "ratios": [
+        [
+          "ALL",
+          16.663
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".log-levels button[data-state=on]",
+      "state": "hover",
+      "ratios": [
+        [
+          "ALL",
+          16.663
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".log-levels button[data-state=on]",
+      "state": "down",
+      "ratios": [
+        [
+          "ALL",
+          16.663
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".safeguards button:first-child",
+      "state": "normal",
+      "ratios": [
+        [
+          "Reset",
+          14.51
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".safeguards button:first-child",
+      "state": "hover",
+      "ratios": [
+        [
+          "Reset",
+          14.51
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".safeguards button:first-child",
+      "state": "down",
+      "ratios": [
+        [
+          "Reset",
+          14.51
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".emergency-button",
+      "state": "normal",
+      "ratios": [
+        [
+          "Emergency stop",
+          10.641
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".emergency-button",
+      "state": "hover",
+      "ratios": [
+        [
+          "Emergency stop",
+          10.641
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".emergency-button",
+      "state": "down",
+      "ratios": [
+        [
+          "Emergency stop",
+          10.641
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider[data-disabled=true]",
+      "state": "auto exposure",
+      "ratios": [
+        [
+          "Exposure",
+          10.498
+        ],
+        [
+          "12",
+          11.819
+        ],
+        [
+          "ms",
+          11.819
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 1",
+      "ratios": [
+        [
+          "Sample rate",
+          6.435
+        ],
+        [
+          "1",
+          19.572
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 6",
+      "ratios": [
+        [
+          "Sample rate",
+          6.415
+        ],
+        [
+          "6",
+          19.572
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 12",
+      "ratios": [
+        [
+          "Sample rate",
+          6.415
+        ],
+        [
+          "12",
+          19.572
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 16",
+      "ratios": [
+        [
+          "Sample rate",
+          6.435
+        ],
+        [
+          "16",
+          19.572
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 21",
+      "ratios": [
+        [
+          "Sample rate",
+          6.589
+        ],
+        [
+          "21",
+          19.572
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 25",
+      "ratios": [
+        [
+          "Sample rate",
+          7.531
+        ],
+        [
+          "25",
+          19.572
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 31",
+      "ratios": [
+        [
+          "Sample rate",
+          11.79
+        ],
+        [
+          "31",
+          19.572
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 60",
+      "ratios": [
+        [
+          "Sample rate",
+          14.776
+        ],
+        [
+          "60",
+          19.572
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 100",
+      "ratios": [
+        [
+          "Sample rate",
+          14.776
+        ],
+        [
+          "100",
+          6.435
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 108",
+      "ratios": [
+        [
+          "Sample rate",
+          14.776
+        ],
+        [
+          "108",
+          6.589
+        ],
+        [
+          "Hz",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 115",
+      "ratios": [
+        [
+          "Sample rate",
+          14.776
+        ],
+        [
+          "115",
+          8.259
+        ],
+        [
+          "Hz",
+          6.589
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sample rate\")",
+      "state": "value 120",
+      "ratios": [
+        [
+          "Sample rate",
+          14.776
+        ],
+        [
+          "120",
+          11.598
+        ],
+        [
+          "Hz",
+          6.589
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 1",
+      "ratios": [
+        [
+          "Exposure",
+          6.435
+        ],
+        [
+          "1",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 3",
+      "ratios": [
+        [
+          "Exposure",
+          6.435
+        ],
+        [
+          "3",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 5",
+      "ratios": [
+        [
+          "Exposure",
+          6.589
+        ],
+        [
+          "5",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 6",
+      "ratios": [
+        [
+          "Exposure",
+          6.589
+        ],
+        [
+          "6",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 8",
+      "ratios": [
+        [
+          "Exposure",
+          9.999
+        ],
+        [
+          "8",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 9",
+      "ratios": [
+        [
+          "Exposure",
+          12.5
+        ],
+        [
+          "9",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 11",
+      "ratios": [
+        [
+          "Exposure",
+          14.776
+        ],
+        [
+          "11",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 21",
+      "ratios": [
+        [
+          "Exposure",
+          14.776
+        ],
+        [
+          "21",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 33",
+      "ratios": [
+        [
+          "Exposure",
+          14.776
+        ],
+        [
+          "33",
+          19.658
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 36",
+      "ratios": [
+        [
+          "Exposure",
+          14.776
+        ],
+        [
+          "36",
+          6.589
+        ],
+        [
+          "ms",
+          19.658
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 38",
+      "ratios": [
+        [
+          "Exposure",
+          14.776
+        ],
+        [
+          "38",
+          7.446
+        ],
+        [
+          "ms",
+          7.05
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Exposure\")",
+      "state": "value 40",
+      "ratios": [
+        [
+          "Exposure",
+          14.776
+        ],
+        [
+          "40",
+          11.598
+        ],
+        [
+          "ms",
+          6.589
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 1",
+      "ratios": [
+        [
+          "Sensor gain",
+          6.435
+        ],
+        [
+          "1",
+          19.658
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 1.3",
+      "ratios": [
+        [
+          "Sensor gain",
+          6.435
+        ],
+        [
+          "1.3",
+          19.658
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 1.6",
+      "ratios": [
+        [
+          "Sensor gain",
+          6.435
+        ],
+        [
+          "1.6",
+          19.658
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 1.9",
+      "ratios": [
+        [
+          "Sensor gain",
+          6.435
+        ],
+        [
+          "1.9",
+          19.658
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 2.2",
+      "ratios": [
+        [
+          "Sensor gain",
+          6.569
+        ],
+        [
+          "2.2",
+          19.658
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 2.4",
+      "ratios": [
+        [
+          "Sensor gain",
+          7.299
+        ],
+        [
+          "2.4",
+          19.658
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 2.8",
+      "ratios": [
+        [
+          "Sensor gain",
+          12.134
+        ],
+        [
+          "2.8",
+          19.658
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 4.5",
+      "ratios": [
+        [
+          "Sensor gain",
+          14.813
+        ],
+        [
+          "4.5",
+          19.658
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 6.8",
+      "ratios": [
+        [
+          "Sensor gain",
+          14.813
+        ],
+        [
+          "6.8",
+          7.05
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 7.3",
+      "ratios": [
+        [
+          "Sensor gain",
+          14.813
+        ],
+        [
+          "7.3",
+          6.435
+        ],
+        [
+          "×",
+          19.669
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 7.7",
+      "ratios": [
+        [
+          "Sensor gain",
+          14.813
+        ],
+        [
+          "7.7",
+          6.569
+        ],
+        [
+          "×",
+          6.435
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".crystal-slider:has-text(\"Sensor gain\")",
+      "state": "value 8",
+      "ratios": [
+        [
+          "Sensor gain",
+          14.813
+        ],
+        [
+          "8",
+          9.379
+        ],
+        [
+          "×",
+          6.569
+        ]
+      ]
+    },
+    {
+      "theme": "liquid-glass",
+      "selector": ".acquire",
+      "state": "idle",
+      "ratios": [
+        [
+          "Start acquisition",
+          14.51
+        ],
+        [
+          "Space",
+          15.075
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    "Default automatic exposure blocked manual changes; released via switch",
+    "Sample rate pointer capture, bounds, whole slot hit area, arrow and Home/End keys, ARIA and displayed values",
+    "Exposure pointer capture, bounds, whole slot hit area, arrow and Home/End keys, ARIA and displayed values",
+    "Sensor gain pointer capture, bounds, whole slot hit area, arrow and Home/End keys, ARIA and displayed values"
+  ],
+  "errors": [],
+  "warnings": [
+    "You have Reduced Motion enabled on your device. Animations may not appear as expected.. For more information and steps for solving, visit https://motion.dev/tro"
+  ],
+  "external": [],
+  "captures": 39
+}

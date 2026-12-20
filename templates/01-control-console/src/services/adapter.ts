@@ -1,12 +1,12 @@
+import { createSoundEngine } from "./soundEngine";
 import type {
   ConsoleAdapter,
   LogEntry,
   LogFilter,
   Parameters,
   Snapshot,
-  Theme,
+  ThemePack,
   SignalFrame,
-  AccentPreset,
 } from "./contracts";
 
 const defaults: Parameters = {
@@ -39,31 +39,19 @@ const specs = [
 ] as const;
 
 // One replaceable boundary: device state, commands, simulation, preferences and clipboard.
-export function createMockAdapter(): ConsoleAdapter {
+export function createMockAdapter(sound = createSoundEngine()): ConsoleAdapter {
+  let soundVersion = 0;
   let id = 0;
   let ticks = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
   const listeners = new Set<() => void>();
-  let storedTheme: Theme = "dark";
+  const preferenceKey = "field-console-theme-pack-v1";
+  let storedTheme: ThemePack = "obsidian";
   try {
-    if (globalThis.localStorage?.getItem("field-console-shadcn-v1") === "light")
-      storedTheme = "light";
+    const saved = globalThis.localStorage?.getItem(preferenceKey);
+    if (saved === "editorial" || saved === "swiss") storedTheme = saved;
   } catch {
-    /* Preferences remain usable without storage. */
-  }
-  const accentPresets = [
-    { value: "cobalt", label: "Cobalt", light: "#2563eb", dark: "#3b82f6" },
-    { value: "signal", label: "Signal", light: "#ea580c", dark: "#f97316" },
-    { value: "emerald", label: "Emerald", light: "#059669", dark: "#10b981" },
-    { value: "mono", label: "Monochrome", light: "#18181b", dark: "#e4e4e7" },
-  ] as const;
-  let storedAccent: AccentPreset = "cobalt";
-  try {
-    const saved = globalThis.localStorage?.getItem("field-console-accent-v1");
-    if (accentPresets.some((option) => option.value === saved))
-      storedAccent = saved as AccentPreset;
-  } catch {
-    /* In-memory preference remains available. */
+    /* Use the session default when storage is blocked. */
   }
   const initialTime = Date.now();
   const frame = (time: number, count: number): SignalFrame => ({
@@ -85,9 +73,7 @@ export function createMockAdapter(): ConsoleAdapter {
     timestamp = Date.now(),
   ): LogEntry => ({ id: ++id, timestamp, level, source, message });
   let state: Snapshot = {
-    accent: storedAccent,
     ui: {
-      previewAccent: null,
       view: "monitor",
       tab: "waveform",
       draft: { ...defaults },
@@ -98,6 +84,7 @@ export function createMockAdapter(): ConsoleAdapter {
       sidebarMobile: false,
       controlsOpen: false,
       commandOpen: false,
+      sound: false,
       confirmation: null,
       pending: "",
       notice: "",
@@ -236,7 +223,6 @@ export function createMockAdapter(): ConsoleAdapter {
     );
   const api: ConsoleAdapter = {
     parameterSpecs: specs,
-    accentPresets,
     async dispatch(action, signal) {
       const update = (patch: Partial<Snapshot["ui"]>) =>
         emit({ ui: { ...state.ui, ...patch } });
@@ -247,7 +233,48 @@ export function createMockAdapter(): ConsoleAdapter {
         case "tab":
           update({ tab: action.value, view: "monitor" });
           return;
+        case "sound": {
+          const request = ++soundVersion;
+          if (!action.value) {
+            sound.dispose();
+            update({ sound: false });
+            return;
+          }
+          try {
+            await sound.enable();
+            if (request === soundVersion) {
+              update({ sound: true });
+              sound.play("key");
+            }
+          } catch {
+            if (request === soundVersion) {
+              sound.dispose();
+              update({
+                sound: false,
+                notice: "Sound unavailable in this browser.",
+              });
+            }
+          }
+          return;
+        }
         case "draft":
+          if (
+            state.ui.sound &&
+            action.source === "slider" &&
+            specs.some(
+              ({ key }) =>
+                action.value[key] !== undefined &&
+                action.value[key] !== state.ui.draft[key],
+            )
+          )
+            sound.play("tick");
+          if (
+            state.ui.sound &&
+            state.theme === "swiss" &&
+            action.value.profile &&
+            action.value.profile !== state.ui.draft.profile
+          )
+            sound.play("key");
           update({ draft: { ...state.ui.draft, ...action.value }, error: "" });
           return;
         case "filter":
@@ -259,25 +286,8 @@ export function createMockAdapter(): ConsoleAdapter {
         case "confirm":
           update({ confirmation: action.value, error: "" });
           return;
-        case "accent":
-          if (!accentPresets.some((option) => option.value === action.value))
-            return;
-          emit({ accent: action.value });
-          update({ previewAccent: null });
-          try {
-            globalThis.localStorage?.setItem(
-              "field-console-accent-v1",
-              action.value,
-            );
-          } catch {
-            /* Persist in memory only when storage is unavailable. */
-          }
-          return;
-        case "preview-accent":
-          update({ previewAccent: action.value });
-          return;
         case "theme":
-          api.setTheme(state.theme === "dark" ? "light" : "dark");
+          api.setTheme(action.value);
           return;
         case "simulate":
           api.setFailureSimulation(action.value);
@@ -292,6 +302,11 @@ export function createMockAdapter(): ConsoleAdapter {
           break;
       }
       if (state.ui.pending) return;
+      if (
+        state.ui.sound &&
+        (action.value === "toggle" || action.value === "apply")
+      )
+        sound.play("key");
       update({ pending: action.value, error: "", notice: "" });
       try {
         switch (action.value) {
@@ -362,6 +377,9 @@ export function createMockAdapter(): ConsoleAdapter {
         if (!listeners.size) {
           clearInterval(timer);
           timer = undefined;
+          soundVersion++;
+          sound.dispose();
+          if (state.ui.sound) emit({ ui: { ...state.ui, sound: false } });
         }
       };
     },
@@ -505,9 +523,15 @@ export function createMockAdapter(): ConsoleAdapter {
     },
     filterLogs,
     setTheme(theme) {
+      if (
+        state.theme === theme ||
+        !["obsidian", "editorial", "swiss"].includes(theme)
+      )
+        return;
+      if (state.ui.sound) sound.play("theme");
       emit({ theme });
       try {
-        globalThis.localStorage?.setItem("field-console-shadcn-v1", theme);
+        globalThis.localStorage?.setItem(preferenceKey, theme);
       } catch {
         /* In-memory preference remains active. */
       }

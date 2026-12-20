@@ -1,11 +1,13 @@
 import { memo, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RotateCcw, Route } from "lucide-react";
-import { adapter } from "@/services/adapter";
+import { Orbit, RotateCcw, Route, Radius } from "lucide-react";
+import { currentPack } from "@/services/console";
+import { studio } from "./studio";
+import { adapter, dispatch } from "@/services/adapter";
 import type { RobotCapabilities } from "@/services/contracts";
 import { Button } from "./ui/button";
-import { createRobot, disposeGraph } from "./robot-model";
+import { createRobot, disposeGraph, pickedJoint } from "./robot-model";
 
 const shots = {
   Iso: [2.25, -0.76, 1.05],
@@ -71,20 +73,8 @@ function openScene(
   );
   floor.receiveShadow = true;
   scene.add(floor);
-  const grid = new THREE.GridHelper(24000, 240);
-  grid.rotation.x = Math.PI / 2;
-  grid.position.z = -1;
-  const major = new THREE.GridHelper(24000, 48);
-  major.rotation.x = Math.PI / 2;
-  major.position.z = -0.5;
-  for (const g of [grid, major]) {
-    g.material.vertexColors = false;
-    g.material.depthWrite = false;
-    scene.add(g);
-  }
-  const background = new THREE.Color();
-  scene.background = background;
-  const fog = (scene.fog = new THREE.Fog(background, 5900, 10400));
+  const setup = studio(scene, renderer, cap);
+  controls.autoRotateSpeed = 0.48;
   const dirty = () => {
     needsFrame = true;
   };
@@ -183,29 +173,46 @@ function openScene(
     camera.updateProjectionMatrix();
     dirty();
   }
+  let revision = previous.ui.view.revision;
+  let last = performance.now();
   function draw() {
+    const now = performance.now();
+    const dt = (now - last) / 1000;
+    last = now;
     if (disposed) return;
     const s = adapter.getSnapshot();
     if (s.capabilities !== cap) {
       frame = requestAnimationFrame(draw);
       return;
     }
-    controls.update();
-    const colors = s.theme + (s.ui.previewAccent ?? s.accent);
+    const pack = currentPack(s);
+    controls.autoRotate = s.ui.orbit;
+    controls.update(Math.min(0.08, dt));
+    if (s.ui.view.revision !== revision) {
+      revision = s.ui.view.revision;
+      go(s.ui.view.angle);
+    }
+    const colors = pack + (s.ui.previewAccent ?? s.accent);
     if (colors !== palette) {
       palette = colors;
-      const dark = s.theme === "dark";
       accent = adapter.accentPresets.find(
         (p) => p.value === (s.ui.previewAccent ?? s.accent),
       )![s.theme];
-      background.set(dark ? 0x141519 : 0xf4f4f5);
-      fog.color.copy(background);
-      grid.material.color.set(dark ? 0x22242a : 0xe4e4e7);
-      major.material.color.set(dark ? 0x30333b : 0xd4d4d8);
-      floor.material.opacity = dark ? 0.45 : 0.19;
+      setup.set(pack);
+      robot.style(pack);
+      floor.material.opacity =
+        pack === "atelier" ? 0.16 : pack === "instrument" ? 0.36 : 0.6;
+      hemi.intensity = pack === "atelier" ? 1.25 : 0.85;
+      key.intensity = pack === "atelier" ? 1.65 : 2.15;
+      rim.intensity = pack === "obsidian" ? 3.25 : 1.35;
+      key.shadow.radius = pack === "instrument" ? 2 : 7;
       dirty();
     }
+    setup.shell.visible = pack === "instrument" && s.ui.envelope;
     if (
+      previous.ui.inspect !== s.ui.inspect ||
+      previous.ui.pinned !== s.ui.pinned ||
+      previous.ui.envelope !== s.ui.envelope ||
       needsFrame ||
       previous.selected !== s.selected ||
       s.arms.some((a, i) => {
@@ -224,13 +231,62 @@ function openScene(
     }
     frame = requestAnimationFrame(draw);
   }
+  const ray = new THREE.Raycaster(),
+    uv = new THREE.Vector2();
+  let start: { x: number; y: number } | null = null;
+  function inspect(e: PointerEvent, pin = false) {
+    const s = adapter.getSnapshot();
+    if (
+      s.ui.feed ||
+      s.ui.commands ||
+      s.ui.showcase ||
+      e.buttons ||
+      !s.arms.length
+    )
+      return;
+    const rect = canvas.getBoundingClientRect();
+    uv.set(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      1 - ((e.clientY - rect.top) / rect.height) * 2,
+    );
+    ray.setFromCamera(uv, camera);
+    const hit = pickedJoint(
+      ray.intersectObjects(robot.targets, false)[0]?.object,
+    );
+    if (
+      pin ||
+      s.ui.inspect?.index !== hit?.index ||
+      s.ui.inspect?.id !== hit?.id
+    )
+      dispatch({ type: "inspect", value: hit, pin });
+  }
+  function hover(e: PointerEvent) {
+    if (!start && e.pointerType === "mouse") inspect(e);
+  }
+  function begin(e: PointerEvent) {
+    if (e.button === 0) start = { x: e.clientX, y: e.clientY };
+  }
+  function end(e: PointerEvent) {
+    if (start && Math.hypot(start.x - e.clientX, start.y - e.clientY) < 4)
+      inspect(e, true);
+    start = null;
+  }
+  function leave() {
+    start = null;
+    dispatch({ type: "inspect", value: null });
+  }
+  canvas.addEventListener("pointermove", hover);
+  canvas.addEventListener("pointerdown", begin);
+  canvas.addEventListener("pointerup", end);
+  canvas.addEventListener("pointerleave", leave);
+  canvas.addEventListener("pointercancel", leave);
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
   controls.addEventListener("change", dirty);
   canvas.addEventListener("keydown", keyboard);
   canvas.addEventListener("webglcontextlost", onLost);
   resize();
-  go("Iso");
+  go(previous.ui.view.angle);
   draw();
   return {
     go,
@@ -245,6 +301,12 @@ function openScene(
       canvas.removeEventListener("keydown", keyboard);
       resizeObserver.disconnect();
       controls.removeEventListener("change", dirty);
+      canvas.removeEventListener("pointermove", hover);
+      canvas.removeEventListener("pointerdown", begin);
+      canvas.removeEventListener("pointerup", end);
+      canvas.removeEventListener("pointerleave", leave);
+      canvas.removeEventListener("pointercancel", leave);
+      setup.dispose();
       controls.dispose();
       key.shadow.dispose();
       disposeGraph(scene);
@@ -259,11 +321,19 @@ function openScene(
 type Props = {
   cap: RobotCapabilities;
   inset: boolean;
+  instrument: boolean;
+  orbit: boolean;
+  envelope: boolean;
+  showcase: boolean;
   onUnavailable: () => void;
 };
 export default memo(function Robot3DViewport({
   cap,
   inset,
+  instrument,
+  orbit,
+  envelope,
+  showcase,
   onUnavailable,
 }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -298,14 +368,14 @@ export default memo(function Robot3DViewport({
         className="block size-full touch-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       />
       {!inset && (
-        <div className="absolute bottom-3 left-3 flex items-center gap-0.5 rounded-lg border bg-card p-1 text-card-foreground shadow-sm">
+        <div className="viewport-tools camera-tools absolute bottom-3 left-3 flex items-center gap-0.5 rounded-lg border bg-card p-1 text-card-foreground shadow-sm">
           {(Object.keys(shots) as Shot[]).map((v) => (
             <Button
               key={v}
               variant="ghost"
               className="px-2 text-xs"
               size="sm"
-              onClick={() => current.current?.go(v)}
+              onClick={() => dispatch({ type: "view", value: v })}
             >
               {v}
             </Button>
@@ -315,11 +385,35 @@ export default memo(function Robot3DViewport({
             aria-label="Reset"
             variant="ghost"
             size="icon-sm"
-            onClick={() => current.current?.go("Iso")}
+            onClick={() => dispatch({ type: "view", value: "Iso" })}
           >
             <RotateCcw />
           </Button>
-          {!!cap.arms.length && (
+          <Button
+            variant={orbit ? "secondary" : "ghost"}
+            size="icon-sm"
+            aria-label="Auto-Orbit"
+            title="Auto-Orbit"
+            aria-pressed={orbit}
+            onClick={() => dispatch({ type: "orbit" })}
+          >
+            <Orbit />
+          </Button>
+          {instrument && !showcase && !!cap.arms.length && (
+            <Button
+              variant={envelope ? "secondary" : "ghost"}
+              size="icon-sm"
+              aria-pressed={envelope}
+              title="Workspace envelope"
+              aria-label="Workspace envelope"
+              onClick={() =>
+                dispatch({ type: "ui", value: { envelope: !envelope } })
+              }
+            >
+              <Radius />
+            </Button>
+          )}
+          {!showcase && !!cap.arms.length && (
             <Button
               title="Tool trajectory"
               aria-label="Tool trajectory"

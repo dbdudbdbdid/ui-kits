@@ -3,14 +3,7 @@ export type RunState = "running" | "idle" | "halted";
 export type Level = "INFO" | "WARN" | "ERROR";
 export type Mode = "grid" | "feed" | "overview";
 export type View = "monitor" | "settings";
-export type AccentPreset = "cobalt" | "signal" | "emerald" | "mono";
-export interface AccentOption {
-  value: AccentPreset;
-  label: string;
-  light: string;
-  dark: string;
-}
-export type Theme = "light" | "dark";
+export type ThemePack = "obsidian" | "editorial" | "swiss";
 export type Profile = "precision" | "balanced" | "fast";
 export type Danger = "reset" | "emergency" | "clear";
 export interface Parameters {
@@ -35,7 +28,6 @@ export interface SignalFrame {
 }
 export type MonitorTab = "waveform" | "trajectory" | "telemetry";
 export interface ConsoleUI {
-  previewAccent: AccentPreset | null;
   view: View;
   tab: MonitorTab;
   draft: Parameters;
@@ -46,6 +38,7 @@ export interface ConsoleUI {
   sidebarMobile: boolean;
   controlsOpen: boolean;
   commandOpen: boolean;
+  sound: boolean;
   confirmation: Danger | null;
   pending: string;
   notice: string;
@@ -54,7 +47,8 @@ export interface ConsoleUI {
 export type ConsoleAction =
   | { type: "view"; value: View }
   | { type: "tab"; value: MonitorTab }
-  | { type: "draft"; value: Partial<Parameters> }
+  | { type: "draft"; value: Partial<Parameters>; source?: "slider" }
+  | { type: "sound"; value: boolean }
   | { type: "filter"; value: Partial<LogFilter> }
   | {
       type: "toggle";
@@ -68,9 +62,7 @@ export type ConsoleAction =
       value?: boolean;
     }
   | { type: "confirm"; value: Danger | null }
-  | { type: "theme" }
-  | { type: "accent"; value: AccentPreset }
-  | { type: "preview-accent"; value: AccentPreset | null }
+  | { type: "theme"; value: ThemePack }
   | { type: "simulate"; value: boolean }
   | { type: "discard" }
   | { type: "dismiss" }
@@ -118,7 +110,6 @@ export interface Target {
   simulated: boolean;
 }
 export interface Snapshot {
-  accent: AccentPreset;
   ui: ConsoleUI;
   target: Target;
   connection: Connection;
@@ -127,7 +118,7 @@ export interface Snapshot {
   telemetry: Telemetry;
   logs: LogEntry[];
   revision: number;
-  theme: Theme;
+  theme: ThemePack;
   failNext: boolean;
 }
 export interface ParameterSpec {
@@ -139,7 +130,6 @@ export interface ParameterSpec {
   step: number;
 }
 export interface ConsoleAdapter {
-  accentPresets: readonly AccentOption[];
   dispatch(action: ConsoleAction, signal?: AbortSignal): Promise<void>;
   getSnapshot(): Snapshot;
   subscribe(listener: () => void): () => void;
@@ -153,7 +143,7 @@ export interface ConsoleAdapter {
   clearLogs(signal?: AbortSignal): Promise<void>;
   copyLogs(filter: LogFilter, signal?: AbortSignal): Promise<number>;
   filterLogs(logs: LogEntry[], filter: LogFilter): LogEntry[];
-  setTheme(theme: Theme): void;
+  setTheme(theme: ThemePack): void;
   setFailureSimulation(enabled: boolean): void;
   parameterSpecs: readonly ParameterSpec[];
 }

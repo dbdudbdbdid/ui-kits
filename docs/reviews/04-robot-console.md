@@ -1,4 +1,57 @@
-# 04 Robot Console · 参数化 3D 视口验收
+# 04 Robot Console · 主题与直接操控验收
+
+[Obsidian](assets/04-theme-obsidian.png) · [Atelier](assets/04-theme-atelier.png) · [Instrument](assets/04-theme-instrument.png) · [Showcase](assets/04-showcase.png)
+
+Windows、Node 24.21.0、Vite 8.4.2、Edge 无头浏览器、Playwright 与 axe-core。截图均为本地 Mock 的 1920 × 1080 浏览器渲染。三张主题图均采用 cobalt、双臂预设、右臂力控与实时遥测，以便直接比较表面、字体和模型差异。Instrument 同时打开工作空间参考弧。
+
+## 本次范围
+
+- 侧栏图层入口控制 `data-theme-pack`。选择器悬停和键盘聚焦临时预览，点击独立持久化。主题决定明暗，四套强调色保留各自的浅色与深色取值。04 只在本地 `packs.css` 扩展视觉规则，其他模板和两份共享样式未改动。
+- Obsidian 采用冷黑舞台、钛灰金属与磨砂工具栏。Atelier 采用暖灰图纸、陶瓷外壳和带方向性反射的拉丝套环。Instrument 使用窄角控件、等宽层级、工程轮廓线及精密刻度。室内光照由本地 RoomEnvironment 与 PMREMGenerator 生成。2D 地图按主题更新占用图缓存。
+- 三维拾取复用模型真实网格，向上查找所属关节。悬停联动目标臂、关节行和末端读数，点击保留选择。拾取不发送移动指令。点动保持期间禁止通过悬停切换至另一臂。
+- Ctrl / ⌘ + K 提供搜索、预设、视角、演示和受互锁保护的动作。F 进入演示，保留状态、视角、自动环绕与护框急停。浏览器拒绝全屏时保持页面内铺满。标签与读数可横拖或点击输入，原有滑块仍可使用。机械声由 Web Audio 滤波噪声合成，默认关闭。
+- 沿用 frontend-design 的版式审查、Impeccable 本地 craft floor 与 web-design-guidelines 的键盘、焦点、对比度和溢出检查。Impeccable 独立检测引擎未运行。
+
+## 问题与复验
+
+| 位置 | 实测问题 | 修改与结果 |
+| --- | --- | --- |
+| 顶栏、数值和主题菜单 | 按钮可见内容与无障碍名称不一致 | 命令入口包含快捷键，数值可访问名称随值更新，主题按钮从可见内容取名。复查通过 |
+| Showcase | 收起的操控栏在页面外仍占据横向滚动范围 | 移出网格，退场后隐藏并禁用焦点。桌面和窄屏复测无横向溢出 |
+| Atelier | 实体按键规则误覆盖了开关和透明按钮 | 限定到描边按钮与选择器，开关恢复强调色 |
+| 模糊搜索 | 输入 Top 时可能优先选中演示模式 | 完整命令名优先，实测回车切换到俯视视角并停止环绕 |
+| 3D 材质 | 初版影棚反射让 Obsidian 的外壳接近银白 | 重调环境强度、外壳颜色与曝光，同一机位复核三种材质 |
+
+## 质量门禁
+
+| 检查 | 结果 |
+| --- | --- |
+| 类型、构建、令牌 | npm run typecheck、npm run build、根目录 tokens:check 04 均通过 |
+| 单元测试 | 26/26。保留原有 20 项，新增主题预览与保存、Raycaster 与关节环、命令权限、键盘、演示归零及静音降级 6 项 |
+| axe 与布局 | 3 套主题 × 4 种强调色 × 3 种尺寸（1920×1080、390×844、320×844）× 地图和 Arms 共 72 次。各主题与尺寸的 cobalt 另测 Showcase 和 Commands 共 18 次。90 次均为 0 违规、无横向溢出，未记录浏览器错误 |
+| 交互复验 | 主题菜单、地图演示和步进点动另测 3 次 axe，均为 0 违规。实测选择与刷新、面板及模型拾取、读数固定、三种拖调及键盘输入、Stow / Home、Auto-Orbit、Top、Showcase 和急停 |
+| 右栏 | 桌面 340px，诊断展开时可见高度与内容高度均为 778px |
+| 仓库外独立副本 | 排除依赖、构建目录与本机配置，npm install 成功安装 384 个包，生产构建产物文件名与源目录相同。npm 提示 esbuild 安装脚本未授权，未放宽策略 |
+| 运行时网络和声音 | 独立生产预览实测三主题、三预设、命令、3D、诊断和演示。外部请求 0，页面和控制台错误 0。观察到主题、步进、限位、到站及急停音频节点启动，默认静音及重新静音均有效 |
+
+[主题组合原始结果](assets/04-theme-results.json) · [交互结果](assets/04-theme-flow.json) · [独立生产预览结果](assets/04-theme-production.json) · [模板使用说明](../../templates/04-robot-console/README.md)
+
+## 组件来源与边界
+
+命令菜单复用 01 的官方 shadcn/ui Radix / nova 源码，以下文件逐字节一致。新增 cmdk 1.1.1，MIT 许可保存在 public/licenses/cmdk-LICENSE.md。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| command.tsx | `EBAB598D42025FCC0ECA7F75AF29A43D1FCFD0250C3A40F2534A12AF4768AF70` |
+| dialog.tsx | `7DBB00EEB1B68A7403C6A326904AA5D1E0D40EDBEA6F34C8460AADC48C8B56B1` |
+| input-group.tsx | `C8FBC28F770F62E387941F1E8D7D0D1797AD9F7653A3742A0ACC96E8E88CBF0E` |
+| textarea.tsx | `82601C91FFC6C727D924162C78D7CB853114BCCED4E2EB922A68CA12D4239C0F` |
+
+本次未接入 Jetson、实体机器人或外部网关。零外部请求针对 Mock 运行期。未通过扬声器主观评估音量，未实测触摸硬件、读屏软件或其他浏览器。axe 检查 DOM，WebGL 和 Canvas 内容通过实际截图与交互复核。参考包络仅供观察，真实收臂动作、碰撞保护和急停仍需由机器人控制器实现。
+
+---
+
+## 历史记录 · 参数化 3D 视口验收
 
 2026-12-13 · Windows、Node 24.21.0、Vite 8.4.2、Edge、Playwright 和 axe-core。验收范围为 04 模板的本地仿真与独立生产构建。
 
